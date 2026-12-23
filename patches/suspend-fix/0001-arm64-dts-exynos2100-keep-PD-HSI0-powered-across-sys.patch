@@ -1,0 +1,36 @@
+From cde0ed60bb6d86433b43f314457ac1c0291e0922 Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 15:30:08 +1100
+Subject: [PATCH 1/2] arm64: dts: exynos2100: keep PD HSI0 powered across
+ system suspend
+
+genpd switches the domain off in suspend_noirq. The power-down times out
+("disable failed (status=0x1)"), genpd keeps the domain marked on and
+never writes it back on, and dwc3 resume hard locks a CPU.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ arch/arm64/boot/dts/exynos/exynos2100.dtsi | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100.dtsi b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+index 9e833697c..8d79a9672 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+@@ -1470,6 +1470,13 @@ pd_hsi0: power-domain@15862480 {
+ 			compatible = "samsung,exynos2100-pd";
+ 			reg = <0x15862480 0x20>;
+ 			#power-domain-cells = <0>;
++			/*
++			 * The save and power-down sequence for HSI0 is not
++			 * implemented: switching it off in suspend_noirq times
++			 * out and the next access to CMU_HSI0 or DWC3 stalls
++			 * the CPU.
++			 */
++			samsung,always-on;
+ 		};
+ 
+ 		cmu_hsi0: clock-controller@10a00000 {
+-- 
+2.56.1
+
