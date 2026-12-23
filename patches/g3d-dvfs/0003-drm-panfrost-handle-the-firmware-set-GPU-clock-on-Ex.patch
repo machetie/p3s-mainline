@@ -1,0 +1,218 @@
+From 1b9ee795a87fa4eee441b5c0d0e77226309d4ee7 Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 15:54:03 +1100
+Subject: [PATCH 3/4] drm/panfrost: handle the firmware-set GPU clock on Exynos
+ 2100
+
+Request only with the GPU powered, ask again on runtime resume, go to the
+slowest rate for system sleep and reboot.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ drivers/gpu/drm/panfrost/panfrost_devfreq.c | 85 +++++++++++++++++++++
+ drivers/gpu/drm/panfrost/panfrost_devfreq.h |  4 +
+ drivers/gpu/drm/panfrost/panfrost_device.c  |  8 +-
+ drivers/gpu/drm/panfrost/panfrost_drv.c     |  7 ++
+ 4 files changed, 103 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+index b51c30778..88fa7e16c 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+@@ -7,6 +7,7 @@
+ #include <linux/nvmem-consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_opp.h>
++#include <linux/pm_runtime.h>
+ 
+ #include <drm/drm_print.h>
+ 
+@@ -28,6 +29,37 @@ static void panfrost_devfreq_update_utilization(struct panfrost_devfreq *pfdevfr
+ 	pfdevfreq->time_last_update = now;
+ }
+ 
++/*
++ * Exynos 2100: the rate is a request to firmware, which is only sent with the
++ * GPU powered. devfreq also calls in here (cooling, min/max writes) while the
++ * GPU is runtime suspended.
++ */
++static int panfrost_devfreq_target_fw(struct device *dev, unsigned long *freq)
++{
++	struct panfrost_device *pfdev = dev_get_drvdata(dev);
++	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++	int active, err;
++
++	/* Negative: runtime PM is not enabled yet, the GPU is powered */
++	active = pm_runtime_get_if_active(dev);
++	if (!active || pfdevfreq->quiesced) {
++		*freq = pfdevfreq->current_frequency;
++		err = 0;
++	} else {
++		err = dev_pm_opp_set_rate(dev, *freq);
++		if (!err) {
++			/* Not what was asked for once the clock gave up */
++			*freq = clk_get_rate(pfdev->clock);
++			pfdevfreq->current_frequency = *freq;
++		}
++	}
++
++	if (active > 0)
++		pm_runtime_put(dev);
++
++	return err;
++}
++
+ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
+ 				   u32 flags)
+ {
+@@ -40,6 +72,9 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
+ 		return PTR_ERR(opp);
+ 	dev_pm_opp_put(opp);
+ 
++	if (pfdev->is_exynos2100)
++		return panfrost_devfreq_target_fw(dev, freq);
++
+ 	err = dev_pm_opp_set_rate(dev, *freq);
+ 	if (!err)
+ 		pfdev->pfdevfreq.current_frequency = *freq;
+@@ -242,9 +277,59 @@ void panfrost_devfreq_resume(struct panfrost_device *pfdev)
+ 
+ 	panfrost_devfreq_reset(pfdevfreq);
+ 
++	/*
++	 * Whether the firmware's rate and voltage survive a GPU power cycle is
++	 * not known, so ask again. The clock framework drops a request for the
++	 * current rate: go to the slowest rate and back.
++	 */
++	if (pfdev->is_exynos2100 && !pfdevfreq->quiesced) {
++		unsigned long freq = pfdevfreq->current_frequency;
++
++		clk_set_rate(pfdev->clock, 0);	/* rounds to the slowest */
++		clk_set_rate(pfdev->clock, freq);
++	}
++
+ 	devfreq_resume_device(pfdevfreq->devfreq);
+ }
+ 
++/*
++ * Exynos 2100: before system sleep or reboot go back to the slowest rate, which
++ * is the boot rate, and stay there.
++ */
++void panfrost_devfreq_quiesce(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++	struct device *dev = pfdev->base.dev;
++	struct dev_pm_opp *opp;
++	unsigned long freq = 0;
++
++	if (!pfdev->is_exynos2100 || !pfdevfreq->devfreq)
++		return;
++
++	mutex_lock(&pfdevfreq->devfreq->lock);
++	pfdevfreq->quiesced = true;
++	mutex_unlock(&pfdevfreq->devfreq->lock);
++
++	opp = dev_pm_opp_find_freq_ceil(dev, &freq);
++	if (IS_ERR(opp))
++		return;
++	dev_pm_opp_put(opp);
++
++	if (clk_get_rate(pfdev->clock) <= freq)
++		return;
++
++	if (pm_runtime_resume_and_get(dev) < 0)
++		return;
++	if (!dev_pm_opp_set_rate(dev, freq))
++		pfdevfreq->current_frequency = clk_get_rate(pfdev->clock);
++	pm_runtime_put_noidle(dev);
++}
++
++void panfrost_devfreq_unquiesce(struct panfrost_device *pfdev)
++{
++	pfdev->pfdevfreq.quiesced = false;
++}
++
+ void panfrost_devfreq_suspend(struct panfrost_device *pfdev)
+ {
+ 	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
+diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
+index 48dbe185f..8cafd94e8 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
+@@ -18,6 +18,8 @@ struct panfrost_devfreq {
+ 	struct thermal_cooling_device *cooling;
+ 	struct devfreq_simple_ondemand_data gov_data;
+ 	bool opp_of_table_added;
++	/* Exynos 2100: held at the boot rate for sleep or reboot */
++	bool quiesced;
+ 
+ 	unsigned long current_frequency;
+ 	unsigned long fast_rate;
+@@ -38,6 +40,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
+ 
+ void panfrost_devfreq_resume(struct panfrost_device *pfdev);
+ void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
++void panfrost_devfreq_quiesce(struct panfrost_device *pfdev);
++void panfrost_devfreq_unquiesce(struct panfrost_device *pfdev);
+ 
+ void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
+ void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
+diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
+index 358c39322..8c0160aad 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_device.c
++++ b/drivers/gpu/drm/panfrost/panfrost_device.c
+@@ -582,6 +582,8 @@ static int panfrost_device_resume(struct device *dev)
+ 	if (ret)
+ 		goto err_resume;
+ 
++	panfrost_devfreq_unquiesce(pfdev);
++
+ 	return 0;
+ 
+ err_resume:
+@@ -604,9 +606,13 @@ static int panfrost_device_suspend(struct device *dev)
+ 	if (pfdev->is_exynos2100 && !pfdev->drm_registered)
+ 		return 0;
+ 
++	panfrost_devfreq_quiesce(pfdev);
++
+ 	ret = pm_runtime_force_suspend(dev);
+-	if (ret)
++	if (ret) {
++		panfrost_devfreq_unquiesce(pfdev);
+ 		return ret;
++	}
+ 
+ 	if (pfdev->comp->pm_features & BIT(GPU_PM_CLK_DIS)) {
+ 		if (pfdev->bus_clock)
+diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
+index e8758df94..75a8abc3c 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_drv.c
++++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
+@@ -22,6 +22,7 @@
+ #include <drm/drm_utils.h>
+ 
+ #include "panfrost_device.h"
++#include "panfrost_devfreq.h"
+ #include "panfrost_drv.h"
+ #include "panfrost_gem.h"
+ #include "panfrost_mmu.h"
+@@ -1393,9 +1394,15 @@ static const struct of_device_id dt_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, dt_match);
+ 
++static void panfrost_shutdown(struct platform_device *pdev)
++{
++	panfrost_devfreq_quiesce(platform_get_drvdata(pdev));
++}
++
+ static struct platform_driver panfrost_driver = {
+ 	.probe		= panfrost_probe,
+ 	.remove		= panfrost_remove,
++	.shutdown	= panfrost_shutdown,
+ 	.driver		= {
+ 		.name	= "panfrost",
+ 		.pm	= pm_ptr(&panfrost_pm_ops),
+-- 
+2.56.1
+

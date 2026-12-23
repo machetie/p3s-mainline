@@ -1,0 +1,3 @@
+# The BCM4389 went deaf for minutes on 2026-12-23 while still "connected" (the access point had dropped it).
+# Power saving was on. Keep it off until the cause is known; costs some idle power.
+ACTION=="add", SUBSYSTEM=="net", KERNEL=="wlan0", RUN+="/usr/bin/iw dev wlan0 set power_save off"

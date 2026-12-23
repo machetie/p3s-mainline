@@ -1,0 +1,3 @@
+obj-m := p3s_dpkms.o
+p3s_dpkms-y := drv.o backend_dummy.o backend_decon2.o edid.o
+p3s_dpkms-$(if $(CONFIG_DRM_GEM_DMA_HELPER),y) += panel.o

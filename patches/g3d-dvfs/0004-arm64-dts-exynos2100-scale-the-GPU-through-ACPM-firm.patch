@@ -1,0 +1,170 @@
+From d56862bdc900ad53b11a2dfbfa128d7926cdbc71 Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 15:54:03 +1100
+Subject: [PATCH 4/4] arm64: dts: exynos2100: scale the GPU through ACPM
+ firmware
+
+130, 221 and 312 MHz; higher vendor levels are listed but disabled.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ arch/arm64/boot/dts/exynos/exynos2100-p3s.dts | 18 ++---
+ arch/arm64/boot/dts/exynos/exynos2100.dtsi    | 69 ++++++++++++++-----
+ arch/arm64/configs/p3s_rescue_defconfig       |  1 +
+ 3 files changed, 58 insertions(+), 30 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+index bde635dc5..399cf1ec5 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
++++ b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+@@ -116,19 +116,6 @@ wlan_power: regulator-wlan {
+ 		pinctrl-0 = <&cfg_wlanen>;
+ 	};
+ 
+-	/*
+-	 * S2MPS23 BUCK1 (vdd_g3d) is regulator-always-on in stock p3s DT and left
+-	 * enabled at bootloader/OTP voltage until buck control is modeled.
+-	 */
+-	vdd_g3d: regulator-vdd-g3d {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vdd_g3d";
+-		regulator-min-microvolt = <800000>;
+-		regulator-max-microvolt = <800000>;
+-		regulator-boot-on;
+-		regulator-always-on;
+-	};
+-
+ 	/* #65 Schritt 4 (v74): speaker amp VP supply (4.2 V) with reset-gpios owned by cs35l40 */
+ 	vbat: regulator-vbat {
+ 		compatible = "regulator-fixed";
+@@ -778,7 +765,10 @@ &pcie_0 {
+  * driver binds at stage 0 (inert) until post-SSH opt-in via sysfs/p3s-gpu-init.
+  */
+ &gpu {
+-	mali-supply = <&vdd_g3d>;
++	/*
++	 * No mali-supply: S2MPS23 BUCK1 (vdd_g3d, always-on in stock) is set by
++	 * the ACPM firmware together with the GPU clock.
++	 */
+ 	status = "okay";
+ };
+ 
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100.dtsi b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+index 66ffefa91..f7b2104a0 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+@@ -204,31 +204,59 @@ clk_apm_mbox: clock-apm-mbox {
+ 	};
+ 
+ 	/*
+-	 * G3D shader OPPs at the fixed boot rail (800 mV): 130 MHz from PLL_G3D
+-	 * and glitch-free integer dividers of SHARED4_PLL (663 MHz) via
+-	 * dout_cmu_g3d_switch (/6, /7, /8).
++	 * G3D shader OPPs. The ACPM firmware sets PLL_G3D and the GPU rail for
++	 * each, so there is no opp-microvolt. The disabled levels are from the
++	 * vendor table and have not been tried.
+ 	 */
+ 	gpu_opp_table: opp-table-gpu {
+ 		compatible = "operating-points-v2";
+ 
+-		opp-82875000 {
+-			opp-hz = /bits/ 64 <82875000>;
+-			opp-microvolt = <800000>;
++		opp-130000000 {
++			opp-hz = /bits/ 64 <130000000>;
+ 		};
+ 
+-		opp-94714286 {
+-			opp-hz = /bits/ 64 <94714286>;
+-			opp-microvolt = <800000>;
++		opp-221000000 {
++			opp-hz = /bits/ 64 <221000000>;
+ 		};
+ 
+-		opp-110500000 {
+-			opp-hz = /bits/ 64 <110500000>;
+-			opp-microvolt = <800000>;
++		opp-312000000 {
++			opp-hz = /bits/ 64 <312000000>;
+ 		};
+ 
+-		opp-130000000 {
+-			opp-hz = /bits/ 64 <130000000>;
+-			opp-microvolt = <800000>;
++		opp-403000000 {
++			opp-hz = /bits/ 64 <403000000>;
++			/* untested level */
++			status = "disabled";
++		};
++
++		opp-494000000 {
++			opp-hz = /bits/ 64 <494000000>;
++			/* untested level */
++			status = "disabled";
++		};
++
++		opp-585000000 {
++			opp-hz = /bits/ 64 <585000000>;
++			/* untested level */
++			status = "disabled";
++		};
++
++		opp-676000000 {
++			opp-hz = /bits/ 64 <676000000>;
++			/* untested level */
++			status = "disabled";
++		};
++
++		opp-767000000 {
++			opp-hz = /bits/ 64 <767000000>;
++			/* untested level */
++			status = "disabled";
++		};
++
++		opp-858000000 {
++			opp-hz = /bits/ 64 <858000000>;
++			/* untested level */
++			status = "disabled";
+ 		};
+ 	};
+ 
+@@ -237,6 +265,11 @@ acpm_ipc: power-management {
+ 			compatible = "samsung,exynos2100-acpm-ipc";
+ 			mboxes = <&ap2apm_mailbox>;
+ 			shmem = <&apm_sram>;
++			/* for the GPU clock: its rate readback and a gate to hold */
++			clocks = <&cmu_top CLK_FOUT_G3D_PLL>,
++				 <&cmu_top CLK_GOUT_CMU_G3D_SWITCH>;
++			clock-names = "g3d_pll", "g3d_switch";
++			#clock-cells = <1>;
+ 
+ 			main_pmic: pmic-main {
+ 				compatible = "samsung,s2mps23-acpm-regulator";
+@@ -1572,7 +1605,11 @@ gpu: gpu@18500000 {
+ 				     <GIC_SPI 340 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 338 IRQ_TYPE_LEVEL_HIGH>;
+ 			interrupt-names = "job", "mmu", "gpu";
+-			clocks = <&cmu_g3d CLK_GOUT_G3D_GPU_CLK_STACKS>,
++			/*
++			 * "gpu" is the firmware-set shader clock, whose parent is
++			 * CLK_GOUT_G3D_GPU_CLK_STACKS.
++			 */
++			clocks = <&acpm_ipc CLK_ACPM_G3D_SHADER>,
+ 				 <&cmu_g3d CLK_GOUT_G3D_GPU_CLK>,
+ 				 <&cmu_g3d CLK_GOUT_G3D_GPU_CLK_COREGROUP>;
+ 			clock-names = "gpu", "bus", "bus_ace";
+diff --git a/arch/arm64/configs/p3s_rescue_defconfig b/arch/arm64/configs/p3s_rescue_defconfig
+index 12a9af997..0f2e0cf5c 100644
+--- a/arch/arm64/configs/p3s_rescue_defconfig
++++ b/arch/arm64/configs/p3s_rescue_defconfig
+@@ -144,6 +144,7 @@ CONFIG_SYSCON_REBOOT_MODE=y
+ CONFIG_MAILBOX=y
+ CONFIG_EXYNOS_MBOX=y
+ CONFIG_EXYNOS_ACPM_PROTOCOL=y
++CONFIG_EXYNOS_ACPM_CLK=y
+ CONFIG_PM_GENERIC_DOMAINS=y
+ CONFIG_SWIOTLB=y
+ CONFIG_EXT4_FS=y
+-- 
+2.56.1
+

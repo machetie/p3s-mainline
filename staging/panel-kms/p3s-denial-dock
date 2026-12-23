@@ -1,0 +1,39 @@
+#!/bin/sh
+# Restart the Denial session in the other mode when the monitor is plugged in
+# or removed. Two polls in a row must disagree with the running mode.
+n=0
+last=
+# panel KMS: one session on one card, nothing to restart on plug or unplug
+onecard() {
+  for c in /sys/class/drm/card*-DSI-1; do
+    [ "$(basename "$(readlink -f "${c%-DSI-1}/device/driver")")" = p3s-dpkms ] && return 0
+  done
+  return 1
+}
+while sleep 3; do
+  if onecard; then
+    s=phone
+    for f in /sys/class/drm/card*-DP-1/status; do
+      [ "$(cat "$f" 2>/dev/null)" = connected ] && s=desk
+    done
+    # the USB network gadget stays unbound after an unplug
+    [ "$last" = desk ] && [ "$s" = phone ] && { sleep 5; /usr/bin/p3s-gadget-up >/dev/null 2>&1; }
+    last=$s
+    continue
+  fi
+  m=$(cat /run/p3s-denial-mode 2>/dev/null) || continue
+  s=phone
+  for f in /sys/class/drm/card*-DP-1/status; do
+    [ "$(cat "$f" 2>/dev/null)" = connected ] && s=desk
+  done
+  if [ "$s" != "$m" ]; then n=$((n + 1)); else n=0; fi
+  if [ "$n" -ge 2 ]; then
+    echo "p3s-denial-dock: monitor state is $s, session is $m: restarting"
+    rm -f /run/p3s-denial-mode
+    systemctl --no-block restart denial-p3s.service
+    # After the monitor is unplugged the port is a device again, but the USB
+    # network gadget stays unbound: bind it and give it its addresses.
+    [ "$s" = phone ] && (sleep 5; /usr/bin/p3s-gadget-up) >/dev/null 2>&1 &
+    n=0
+  fi
+done

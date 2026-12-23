@@ -29,6 +29,13 @@ for r in /sys/class/drm/renderD*; do
 done
 [ -n "$card" ] && [ -n "$render" ] || { echo "p3s-denial: no card for $conn or no panfrost" >&2; exit 1; }
 BL=/sys/class/backlight/s6e3had-backlight/bl_power
+# A session that was stopped leaves the monitor's CRTC "active" in the driver. After an unplug and replug the
+# next session then sees nothing to change, no modeset happens and the monitor stays at "no signal"
+# (seen 2026-12-23). Turn the stale CRTC off so the new session always starts the output itself.
+if command -v modetest >/dev/null 2>&1; then
+  c=$(modetest -M p3s-dpkms -p 2>/dev/null | awk '/^CRTCs:/{f=1;next} f&&/^[0-9]+/{print $1; exit}')
+  [ -n "$c" ] && modetest -M p3s-dpkms -a -w "$c:ACTIVE:0" >/dev/null 2>&1 || true
+fi
 mkdir -p /run/udev/rules.d
 if [ "$mode" = desk ]; then
   # identity matrix for the monitor's touch panel (sorts after any niri rule)

@@ -37,3 +37,6 @@ flip_done timeout, no "not latched". CmaFree 191772 -> 167792 kB while the fbdev
 runs. Park on fbdev release: `parking, latched base 0xa6f00000 in_ctrl_0 0xff200400`, `splash latched`.
 Note for testers: modetest exits at once when stdin is closed (ssh without a tty): run `sleep N | modetest ...`.
 Not run: 10 min idle, brightness sweep under the new driver, rmmod after takeover, test 3 (needs the monitor).
+Test 3 (after a reboot without the compositor; `panel=1 backend=decon2`, monitor attached): both connectors
+(DSI-1 44, DP-1 42); `modetest -s 44:1440x3200 -s 42:1920x1080-60 -v`: flips 60.00-60.11 Hz with one 44.46 Hz
+sample; owner saw the pattern on both screens. PASS.
