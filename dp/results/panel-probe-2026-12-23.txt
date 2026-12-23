@@ -1,0 +1,39 @@
+# p3s_panel_probe on merged6, Denial desk mode (monitor attached, panel backlight on for the test), 2026-12-23. All reads succeeded, no hang.
+global_con: 0x19f00020 = 0x00000113 en_f 1 en 1 run 1 cmd_mode 1      (plan expected 0x133)
+trig_con: 0x19f00030 = 0x00003061 hw_trig_en 1 hw_trig_mask 0
+hw_te_cnt: 0x19f00038 = 0x1f401f40
+te_rate: 0x1f4c1f4c -> 0x1f891f89: delta 3997757 in about 1 s          (both halves count together: +0x3d per half per second -> 61/s?)
+shd_req: 0x19f00050 = 0x00000000
+int_en: 0x19f00060 = 0x00003011 bit0 1 frame_start 1 frame_done 1
+int_pend: 0x19f00070 = 0x00003000 frame_start 1 frame_done 1
+wincon2: 0x19f32000 = 0x00000011 win_en 1 dma_channel 1
+win2_start: 0x19f1200c = 0x00000000
+win2_end: 0x19f12010 = 0x0c7f059f x 1439 y 3199
+dma1_enable: 0x19cb1000 = 0x20000000
+dma1_in_ctrl_0: 0x19cb1008 = 0xff200000 format 0 (ARGB8888)
+dma1_src_size: 0x19cb1010 = 0x0c8005a0 1440x3200
+dma1_src_offset: 0x19cb1014 = 0
+dma1_img_size: 0x19cb1018 = 0x0c8005a0
+dma1_base: 0x19cb1040 = 0xfa000000 (splash)
+dma1_latched_*: equal to the current ones (0x19cb1408 0xff200000, 1410 0x0c8005a0, 1414 0, 1418 0x0c8005a0, 1440 0xfa000000)
+gate: GATE PASS
+
+== 2026-12-23, merged7a, slices 2 and 3 (modules out/extmods-panel-s{2,3}-m7) ==
+Slice 2: 1 s: frame_start 62 frame_done 62 te_delta 61. 5 s: 312 / 311 / 311. INT_EN 0x3011 unchanged, no STORM. PASS.
+Slice 3: flip latched 0xacd00000, restore latched 0xfa000000, buffer freed; 4 runs (5 s, 3 x 10 s), CmaFree back to
+52620 kB. Owner saw the bars "red to black" (correct order). Border and diagonal not yet confirmed by owner.
+Not done: rmmod during a flip; 10 repeats.
+Owner confirmed on a repeat run: white border on all four edges and the grey diagonal top-left to bottom-right.
+Slice 3 PASS (picture not shifted, skewed or wrapped).
+
+== 2026-12-23, merged8a, slice 6 (out/extmods-panel-s6), tests 1 and 2 of artifact 83 ==
+Test 1 dry run: `panel gate PASS, dma1_in_ctrl_0 0xff200000`, `panel_dry: clocks and domains held`, three genpd
+consumers for 19f00000.display active, `p3s-panel-frame-start` on GIC 282 count 0, rmmod/insmod/rmmod rc 0. PASS.
+Test 2 takeover (`panel=1 fbdev=1 backend=dummy`): `removing simpledrm`, `panel and dummy backend, 1920x1080
+scanout, DMA GEM`; connectors DSI-1 (44, 1440x3200) and DP-1 (42, dummy); frame-start irq 301 per 5 s.
+Console on the panel uses the top 1440x1056 only (owner: "cut off pushed up"; expected, fbdev is sized to the
+dummy DP). `modetest -s 44:1440x3200`: owner: "coloured lines look good". With `-v`: 60.03-60.06 Hz flips, no
+flip_done timeout, no "not latched". CmaFree 191772 -> 167792 kB while the fbdev buffers exist, stable across
+runs. Park on fbdev release: `parking, latched base 0xa6f00000 in_ctrl_0 0xff200400`, `splash latched`.
+Note for testers: modetest exits at once when stdin is closed (ssh without a tty): run `sleep N | modetest ...`.
+Not run: 10 min idle, brightness sweep under the new driver, rmmod after takeover, test 3 (needs the monitor).

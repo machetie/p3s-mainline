@@ -1,0 +1,30 @@
+#!/bin/sh
+# Runs before niri at boot (p3s-niri-pre.service, required by niri-p3s.service).
+# Not part of the niri unit itself: every command of that unit opens a login
+# session on tty1, and a second one makes niri's own session fail.
+# Exit 0: start niri. Exit 1: skip it this boot (the console getty stays).
+M=/var/lib/p3s/niri-boot.trying
+skip() { echo "p3s-niri: $1"; systemd-run --quiet --on-active=5 systemctl start getty@tty1.service; exit 1; }
+[ -e /etc/p3s-no-niri ] && skip "/etc/p3s-no-niri exists, not starting"
+if [ -e "$M" ]; then
+	# The last boot started niri and never lived long enough to clear the
+	# marker (hang, watchdog reset, thermal shutdown). Give a console boot.
+	rm -f "$M"
+	skip "previous start did not survive, console this boot"
+fi
+mkdir -p /var/lib/p3s && : >"$M" && sync
+# Still up in two minutes: the start survived, clear the marker.
+systemd-run --quiet --on-active=120 /usr/bin/rm -f "$M"
+# External display modules for the running kernel: best effort.
+# Let the frame interrupt stop soon after the last flip (default 5 s keeps it on at idle).
+[ -w /sys/module/drm/parameters/vblankoffdelay ] && echo 100 >/sys/module/drm/parameters/vblankoffdelay
+D=/root/dp/current
+if [ -f "$D/p3s_dp.ko" ] && [ -f "$D/p3s_dpkms.ko" ]; then
+	lsmod | grep -q '^p3s_dp ' || insmod "$D/p3s_dp.ko" sbu_sel=0 vid_late=1 $(cat "$D/params" 2>/dev/null) ||
+		echo "p3s-niri: p3s_dp did not load, phone screen only"
+	if lsmod | grep -q '^p3s_dp '; then
+		lsmod | grep -q '^p3s_dpkms ' || insmod "$D/p3s_dpkms.ko" backend=decon2 ||
+			echo "p3s-niri: p3s_dpkms did not load, phone screen only"
+	fi
+fi
+exit 0

@@ -1,0 +1,17 @@
+Subject: [DIAGNOSTIC] p3s: keep Bluetooth UART at 115200
+
+Apply only if the 0xfc18 baud change is accepted and later HCI commands time out
+(orchestration/artifacts/64-bluetooth.md). Not a proven fix.
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+index c5503ab5a..070713b72 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
++++ b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+@@ -639,7 +639,6 @@ &serial_1 {
+ 
+ 	bluetooth {
+ 		compatible = "brcm,bcm4349-bt";
+-		max-speed = <3000000>;
+ 		device-wakeup-gpios = <&gpp14 0 GPIO_ACTIVE_HIGH>;
+ 		host-wakeup-gpios = <&gpa2 3 GPIO_ACTIVE_HIGH>;
+ 		shutdown-gpios = <&gpm8 0 GPIO_ACTIVE_HIGH>;

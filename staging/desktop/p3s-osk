@@ -1,0 +1,21 @@
+#!/bin/sh
+# On-screen keyboard helper. Run inside the niri session (needs its D-Bus session bus).
+set -u
+osk() {
+	busctl --user call sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b "$1"
+}
+case "${1:-}" in
+start)
+	# Default is false, which squeekboard treats like "physical keyboard present"
+	# and so never shows itself.
+	gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled true ||
+		echo "p3s-osk: gsettings failed; use 'p3s-osk show'" >&2
+	exec squeekboard
+	;;
+show) osk true ;;
+hide) osk false ;;
+*)
+	echo "usage: p3s-osk start|show|hide" >&2
+	exit 2
+	;;
+esac

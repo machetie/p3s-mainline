@@ -1,0 +1,26 @@
+# niri on tty1 at boot (phone panel, plus the USB-C monitor when the modules load).
+# Same properties as the hand-started unit that is known to work.
+# Console instead, over ssh:  touch /etc/p3s-no-niri   (remove it to get niri back)
+#   or: systemctl disable --now niri-p3s.service && systemctl start getty@tty1.service
+[Unit]
+Description=p3s: niri session on tty1
+Requires=p3s-niri-pre.service
+After=p3s-niri-pre.service p3s-gpu-init.service systemd-user-sessions.service systemd-logind.service getty@tty1.service
+Wants=p3s-gpu-init.service
+Conflicts=getty@tty1.service
+OnFailure=getty@tty1.service
+ConditionPathExists=/usr/local/bin/mesa-g78-env
+
+[Service]
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty
+StandardOutput=append:/root/gfx/niri.log
+StandardError=append:/root/gfx/niri.log
+Environment=LIBSEAT_BACKEND=logind XDG_SESSION_TYPE=wayland
+ExecStart=/usr/local/bin/mesa-g78-env dbus-run-session niri --session
+
+[Install]
+WantedBy=graphical.target

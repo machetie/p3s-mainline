@@ -1,0 +1,36 @@
+From 59837d30e177dc254872d2e67bc090bcf08888bd Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 03:14:45 +0000
+Subject: [PATCH 4/7] firmware: psci: no SYSTEM_SUSPEND on Exynos 2100 for now
+
+Writing mem to /sys/power/state would enter firmware without the PMU sleep
+sequence. Leave only suspend-to-idle.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ drivers/firmware/psci/psci.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/firmware/psci/psci.c b/drivers/firmware/psci/psci.c
+index fb0cf3d9e..facbc043e 100644
+--- a/drivers/firmware/psci/psci.c
++++ b/drivers/firmware/psci/psci.c
+@@ -594,6 +594,15 @@ static void __init psci_init_system_suspend(void)
+ 	if (!IS_ENABLED(CONFIG_SUSPEND))
+ 		return;
+ 
++	/*
++	 * The Exynos 2100 firmware advertises SYSTEM_SUSPEND, but the PMU sleep
++	 * sequence, wake masks and register save/restore it relies on are not
++	 * implemented. Offer suspend-to-idle only.
++	 * TODO: drop this once deep sleep is supported.
++	 */
++	if (of_machine_is_compatible("samsung,exynos2100"))
++		return;
++
+ 	ret = psci_features(PSCI_FN_NATIVE(1_0, SYSTEM_SUSPEND));
+ 
+ 	if (ret != PSCI_RET_NOT_SUPPORTED)
+-- 
+2.47.3
+

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Started by niri (spawn-at-startup). While the external monitor (DP-1) is
+# showing a picture, switch the phone's own output off; switch it back on when
+# the monitor goes away, so the phone is never left with no screen.
+PHONE=Unknown-1
+EXT=DP-1
+# niri only stops drawing to a disabled output; the panel itself is switched
+# off and on here (4 = off, 0 = on).
+BL=/sys/class/backlight/s6e3had-backlight/bl_power
+while sleep 3; do
+	o=$(niri msg outputs 2>/dev/null) || continue
+	ext=$(printf '%s\n' "$o" | awk -v n="($EXT)" '/^Output/{cur=($NF==n)} cur&&/Current mode/{print "on"}')
+	phone=$(printf '%s\n' "$o" | awk -v n="($PHONE)" '/^Output/{cur=($NF==n)} cur&&/Disabled/{print "off"}')
+	if [ "$ext" = on ] && [ "$phone" != off ]; then
+		niri msg output "$PHONE" off
+		echo 4 >"$BL"
+		# niri may leave an empty workspace in front after the move
+		sleep 1
+		niri msg focused-window 2>/dev/null | grep -q "Window ID" ||
+			niri msg action focus-workspace 1
+	elif [ "$ext" != on ] && [ "$phone" = off ]; then
+		echo 0 >"$BL"
+		niri msg output "$PHONE" on
+	elif [ "$ext" = on ] && [ "$(cat "$BL")" != 4 ]; then
+		echo 4 >"$BL"
+	fi
+done

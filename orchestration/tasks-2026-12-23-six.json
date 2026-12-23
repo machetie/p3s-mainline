@@ -1,0 +1,58 @@
+[
+ {
+  "id": "A-s10e-vblank",
+  "worker": "implementer",
+  "owns": [
+   "dp/p3s_dpkms/ (remote copy dp-vblank)",
+   "out/extmods-vblank/",
+   "orchestration/artifacts/51-s10e-vblank.md"
+  ],
+  "status": "running"
+ },
+ {
+  "id": "B-pixel6-panel",
+  "worker": "researcher",
+  "owns": [
+   "orchestration/artifacts/52-panel-kms-design.md",
+   "plans/panel-kms.md"
+  ],
+  "status": "running"
+ },
+ {
+  "id": "C-plasma",
+  "worker": "implementer",
+  "owns": [
+   "staging/plasma/",
+   "orchestration/artifacts/53-plasma-trial.md"
+  ],
+  "status": "running"
+ },
+ {
+  "id": "D-underflow",
+  "worker": "implementer",
+  "owns": [
+   "dp/p3s_dp/ (remote copy dp-underflow)",
+   "out/extmods-underflow/",
+   "orchestration/artifacts/54-dp-underflow.md"
+  ],
+  "status": "running"
+ },
+ {
+  "id": "E-sound-brightness",
+  "worker": "implementer",
+  "owns": [
+   "staging/brightness/",
+   "staging/sound/",
+   "orchestration/artifacts/55-sound-brightness.md"
+  ],
+  "status": "running"
+ },
+ {
+  "id": "F-moisture-merged5",
+  "worker": "lead",
+  "owns": [
+   "phone"
+  ],
+  "status": "running"
+ }
+]

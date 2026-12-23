@@ -1,0 +1,161 @@
+From 50de4a4324c7f0c2e85529ab1aa2200a9b495a1b Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 14:47:23 +1100
+Subject: [PATCH 2/2] arm64: dts: exynos2100-p3s: add the S Pen digitizer
+
+Add USI04_I2C (hsi2c_9) and the Wacom W9020 on it, powered by S2MPS24
+LDO20. p3s_spen.config builds the driver as a module.
+
+Untested on hardware.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ arch/arm64/boot/dts/exynos/exynos2100-p3s.dts | 45 +++++++++++++++++++
+ arch/arm64/boot/dts/exynos/exynos2100.dtsi    | 36 +++++++++++++++
+ arch/arm64/configs/p3s_spen.config            |  3 ++
+ 3 files changed, 84 insertions(+)
+ create mode 100644 arch/arm64/configs/p3s_spen.config
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+index 68343e144..077c7f67e 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
++++ b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+@@ -619,6 +619,29 @@ touchscreen@48 {
+ 	};
+ };
+ 
++/* S Pen digitizer on USI04_I2C */
++&usi_9 {
++	status = "okay";
++};
++
++&hsi2c_9 {
++	status = "okay";
++
++	digitizer@56 {
++		compatible = "wacom,w9020";
++		reg = <0x56>;
++		interrupt-parent = <&gpa2>;
++		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&epen_irq &epen_fwe>;
++		vdd-supply = <&wacom_avdd>;
++		/* Held low: high would start the chip's flash loader */
++		flash-mode-gpios = <&gpm25 0 GPIO_ACTIVE_HIGH>;
++		touchscreen-inverted-x;
++		touchscreen-swapped-x-y;
++	};
++};
++
+ /* USB 2.0 dual-role with MAX77705 Type-C orientation + p3s PMIC rails */
+ &usbdrd_phy {
+ 	dvdd-usb20-supply = <&usb_ldo10>;
+@@ -685,6 +708,12 @@ bt_en: bt-en-pins {
+ 		samsung,pin-pud = <0>;
+ 	};
+ 
++	epen_fwe: epen-fwe-pins {
++		samsung,pins = "gpm25-0";
++		samsung,pin-function = <1>;
++		samsung,pin-pud = <0>;
++	};
++
+ 	spk_amp_int: spk-amp-int-pins {
+ 		samsung,pins = "gpm16-0";
+ 		samsung,pin-function = <15>;
+@@ -699,6 +728,12 @@ bt_hostwake: bt-hostwake-pins {
+ 		samsung,pin-function = <15>;
+ 		samsung,pin-pud = <1>;
+ 	};
++
++	epen_irq: epen-irq-pins {
++		samsung,pins = "gpa2-4";
++		samsung,pin-function = <0xf>;
++		samsung,pin-pud = <0>;
++	};
+ };
+ 
+ &usi_uart_bt {
+@@ -884,6 +919,16 @@ vdd_lldo1s: buck7s {
+ 			regulator-name = "vdd_lldo1s";
+ 		};
+ 
++		/*
++		 * Stock: 3.3 V, boot-on. The S2MPS24 LDOs are switch-only in our
++		 * driver, so the voltage stays as the bootloader/OTP left it.
++		 */
++		wacom_avdd: ldo20s {
++			regulator-name = "wacom_avdd";
++			regulator-boot-on;
++			regulator-initial-mode = <0x03>;
++		};
++
+ 		usb_ldo6s: ldo6s {
+ 			regulator-name = "vdd33_usb";
+ 		};
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100.dtsi b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+index 9e833697c..66ffefa91 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+@@ -454,6 +454,13 @@ hsi2c_6_bus: hsi2c-6-bus-pins {
+ 				samsung,pin-drv = <0>;
+ 			};
+ 
++			hsi2c_9_bus: hsi2c-9-bus-pins {
++				samsung,pins = "gpp4-2", "gpp4-3";
++				samsung,pin-function = <3>;
++				samsung,pin-pud = <0>;
++				samsung,pin-drv = <0>;
++			};
++
+ 			hsi2c_8_bus: hsi2c-8-bus-pins {
+ 				samsung,pins = "gpp4-0", "gpp4-1";
+ 				samsung,pin-function = <2>;
+@@ -612,6 +619,35 @@ hsi2c_8: i2c@105d0000 {
+ 			};
+ 		};
+ 
++		usi_9: usi@105e00c0 {
++			compatible = "samsung,exynos850-usi";
++			reg = <0x105e00c0 0x20>;
++			samsung,sysreg = <&sysreg_peric0 0x28>;
++			samsung,mode = <USI_MODE_I2C>;
++			clocks = <&cmu_peric0 CLK_GOUT_PERIC0_USI04_I2C_PCLK>,
++				 <&cmu_peric0 CLK_GOUT_PERIC0_USI04_I2C_IPCLK>;
++			clock-names = "pclk", "ipclk";
++			#address-cells = <1>;
++			#size-cells = <1>;
++			ranges;
++			status = "disabled";
++
++			hsi2c_9: i2c@105e0000 {
++				compatible = "samsung,exynosautov9-hsi2c";
++				reg = <0x105e0000 0xc0>;
++				interrupts = <GIC_SPI 523 IRQ_TYPE_LEVEL_HIGH>;
++				clocks = <&cmu_peric0 CLK_GOUT_PERIC0_USI04_I2C_IPCLK>,
++					 <&cmu_peric0 CLK_GOUT_PERIC0_USI04_I2C_PCLK>;
++				clock-names = "hsi2c", "hsi2c_pclk";
++				pinctrl-names = "default";
++				pinctrl-0 = <&hsi2c_9_bus>;
++				clock-frequency = <400000>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				status = "disabled";
++			};
++		};
++
+ 		cmu_peric1: clock-controller@10700000 {
+ 			compatible = "samsung,exynos2100-cmu-peric1";
+ 			reg = <0x10700000 0x8000>;
+diff --git a/arch/arm64/configs/p3s_spen.config b/arch/arm64/configs/p3s_spen.config
+new file mode 100644
+index 000000000..87816d98b
+--- /dev/null
++++ b/arch/arm64/configs/p3s_spen.config
+@@ -0,0 +1,3 @@
++# S Pen digitizer on hsi2c_9. Kept out of the defconfig on purpose: the DT node
++# is enabled, so a module installed in /lib/modules would be autoloaded by udev.
++CONFIG_TOUCHSCREEN_WACOM_W9000=m
+-- 
+2.56.1
+

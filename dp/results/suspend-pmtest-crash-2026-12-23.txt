@@ -1,0 +1,1829 @@
+Panic#1 Part1
+<6>[  142.677136] regulator regulator.10: PM: calling regulator_resume @ 729, parent: 2-0069
+<6>[  142.677159] regulator regulator.10: PM: regulator_resume returned 0 after 0 usecs
+<6>[  142.677185] psci-cpuidle psci-cpuidle: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  142.677205] psci-cpuidle psci-cpuidle: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  142.677241] backlight s6e3had-backlight: PM: calling backlight_resume @ 729, parent: 19ec0000.backlight
+<6>[  142.677265] backlight s6e3had-backlight: PM: backlight_resume returned 0 after 1 usecs
+<6>[  142.677293] simple-framebuffer chosen:framebuffer: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  142.734257] simple-framebuffer chosen:framebuffer: PM: platform_pm_resume returned 0 after 56941 usecs
+<6>[  142.745083] max17042 max77705-battery.0.auto: PM: calling platform_pm_resume @ 729, parent: 2-0036
+<6>[  142.774951] max17042 max77705-battery.0.auto: PM: platform_pm_resume returned 0 after 1 usecs
+<6>[  142.785847] max77705-hwmon max77705-hwmon.1.auto: PM: calling platform_pm_resume @ 729, parent: 2-0036
+<6>[  142.814297] max77705-hwmon max77705-hwmon.1.auto: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  142.840317] exynos-acpm-protocol firmware:power-management: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  142.851317] exynos-acpm-protocol firmware:power-management: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  142.868390] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+<6>[  142.880844] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: platform_pm_resume returned 0 after 1 usecs
+<6>[  142.893308] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+<6>[  142.905822] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: platform_pm_resume returned 0 after 1 usecs
+<6>[  142.918352] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+<6>[  142.930944] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  142.943555] regulator regulator.11: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  142.956186] regulator regulator.11: PM: regulator_resume returned 0 after 0 usecs
+<6>[  142.962574] regulator regulator.12: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  142.975202] regulator regulator.12: PM: regulator_resume returned 0 after 0 usecs
+<6>[  142.981588] regulator regulator.14: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  142.994244] regulator regulator.14: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.000626] regulator regulator.15: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.013245] regulator regulator.15: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.019627] regulator regulator.16: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.032233] regulator regulator.16: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.038598] regulator regulator.17: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.051201] regulator regulator.17: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.057574] regulator regulator.18: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.070188] regulator regulator.18: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.076548] regulator regulator.19: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.089164] regulator regulator.19: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.095601] regulator regulator.13: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.108370] regulator regulator.13: PM: regulator_resume returned 0 after 1 usecs
+<6>[  143.114774] cs35l41 5-0040: PM: calling cs35l41_sys_resume @ 781, parent: i2c-5
+<6>[  143.114777] regulator regulator.20: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.114808] cs35l41 5-0041: PM: calling cs35l41_sys_resume @ 60, parent: i2c-5
+<6>[  143.114852] cs35l41 5-0041: PM: cs35l41_sys_resume returned 0 after 4 usecs
+<6>[  143.121188] cs35l41 5-0040: PM: cs35l41_sys_resume returned 0 after 4 usecs
+<6>[  143.133818] regulator regulator.20: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.159150] regulator regulator.22: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.171656] regulator regulator.22: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.177957] regulator regulator.21: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.190456] regulator regulator.21: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.196744] regulator regulator.23: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.209233] regulator regulator.23: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.215531] regulator regulator.24: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.228024] regulator regulator.24: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.234328] regulator regulator.25: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.246798] regulator regulator.25: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.253064] regulator regulator.26: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.265484] regulator regulator.26: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.271722] regulator regulator.27: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.284058] regulator regulator.27: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.290266] regulator regulator.29: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.302570] regulator regulator.29: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.308758] regulator regulator.30: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.321006] regulator regulator.30: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.327154] regulator regulator.28: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.339332] regulator regulator.28: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.345460] regulator regulator.31: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.357584] regulator regulator.31: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.363682] regulator regulator.33: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.375732] regulator regulator.33: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.381771] regulator regulator.32: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.393762] regulator regulator.32: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.399774] regulator regulator.34: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.411697] regulator regulator.34: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.417684] regulator regulator.35: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.429550] regulator regulator.35: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.435506] regulator regulator.36: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.447318] regulator regulator.36: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.453240] regulator regulator.38: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.465009] regulator regulator.38: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.470912] regulator regulator.37: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.482590] regulator regulator.37: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.488461] regulator regulator.39: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.500066] regulator regulator.39: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.505916] regulator regulator.40: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.517489] regulator regulator.40: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.523295] regulator regulator.41: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.534788] regulator regulator.41: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.540576] regulator regulator.43: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.552012] regulator regulator.43: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.557764] regulator regulator.42: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.569138] regulator regulator.42: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.574883] regulator regulator.44: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.586271] regulator regulator.44: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.592026] regulator regulator.45: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.603436] regulator regulator.45: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.609183] regulator regulator.46: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  143.620556] regulator regulator.46: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.626304] regulator regulator.47: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.637686] regulator regulator.47: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.643441] platform 14020000.modem: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  143.654825] platform 14020000.modem: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  143.660594] regulator regulator.48: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.672070] regulator regulator.48: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.677904] regulator regulator.49: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.689372] regulator regulator.49: PM: regulator_resume returned 0 after 1 usecs
+<6>[  143.695175] regulator regulator.50: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.706634] regulator regulator.50: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.712421] regulator regulator.51: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.723876] regulator regulator.51: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.729647] regulator regulator.52: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.741165] regulator regulator.52: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.746998] regulator regulator.53: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.758587] regulator regulator.53: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.764409] regulator regulator.54: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.775990] regulator regulator.54: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.781818] regulator regulator.55: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.793414] regulator regulator.55: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.799256] regulator regulator.56: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.810854] regulator regulator.56: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.816685] regulator regulator.57: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.828271] regulator regulator.57: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.834099] regulator regulator.58: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.845704] regulator regulator.58: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.851524] regulator regulator.59: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.863103] regulator regulator.59: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.868914] regulator regulator.60: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.880515] regulator regulator.60: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.886370] regulator regulator.61: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.897971] regulator regulator.61: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.903800] regulator regulator.62: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.903817] tsl2510 3-0029: PM: calling tsl2510_resume @ 71, parent: i2c-3
+<6>[  143.915375] regulator regulator.62: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.926504] tsl2510 3-0029: PM: tsl2510_resume returned 0 after 5325 usecs
+<6>[  143.926996] regulator regulator.63: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.944430] regulator regulator.63: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.950260] regulator regulator.64: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.961854] regulator regulator.64: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.967698] regulator regulator.65: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.979317] regulator regulator.65: PM: regulator_resume returned 0 after 0 usecs
+<6>[  143.985158] regulator regulator.66: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  143.996761] regulator regulator.66: PM: regulator_resume returned 0 after 0 usecs
+<6>[  144.002606] regulator regulator.67: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  144.014210] regulator regulator.67: PM: regulator_resume returned 0 after 0 usecs
+<6>[  144.020066] dwc3 10e00000.usb: PM: calling dwc3_plat_resume @ 729, parent: soc@0
+<6>[  144.148323] dwc3 10e00000.usb: PM: dwc3_plat_resume returned 0 after 122383 usecs
+<6>[  144.153570] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: PM: calling platform_pm_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  144.168512] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: PM: platform_pm_resume returned 0 after 13 usecs
+<6>[  144.214062] rtc rtc0: PM: calling rtc_resume @ 729, parent: firmware:power-management:pmic-main:s2mps23-rtc
+<6>[  144.225775] rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+<6>[  144.231633] alarmtimer alarmtimer.2.auto: PM: calling platform_pm_resume @ 729, parent: rtc0
+<6>[  144.243305] alarmtimer alarmtimer.2.auto: PM: platform_pm_resume returned 0 after 2 usecs
+<6>[  144.255012] s2mps23-acpm-keys firmware:power-management:pmic-main:s2mps23-keys: PM: calling platform_pm_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  144.266855] s2mps23-acpm-keys firmware:power-management:pmic-main:s2mps23-keys: PM: platform_pm_resume returned 0 after 8 usecs
+<6>[  144.278668] input input1: PM: calling input_dev_resume @ 729, parent: firmware:power-management:pmic-main:s2mps23-keys
+<6>[  144.290528] input input1: PM: input_dev_resume returned 0 after 1 usecs
+<6>[  144.296498] input input2: PM: calling input_dev_resume @ 729, parent: gpio-keys
+<6>[  144.302461] input input2: PM: input_dev_resume returned 0 after 0 usecs
+<6>[  144.308411] exynos-ufshc 13100000.ufs: PM: calling platform_pm_resume @ 778, parent: soc@0
+<6>[  144.308510] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  144.320283] exynos-ufshc 13100000.ufs: PM: platform_pm_resume returned 0 after 42 usecs
+<6>[  144.332107] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: PM: platform_pm_resume returned 0 after 1 usecs
+<6>[  144.338142] scsi host0: PM: calling scsi_bus_resume @ 781, parent: 13100000.ufs
+<6>[  144.350068] hci_uart_bcm serial0-0: PM: calling bcm_resume @ 729, parent: serial0
+<6>[  144.373388] scsi host0: PM: scsi_bus_resume returned 0 after 1 usecs
+<6>[  144.379245] wake disabled for irq 93 (gpa2-3)
+<6>[  144.396368] hci_uart_bcm serial0-0: PM: bcm_resume returned 0 after 17126 usecs
+<6>[  144.402626] scsi target0:0:0: PM: calling scsi_bus_resume @ 71, parent: host0
+<6>[  144.408495] rfkill rfkill1: PM: calling rfkill_resume @ 729, parent: hci0
+<6>[  144.414482] scsi target0:0:0: PM: scsi_bus_resume returned 0 after 0 usecs
+<6>[  144.420449] rfkill rfkill1: PM: rfkill_resume returned 0 after 2 usecs
+<6>[  144.426468] ufs_device_wlun 0:0:0:49488: PM: calling scsi_bus_resume @ 60, parent: target0:0:0
+<6>[  144.432345] panfrost 18500000.gpu: PM: calling panfrost_device_resume @ 729, parent: soc@0
+<6>[  144.432362] panfrost 18500000.gpu: PM: panfrost_device_resume returned 0 after 1 usecs
+<6>[  144.432381] platform p3s_dp: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  144.491026] platform p3s_dp: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  144.497012] p3s-dpkms p3s-dpkms: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  144.502990] p3s-dpkms p3s-dpkms: PM: platform_pm_resume returned 0 after 0 usecs
+<3>[  144.569088] exynos-ufshc 13100000.ufs: pwr ctrl cmd 0x18 with (MIBattribute 0x0, mode 0x0) failed, host upmcrs:0x5
+<3>[  144.615134] exynos-ufshc 13100000.ufs: UFS Host state=1
+<3>[  144.638323] exynos-ufshc 13100000.ufs: 0 outstanding reqs, tasks=0x0
+<3>[  144.662900] exynos-ufshc 13100000.ufs: saved_err=0x0, saved_uic_err=0x0
+<3>[  144.685855] exynos-ufshc 13100000.ufs: Device power mode=2, UIC link state=2
+<3>[  144.691060] exynos-ufshc 13100000.ufs: PM in progress=1, sys. suspended=1
+<3>[  144.696208] exynos-ufshc 13100000.ufs: Auto BKOPS=0, Host self-block=0
+<3>[  144.701344] exynos-ufshc 13100000.ufs: Clk gate=0
+<3>[  144.706439] exynos-ufshc 13100000.ufs: last_hibern8_exit_tstamp at 0 us, hibern8_exit_cnt=0
+<3>[  144.716573] exynos-ufshc 13100000.ufs: error handling flags=0x0, req. abort count=0
+<3>[  144.721687] exynos-ufshc 13100000.ufs: hba->ufs_version=0x300, Host capabilities=0x1303ff1f, caps=0x180
+<3>[  144.731809] exynos-ufshc 13100000.ufs: quirks=0x1c036c0, dev. quirks=0x10c4
+<3>[  144.736921] exynos-ufshc 13100000.ufs: UFS dev info: SAMSUNG  KLUEG8UHDC-B0E1  rev 0010
+<3>[  144.742051] host_regs: 00000000: 1303ff1f 00000000 00000300 00000000
+<3>[  144.747159] host_regs: 00000010: 00000105 000001ce 00000000 00000000
+<3>[  144.752207] host_regs: 00000020: 00000000 00071af5 00000000 00000000
+<3>[  144.757232] host_regs: 00000030: 0000050f 00000001 00000000 00000000
+<3>[  144.762214] host_regs: 00000040: 00000000 00000000 00000000 00000000
+<3>[  144.767174] host_regs: 00000050: e1300000 00000000 00000000 00000000
+<3>[  144.772090] host_regs: 00000060: 00000001 ffffffff 00000000 00000000
+<3>[  144.776963] host_regs: 00000070: e1301000 00000000 00000000 00000000
+<3>[  144.781801] host_regs: 00000080: 00000001 00000000 00000000 00000000
+<3>[  144.786603] host_regs: 00000090: 00000018 00000000 00000000 00000000
+<3>[  144.791370] exynos-ufshc 13100000.ufs: No record of pa_err
+<3>[  144.796132] exynos-ufshc 13100000.ufs: No record of dl_err
+<3>[  144.800846] exynos-ufshc 13100000.ufs: No record of nl_err
+<3>[  144.805509] exynos-ufshc 13100000.ufs: No record of tl_err
+<3>[  144.810153] exynos-ufshc 13100000.ufs: No record of dme_err
+<3>[  144.814747] exynos-ufshc 13100000.ufs: No record of auto_hibern8_err
+<3>[  144.819308] exynos-ufshc 13100000.ufs: No record of fatal_err
+<3>[  144.823831] exynos-ufshc 13100000.ufs: No record of link_startup_fail
+<3>[  144.828335] exynos-ufshc 13100000.ufs: No record of resume_fail
+<3>[  144.832806] exynos-ufshc 13100000.ufs: No record of suspend_fail
+<3>[  144.837241] exynos-ufshc 13100000.ufs: No record of wlun resume_fail
+<3>[  144.841643] exynos-ufshc 13100000.ufs: No record of wlun suspend_fail
+<3>[  144.846002] exynos-ufshc 13100000.ufs: No record of dev_reset
+<3>[  144.850323] exynos-ufshc 13100000.ufs: No record of host_reset
+<3>[  144.854598] exynos-ufshc 13100000.ufs: No record of task_abort
+<3>[  144.858852] exynos-ufshc 13100000.ufs: ufshcd_uic_hibern8_exit: hibern8 exit failed. ret = 5
+<3>[  144.867266] exynos-ufshc 13100000.ufs: __ufshcd_wl_resume: hibern8 exit failed 5
+<3>[  144.890439] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x4021 val 0x1 failed 0 retries
+<3>[  145.035529] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x9540 val 0x1 failed 0 retries
+<3>[  145.056377] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x321 val 0x15 failed 0 retries
+<3>[  145.074538] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x321 val 0x15 failed 0 retries
+<3>[  145.092385] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x9540 val 0x0 failed 0 retries
+<6>[  145.111839] exynos-ufshc 13100000.ufs: Power mode changed to : FAST series_B G_3 L_2
+<6>[  145.129857] ufs_device_wlun 0:0:0:49488: PM: scsi_bus_resume returned 0 after 674471 usecs
+<6>[  145.164967] scsi 0:0:0:49456: PM: calling scsi_bus_resume @ 777, parent: target0:0:0
+<6>[  145.164966] sd 0:0:0:3: PM: calling scsi_bus_resume @ 12, parent: target0:0:0
+<6>[  145.164968] sd 0:0:0:4: PM: calling scsi_bus_resume @ 69, parent: target0:0:0
+<6>[  145.164976] scsi 0:0:0:49476: PM: calling scsi_bus_resume @ 119, parent: target0:0:0
+<6>[  145.164988] sd 0:0:0:3: PM: scsi_bus_resume returned 0 after 3 usecs
+<6>[  145.164988] sd 0:0:0:4: PM: scsi_bus_resume returned 0 after 2 usecs
+<6>[  145.164976] sd 0:0:0:0: PM: calling scsi_bus_resume @ 780, parent: target0:0:0
+<6>[  145.164977] sd 0:0:0:1: PM: calling scsi_bus_resume @ 776, parent: target0:0:0
+<6>[  145.165022] scsi 0:0:0:49476: PM: scsi_bus_resume returned 0 after 2 usecs
+<6>[  145.165024] sd 0:0:0:0: PM: scsi_bus_resume returned 0 after 3 usecs
+<6>[  145.165025] sd 0:0:0:1: PM: scsi_bus_resume returned 0 after 3 usecs
+<6>[  145.165052] sd 0:0:0:2: PM: calling scsi_bus_resume @ 70, parent: target0:0:0
+<6>[  145.165096] sd 0:0:0:2: PM: scsi_bus_resume returned 0 after 3 usecs
+<6>[  145.169596] scsi 0:0:0:49456: PM: scsi_bus_resume returned 0 after 2 usecs
+<7>[  145.227274] PM: resume of devices complete after 2698.954 msecs
+<7>[  145.231614] GFP mask restored
+<6>[  145.236407] OOM killer enabled.
+<6>[  145.238364] Restarting tasks: Starting
+<6>[  145.241802] Restarting tasks: Done
+<5>[  145.243474] random: crng reseeded on system resumption
+<6>[  145.286373] PM: suspend exit
+<6>[  148.332857] PM: suspend entry (s2idle)
+<6>[  148.355338] Filesystems sync: 0.022 seconds
+<6>[  148.398232] Freezing user space processes
+<6>[  148.404726] Freezing user space processes completed (elapsed 0.005 seconds)
+<6>[  148.406570] OOM killer disabled.
+<6>[  148.407931] Freezing remaining freezable tasks
+<6>[  148.412682] Freezing remaining freezable tasks completed (elapsed 0.003 seconds)
+<7>[  148.414451] GFP mask restricted
+<6>[  148.416758] cs35l41 5-0041: PM: calling cs35l41_sys_suspend @ 12, parent: i2c-5
+<6>[  148.416758] cs35l41 5-0040: PM: calling cs35l41_sys_suspend @ 780, parent: i2c-5
+<6>[  148.416774] p3s-dpkms p3s-dpkms: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.416780] cs35l41 5-0040: PM: cs35l41_sys_suspend returned 0 after 6 usecs
+<6>[  148.416833] pci 0000:01:00.0: PM: calling pci_pm_suspend @ 774, parent: 0000:00:00.0
+<6>[  148.416842] pci 0000:01:00.0: PM: pci_pm_suspend returned 0 after 0 usecs
+<6>[  148.416861] pcieport 0000:00:00.0: PM: calling pci_pm_suspend @ 119, parent: pci0000:00
+<6>[  148.416879] pcieport 0000:00:00.0: PM: pci_pm_suspend returned 0 after 8 usecs
+<6>[  148.417879] cs35l41 5-0041: PM: cs35l41_sys_suspend returned 0 after 2 usecs
+<6>[  148.419186] p3s-dpkms p3s-dpkms: PM: platform_pm_suspend returned 0 after 1 usecs
+<6>[  148.430454] platform p3s_dp: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.431767] platform p3s_dp: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.433115] panfrost 18500000.gpu: PM: calling panfrost_device_suspend @ 729, parent: soc@0
+<6>[  148.436343] panfrost 18500000.gpu: PM: panfrost_device_suspend returned 0 after 635 usecs
+<6>[  148.438913] rfkill rfkill1: PM: calling rfkill_suspend @ 729, parent: hci0
+<6>[  148.440209] rfkill rfkill1: PM: rfkill_suspend returned 0 after 2 usecs
+<6>[  148.441532] hci_uart_bcm serial0-0: PM: calling bcm_suspend @ 729, parent: serial0
+<6>[  148.460335] wake enabled for irq 93 (gpa2-3)
+<6>[  148.461617] hci_uart_bcm serial0-0: PM: bcm_suspend returned 0 after 18786 usecs
+<6>[  148.462919] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.468340] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: PM: platform_pm_suspend returned 0 after 1 usecs
+<6>[  148.470992] sd 0:0:0:3: PM: calling scsi_bus_suspend @ 70, parent: target0:0:0
+<6>[  148.470995] sd 0:0:0:2: PM: calling scsi_bus_suspend @ 777, parent: target0:0:0
+<6>[  148.471000] sd 0:0:0:4: PM: calling scsi_bus_suspend @ 776, parent: target0:0:0
+<6>[  148.471012] sd 0:0:0:1: PM: calling scsi_bus_suspend @ 69, parent: target0:0:0
+<6>[  148.471021] scsi 0:0:0:49456: PM: calling scsi_bus_suspend @ 71, parent: target0:0:0
+<6>[  148.471021] sd 0:0:0:0: PM: calling scsi_bus_suspend @ 60, parent: target0:0:0
+<6>[  148.471034] scsi 0:0:0:49476: PM: calling scsi_bus_suspend @ 780, parent: target0:0:0
+<6>[  148.488755] scsi 0:0:0:49456: PM: scsi_bus_suspend returned 0 after 17723 usecs
+<6>[  148.491556] scsi 0:0:0:49476: PM: scsi_bus_suspend returned 0 after 20515 usecs
+<6>[  148.492859] sd 0:0:0:3: PM: scsi_bus_suspend returned 0 after 21857 usecs
+<6>[  148.492863] sd 0:0:0:2: PM: scsi_bus_suspend returned 0 after 20723 usecs
+<6>[  148.495594] sd 0:0:0:0: PM: scsi_bus_suspend returned 0 after 24558 usecs
+<6>[  148.498403] sd 0:0:0:4: PM: scsi_bus_suspend returned 0 after 9647 usecs
+<6>[  148.501202] sd 0:0:0:1: PM: scsi_bus_suspend returned 0 after 30174 usecs
+<6>[  148.503886] ufs_device_wlun 0:0:0:49488: PM: calling scsi_bus_suspend @ 781, parent: target0:0:0
+<6>[  148.544272] ufs_device_wlun 0:0:0:49488: PM: scsi_bus_suspend returned 0 after 37816 usecs
+<6>[  148.550970] scsi target0:0:0: PM: calling scsi_bus_suspend @ 119, parent: host0
+<6>[  148.552294] scsi target0:0:0: PM: scsi_bus_suspend returned 0 after 0 usecs
+<6>[  148.557703] scsi host0: PM: calling scsi_bus_suspend @ 778, parent: 13100000.ufs
+<6>[  148.559112] scsi host0: PM: scsi_bus_suspend returned 0 after 0 usecs
+<6>[  148.560525] exynos-ufshc 13100000.ufs: PM: calling platform_pm_suspend @ 12, parent: soc@0
+<6>[  148.572316] exynos-ufshc 13100000.ufs: PM: platform_pm_suspend returned 0 after 9437 usecs
+<6>[  148.574535] input input2: PM: calling input_dev_suspend @ 729, parent: gpio-keys
+<6>[  148.576043] input input2: PM: input_dev_suspend returned 0 after 1 usecs
+<6>[  148.577541] input input1: PM: calling input_dev_suspend @ 729, parent: firmware:power-management:pmic-main:s2mps23-keys
+<6>[  148.580505] input input1: PM: input_dev_suspend returned 0 after 0 usecs
+<6>[  148.582030] s2mps23-acpm-keys firmware:power-management:pmic-main:s2mps23-keys: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.585110] s2mps23-acpm-keys firmware:power-management:pmic-main:s2mps23-keys: PM: platform_pm_suspend returned 0 after 7 usecs
+<6>[  148.588234] alarmtimer alarmtimer.2.auto: PM: calling platform_pm_suspend @ 729, parent: rtc0
+<6>[  148.591416] alarmtimer alarmtimer.2.auto: PM: platform_pm_suspend returned 0 after 1 usecs
+<6>[  148.594614] rtc rtc0: PM: calling rtc_suspend @ 729, parent: firmware:power-management:pmic-main:s2mps23-rtc
+<6>[  148.600530] rtc rtc0: PM: rtc_suspend returned 0 after 2672 usecs
+<6>[  148.602195] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.605525] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: PM: platform_pm_suspend returned 0 after 5 usecs
+<6>[  148.608918] dwc3 10e00000.usb: PM: calling dwc3_plat_suspend @ 729, parent: soc@0
+<6>[  148.608952] tsl2510 3-0029: PM: calling tsl2510_suspend @ 12, parent: i2c-3
+<6>[  148.614350] tsl2510 3-0029: PM: tsl2510_suspend returned 0 after 124 usecs
+<3>[  148.624329] dwc3 10e00000.usb: request 000000000d0d536d was not queued to ep1in
+<6>[  148.628467] dwc3 10e00000.usb: PM: dwc3_plat_suspend returned 0 after 17873 usecs
+<6>[  148.630158] regulator regulator.67: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.633505] regulator regulator.67: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.635198] regulator regulator.66: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.638589] regulator regulator.66: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.640316] regulator regulator.65: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.643745] regulator regulator.65: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.645500] regulator regulator.64: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.648959] regulator regulator.64: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.650722] regulator regulator.63: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.654218] regulator regulator.63: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.656016] regulator regulator.62: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.659599] regulator regulator.62: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.661410] regulator regulator.61: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.665017] regulator regulator.61: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.666847] regulator regulator.60: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.670484] regulator regulator.60: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.672337] regulator regulator.59: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.675988] regulator regulator.59: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.677829] regulator regulator.58: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.681519] regulator regulator.58: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.683102] regulator regulator.57: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.686203] regulator regulator.57: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.687777] regulator regulator.56: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.690878] regulator regulator.56: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.692443] regulator regulator.55: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.695552] regulator regulator.55: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.697095] regulator regulator.54: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.700201] regulator regulator.54: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.701770] regulator regulator.53: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.704845] regulator regulator.53: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.706410] regulator regulator.52: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.709514] regulator regulator.52: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.711050] regulator regulator.51: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.714153] regulator regulator.51: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.715717] regulator regulator.50: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.718878] regulator regulator.50: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.720479] regulator regulator.49: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.723597] regulator regulator.49: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.725219] regulator regulator.48: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.728419] regulator regulator.48: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.730036] platform 14020000.modem: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.733319] platform 14020000.modem: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.734961] regulator regulator.47: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.738262] regulator regulator.47: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.739917] regulator regulator.46: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.743194] regulator regulator.46: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.744871] regulator regulator.45: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.748151] regulator regulator.45: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.749820] regulator regulator.44: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.753119] regulator regulator.44: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.754757] regulator regulator.42: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.758067] regulator regulator.42: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.759724] regulator regulator.43: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.763018] regulator regulator.43: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.764674] regulator regulator.41: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.767938] regulator regulator.41: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.769600] regulator regulator.40: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.772858] regulator regulator.40: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.774482] regulator regulator.39: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.777746] regulator regulator.39: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.779368] regulator regulator.37: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.782615] regulator regulator.37: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.784231] regulator regulator.38: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.787445] regulator regulator.38: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.789085] regulator regulator.36: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.792313] regulator regulator.36: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.793945] regulator regulator.35: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.797193] regulator regulator.35: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.798809] regulator regulator.34: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.802081] regulator regulator.34: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.803703] regulator regulator.32: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.806941] regulator regulator.32: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.808576] regulator regulator.33: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.811786] regulator regulator.33: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.813430] regulator regulator.31: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.816684] regulator regulator.31: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.818301] regulator regulator.28: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.821561] regulator regulator.28: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.823174] regulator regulator.30: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.826406] regulator regulator.30: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.828035] regulator regulator.29: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.831253] regulator regulator.29: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.832890] regulator regulator.27: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.836116] regulator regulator.27: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.837742] regulator regulator.26: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.840985] regulator regulator.26: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.842603] regulator regulator.25: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.845856] regulator regulator.25: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.847477] regulator regulator.24: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.850706] regulator regulator.24: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.852343] regulator regulator.23: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.855556] regulator regulator.23: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.857190] regulator regulator.21: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.860435] regulator regulator.21: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.862048] regulator regulator.22: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.865297] regulator regulator.22: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.866918] regulator regulator.20: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.870159] regulator regulator.20: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.871806] regulator regulator.13: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.875037] regulator regulator.13: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.876674] regulator regulator.19: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.879911] regulator regulator.19: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.881525] regulator regulator.18: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.884781] regulator regulator.18: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.886400] regulator regulator.17: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.889622] regulator regulator.17: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.891255] regulator regulator.16: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.894473] regulator regulator.16: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.896100] regulator regulator.15: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.899308] regulator regulator.15: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.900915] regulator regulator.14: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.904151] regulator regulator.14: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.905757] regulator regulator.12: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-sub
+<6>[  148.908979] regulator regulator.12: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.910594] regulator regulator.11: PM: calling regulator_suspend @ 729, parent: firmware:power-management:pmic-main
+<6>[  148.913785] regulator regulator.11: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.915419] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management
+<6>[  148.918640] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.921861] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management
+<6>[  148.925096] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.928355] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management
+<6>[  148.931601] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.934863] exynos-acpm-protocol firmware:power-management: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.938126] exynos-acpm-protocol firmware:power-management: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.941409] max77705-hwmon max77705-hwmon.1.auto: PM: calling platform_pm_suspend @ 729, parent: 2-0036
+<6>[  148.944686] max77705-hwmon max77705-hwmon.1.auto: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.948006] max17042 max77705-battery.0.auto: PM: calling platform_pm_suspend @ 729, parent: 2-0036
+<6>[  148.951282] max17042 max77705-battery.0.auto: PM: platform_pm_suspend returned 0 after 1 usecs
+<6>[  148.954610] simple-framebuffer chosen:framebuffer: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961223] simple-framebuffer chosen:framebuffer: PM: platform_pm_suspend returned 0 after 3293 usecs
+<6>[  148.961245] backlight s6e3had-backlight: PM: calling backlight_suspend @ 729, parent: 19ec0000.backlight
+<6>[  148.961254] backlight s6e3had-backlight: PM: backlight_suspend returned 0 after 1 usecs
+<6>[  148.961272] psci-cpuidle psci-cpuidle: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961278] psci-cpuidle psci-cpuidle: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961286] regulator regulator.10: PM: calling regulator_suspend @ 729, parent: 2-0069
+<6>[  148.961294] regulator regulator.10: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961310] input input0: PM: calling input_dev_suspend @ 729, parent: 4-0048
+<6>[  148.961317] input input0: PM: input_dev_suspend returned 0 after 0 usecs
+<6>[  148.961334] regulator regulator.9: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+<6>[  148.961334] s6sy761 4-0048: PM: calling s6sy761_suspend @ 779, parent: i2c-4
+<6>[  148.961341] regulator regulator.9: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961351] regulator regulator.8: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+<6>[  148.961351] s6sy761 4-0048: PM: s6sy761_suspend returned 0 after 6 usecs
+<6>[  148.961360] regulator regulator.8: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961367] regulator regulator.7: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+<6>[  148.961374] regulator regulator.7: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961381] regulator regulator.6: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+<6>[  148.961388] regulator regulator.6: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961395] regulator regulator.5: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+<6>[  148.961402] regulator regulator.5: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961409] s2dos05 s2dos05-regulator: PM: calling platform_pm_suspend @ 729, parent: 1-0060
+<6>[  148.961415] s2dos05 s2dos05-regulator: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961428] sec-pmic-i2c 1-0060: PM: calling sec_pmic_suspend @ 779, parent: i2c-1
+<6>[  148.961438] sec-pmic-i2c 1-0060: PM: sec_pmic_suspend returned 0 after 0 usecs
+<6>[  148.961442] port 10840000.serial:0.0: PM: calling pm_runtime_force_suspend @ 729, parent: 10840000.serial:0
+<6>[  148.961446] port 10840000.serial:0.0: PM: pm_runtime_force_suspend returned 0 after 1 usecs
+<6>[  148.961667] exynos5-hsi2c 11f10000.i2c: PM: calling platform_pm_suspend @ 729, parent: 11f100c0.usi
+<6>[  148.961675] exynos5-hsi2c 11f10000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961682] samsung-uart 10840000.serial: PM: calling platform_pm_suspend @ 729, parent: 108400c0.usi
+<6>[  148.961723] samsung-uart 10840000.serial: PM: platform_pm_suspend returned 0 after 33 usecs
+<6>[  148.961731] exynos5-hsi2c 105d0000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105d00c0.usi
+<6>[  148.961737] exynos5-hsi2c 105d0000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961744] exynos5-hsi2c 105b0000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105b00c0.usi
+<6>[  148.961750] exynos5-hsi2c 105b0000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961758] exynos5-hsi2c 10570000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105700c0.usi
+<6>[  148.961764] exynos5-hsi2c 10570000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961772] exynos5-hsi2c 10560000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105600c0.usi
+<6>[  148.961778] exynos5-hsi2c 10560000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961786] exynos5-hsi2c 10550000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105500c0.usi
+<6>[  148.961792] exynos5-hsi2c 10550000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961801] exynos-pcie 113b0000.pcie: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.961808] exynos-pcie 113b0000.pcie: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961861] regulator regulator.2: PM: calling regulator_suspend @ 729, parent: regulator-ufs-vcc
+<6>[  148.961868] regulator regulator.2: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961875] regulator regulator.4: PM: calling regulator_suspend @ 729, parent: regulator-wlan
+<6>[  148.961882] regulator regulator.4: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961890] regulator regulator.3: PM: calling regulator_suspend @ 729, parent: regulator-vbat
+<6>[  148.961898] regulator regulator.3: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961906] regulator regulator.1: PM: calling regulator_suspend @ 729, parent: regulator-vdd-g3d
+<6>[  148.961913] regulator regulator.1: PM: regulator_suspend returned 0 after 0 usecs
+<6>[  148.961921] reg-fixed-voltage regulator-vbat: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961927] reg-fixed-voltage regulator-vbat: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961934] reg-fixed-voltage regulator-vdd-g3d: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961940] reg-fixed-voltage regulator-vdd-g3d: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961947] reg-fixed-voltage regulator-wlan: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961953] reg-fixed-voltage regulator-wlan: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961962] reg-fixed-voltage regulator-ufs-vcc: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961968] reg-fixed-voltage regulator-ufs-vcc: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961976] platform battery-cell: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961982] platform battery-cell: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.961989] gpio-keys gpio-keys: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.961996] gpio-keys gpio-keys: PM: platform_pm_suspend returned 0 after 1 usecs
+<6>[  148.962004] exynos2100-cmu 19e00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962010] exynos2100-cmu 19e00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962017] exynos2100-cmu 19c00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962023] exynos2100-cmu 19c00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962032] exynos2100-cmu 18400000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962039] exynos2100-cmu 18400000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962047] exynos2100-cmu 10a00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962053] exynos2100-cmu 10a00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962061] exynos-pd 15862480.power-domain: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962067] exynos-pd 15862480.power-domain: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962075] exynos-pd 15862300.power-domain: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962081] exynos-pd 15862300.power-domain: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962089] exynos-pd 15861880.power-domain: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962095] exynos-pd 15861880.power-domain: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962102] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: calling platform_pm_suspend @ 729, parent: 15860000.system-controller
+<6>[  148.962110] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962117] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: calling platform_pm_suspend @ 729, parent: 15860000.system-controller
+<6>[  148.962125] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962133] syscon-reboot 15860000.system-controller:syscon-reboot: PM: calling platform_pm_suspend @ 729, parent: 15860000.system-controller
+<6>[  148.962141] syscon-reboot 15860000.system-controller:syscon-reboot: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962149] platform 15860000.system-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962155] platform 15860000.system-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962163] s3c2410-wdt 10050000.watchdog: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962182] s3c2410-wdt 10050000.watchdog: PM: platform_pm_suspend returned 0 after 12 usecs
+<6>[  148.962191] samsung-pinctrl 15850000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962198] samsung-pinctrl 15850000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962211] samsung-pinctrl 14ec0000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962217] samsung-pinctrl 14ec0000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962241] samsung-pinctrl 14e30000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962247] samsung-pinctrl 14e30000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962255] samsung-ufs-phy 13104000.phy: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962261] samsung-ufs-phy 13104000.phy: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962271] samsung-pinctrl 11040000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962277] samsung-pinctrl 11040000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962284] platform 11020000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962290] platform 11020000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962296] exynos2100-cmu 11000000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962303] exynos2100-cmu 11000000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962310] exynos-usi 11f100c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962317] exynos-usi 11f100c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962328] samsung-pinctrl 11d30000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962334] samsung-pinctrl 11d30000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962341] platform 11d21000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962347] platform 11d21000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962353] exynos2100-cmu 11d00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962359] exynos2100-cmu 11d00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962367] exynos-usi 108400c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962373] exynos-usi 108400c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962380] platform 10721000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962386] platform 10721000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962402] samsung-pinctrl 10730000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962408] samsung-pinctrl 10730000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962415] exynos2100-cmu 10700000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962421] exynos2100-cmu 10700000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962428] exynos-usi 105d00c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962434] exynos-usi 105d00c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962441] exynos-usi 105b00c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962447] exynos-usi 105b00c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962455] exynos-usi 105700c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962461] exynos-usi 105700c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962468] exynos-usi 105600c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962473] exynos-usi 105600c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962481] exynos-usi 105500c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962487] exynos-usi 105500c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962494] platform 10421000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962500] platform 10421000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962515] samsung-pinctrl 10430000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962521] samsung-pinctrl 10430000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962529] exynos2100-cmu 10400000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962536] exynos2100-cmu 10400000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962543] platform 15980000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962549] platform 15980000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962556] platform 15960000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962561] platform 15960000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962569] platform 15940000.mailbox: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962575] platform 15940000.mailbox: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962583] exynos-acpm-mbox 15900000.mailbox: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962590] exynos-acpm-mbox 15900000.mailbox: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962597] platform 2039000.sram: PM: calling platform_pm_suspend @ 729, parent: soc@0
+<6>[  148.962602] platform 2039000.sram: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962615] simple-pm-bus soc@0: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.962621] simple-pm-bus soc@0: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962628] platform timer: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.962633] platform timer: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962640] psci-cpuidle-domain psci: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.962648] psci-cpuidle-domain psci: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962654] platform 8f000000.ramoops: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.962660] platform 8f000000.ramoops: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962668] ramoops ramoops: PM: calling platform_pm_suspend @ 729, parent: platform
+<6>[  148.962674] ramoops ramoops: PM: platform_pm_suspend returned 0 after 0 usecs
+<6>[  148.962682] regulator regulator.0: PM: calling regulator_suspend @ 729, parent: reg-dummy
+<6>[  148.962689] regulator regulator.0: PM: regulator_suspend returned 0 after 0 usecs
+<7>[  148.962712] PM: suspend of devices complete after 546.885 msecs
+<7>[  148.962718] PM: start suspend of devices complete after 548.636 msecs
+<6>[  148.963192] pci 0000:01:00.0: PM: calling pci_pm_suspend_late @ 71, parent: 0000:00:00.0
+<6>[  148.963217] pci 0000:01:00.0: PM: pci_pm_suspend_late returned 0 after 1 usecs
+<6>[  148.963236] pcieport 0000:00:00.0: PM: calling pci_pm_suspend_late @ 68, parent: pci0000:00
+<6>[  148.963249] pcieport 0000:00:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+<6>[  148.963559] samsung-pinctrl 15850000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+<6>[  148.963572] samsung-pinctrl 15850000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 0 usecs
+<6>[  148.963583] samsung-pinctrl 14ec0000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+<6>[  148.963591] samsung-pinctrl 14ec0000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 0 usecs
+<6>[  148.963611] samsung-pinctrl 14e30000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+<6>[  148.963619] samsung-pinctrl 14e30000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 1 usecs
+<6>[  148.963629] samsung-pinctrl 11040000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+<6>[  148.963655] samsung-pinctrl 11040000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 19 usecs
+<6>[  148.963668] samsung-pinctrl 11d30000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+<6>[  148.963703] samsung-pinctrl 11d30000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 28 usecs
+<6>[  148.963719] samsung-pinctrl 10730000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+<6>[  148.963793] samsung-pinctrl 10730000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 67 usecs
+<6>[  148.963810] samsung-pinctrl 10430000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+<6>[  148.963869] samsung-pinctrl 10430000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 52 usecs
+<7>[  148.963895] PM: late suspend of devices complete after 1.170 msecs
+<6>[  148.964316] cs35l41 5-0040: PM: calling cs35l41_sys_suspend_noirq @ 774, parent: i2c-5
+<6>[  148.964323] cs35l41 5-0041: PM: calling cs35l41_sys_suspend_noirq @ 68, parent: i2c-5
+<6>[  148.964329] cs35l41 5-0040: PM: cs35l41_sys_suspend_noirq returned 0 after 1 usecs
+<6>[  148.964343] panfrost 18500000.gpu: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<6>[  148.964352] cs35l41 5-0041: PM: cs35l41_sys_suspend_noirq returned 0 after 1 usecs
+<6>[  148.964374] pci 0000:01:00.0: PM: calling pci_pm_suspend_noirq @ 68, parent: 0000:00:00.0
+<6>[  148.964974] pci 0000:01:00.0: PM: pci_pm_suspend_noirq returned 0 after 584 usecs
+<6>[  148.964994] pcieport 0000:00:00.0: PM: calling pci_pm_suspend_noirq @ 780, parent: pci0000:00
+<6>[  148.968317] panfrost 18500000.gpu: PM: genpd_suspend_noirq returned 0 after 3962 usecs
+<6>[  148.968405] dwc3 10e00000.usb: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<6>[  148.968413] dwc3 10e00000.usb: PM: genpd_suspend_noirq returned 0 after 0 usecs
+<6>[  148.968422] exynos5_usb3drd_phy 10c00000.phy: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<6>[  148.968429] exynos5_usb3drd_phy 10c00000.phy: PM: genpd_suspend_noirq returned 0 after 0 usecs
+<6>[  148.968474] genpd genpd:2:chosen:framebuffer: PM: calling genpd_suspend_noirq @ 729, parent: none
+<6>[  148.972314] genpd genpd:2:chosen:framebuffer: PM: genpd_suspend_noirq returned 0 after 3832 usecs
+<6>[  148.972322] genpd genpd:1:chosen:framebuffer: PM: calling genpd_suspend_noirq @ 729, parent: none
+<6>[  148.976311] genpd genpd:1:chosen:framebuffer: PM: genpd_suspend_noirq returned 0 after 3980 usecs
+<6>[  148.976321] genpd genpd:0:chosen:framebuffer: PM: calling genpd_suspend_noirq @ 729, parent: none
+<6>[  148.976329] genpd genpd:0:chosen:framebuffer: PM: genpd_suspend_noirq returned 0 after 0 usecs
+<6>[  148.976338] exynos-dsim-backlight 19ec0000.backlight: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<6>[  148.976346] exynos-dsim-backlight 19ec0000.backlight: PM: genpd_suspend_noirq returned 0 after 0 usecs
+<6>[  148.976355] exynos-pd 15862100.power-domain: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<6>[  148.976363] exynos-pd 15862100.power-domain: PM: genpd_suspend_noirq returned 0 after 0 usecs
+<6>[  148.976371] exynos-pd 15862080.power-domain: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<6>[  148.980310] exynos-pd 15862080.power-domain: PM: genpd_suspend_noirq returned 0 after 3930 usecs
+<6>[  148.980316] pcieport 0000:00:00.0: PM: pci_pm_suspend_noirq returned 0 after 15312 usecs
+<6>[  148.980321] exynos-pd 15862000.power-domain: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<3>[  149.180307] Power domain power-domain@15862480 disable failed (status=0x1)
+<6>[  149.180318] exynos-pd 15862000.power-domain: PM: genpd_suspend_noirq returned 0 after 199989 usecs
+<6>[  149.180484] exynos5-hsi2c 11f10000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 11f100c0.usi
+<6>[  149.180495] exynos5-hsi2c 11f10000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 3 usecs
+<6>[  149.180505] exynos5-hsi2c 105d0000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105d00c0.usi
+<6>[  149.180515] exynos5-hsi2c 105d0000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 2 usecs
+<6>[  149.180523] exynos5-hsi2c 105b0000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105b00c0.usi
+<6>[  149.180533] exynos5-hsi2c 105b0000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+<6>[  149.180541] exynos5-hsi2c 10570000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105700c0.usi
+<6>[  149.180549] exynos5-hsi2c 10570000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+<6>[  149.180558] exynos5-hsi2c 10560000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105600c0.usi
+<6>[  149.180567] exynos5-hsi2c 10560000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+<6>[  149.180575] exynos5-hsi2c 10550000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105500c0.usi
+<6>[  149.180583] exynos5-hsi2c 10550000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+<6>[  149.180591] exynos-pcie 113b0000.pcie: PM: calling exynos_pcie_suspend_noirq @ 729, parent: soc@0
+<6>[  149.180601] exynos-pcie 113b0000.pcie: PM: exynos_pcie_suspend_noirq returned 0 after 0 usecs
+<6>[  149.180639] exynos2100-cmu 18c00000.clock-controller: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+<6>[  149.180647] exynos2100-cmu 18c00000.clock-controller: PM: genpd_suspend_noirq returned 0 after 0 usecs
+<6>[  149.180699] simple-pm-bus soc@0: PM: calling simple_pm_bus_suspend @ 729, parent: platform
+<6>[  149.180707] simple-pm-bus soc@0: PM: simple_pm_bus_suspend returned 0 after 0 usecs
+<7>[  149.180724] PM: noirq suspend of devices complete after 216.761 msecs
+<6>[  149.180729] PM: suspend debug: Waiting for 5 second(s).
+<4>[  153.824316] ------------[ cut here ]------------
+<4>[  153.824320] i2c i2c-2: Transfer while suspended
+<4>[  153.824334] WARNING: drivers/i2c/i2c-core.h:57 at __i2c_transfer+0x7b0/0x850, CPU#7: kworker/7:0/53
+<4>[  153.824344] Modules linked in: brcmutil p3s_dpkms(O) p3s_dp(O) s3c2410_wdt exynos2100_acpm_cpufreq ufs_exynos ufshcd_pltfrm ufshcd_core phy_exynos_ufs [last unloaded: brcmfmac]
+<4>[  153.824366] CPU: 7 UID: 0 PID: 53 Comm: kworker/7:0 Tainted: G S         O        7.3.0-p3s-rescue+ #1 PREEMPTLAZY 
+<4>[  153.824374] Tainted: [S]=CPU_OUT_OF_SPEC, [O]=OOT_MODULE
+<4>[  153.824378] Hardware name: Samsung Galaxy S21 Ultra 5G (SM-G998B) (DT)
+<4>[  153.824384] Workqueue: events max77705_poll_work
+<4>[  153.824392] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[  153.824398] pc : __i2c_transfer+0x7b0/0x850
+<4>[  153.824404] lr : __i2c_transfer+0x7b0/0x850
+<4>[  153.824410] sp : ffff800081b8bb90
+<4>[  153.824413] x29: ffff800081b8bb90 x28: 0000000000000000 x27: 0000000000000000
+<4>[  153.824422] x26: ffff000a7d16fae8 x25: 00000000fffffef7 x24: ffff00081e3b6370
+<4>[  153.824430] x23: ffff00081d079805 x22: ffff800081b8bc38 x21: 0000000000000002
+<4>[  153.824437] x20: ffff00081f88d080 x19: ffff00081f88d0f0 x18: 0000000000000006
+<4>[  153.824444] x17: 0000000000000000 x16: 0000000000000000 x15: ffff800081b8b77f
+<4>[  153.824452] x14: 0000000000000000 x13: 6465646e65707375 x12: 7320656c69687720
+<4>[  153.824459] x11: 726566736e617254 x10: 203a322d63326920 x9 : ffff800080286094
+<4>[  153.824466] x8 : 0000000000000765 x7 : ffff800081926bf0 x6 : ffff800081926bf0
+<4>[  153.824474] x5 : 3fffffffffffefff x4 : fffffffffffff000 x3 : 0000000000000000
+<4>[  153.824482] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff00081d852940
+<4>[  153.824489] Call trace:
+<4>[  153.824493]  __i2c_transfer+0x7b0/0x850 (P)
+<4>[  153.824500]  i2c_transfer+0x78/0x100
+<4>[  153.824506]  regmap_i2c_read+0x78/0xc8
+<4>[  153.824512]  _regmap_raw_read+0x10c/0x3d0
+<4>[  153.824518]  _regmap_bus_read+0x4c/0x90
+<4>[  153.824522]  _regmap_read+0x68/0x200
+<4>[  153.824527]  regmap_read+0x54/0x88
+<4>[  153.824532]  max77705_poll_work+0x48/0x110
+<4>[  153.824539]  process_one_work+0x1a8/0x518
+<4>[  153.824546]  worker_thread+0x190/0x320
+<4>[  153.824552]  kthread+0x138/0x150
+<4>[  153.824558]  ret_from_fork+0x10/0x20
+<4>[  153.824565] ---[ end trace 0000000000000000 ]---
+<3>[  153.824602] power_supply max77705-charger: driver failed to report `health' property: -108
+<3>[  153.824618] power_supply max170xx_battery: driver failed to report `health' property: -108
+<6>[  154.304377] simple-pm-bus soc@0: PM: calling simple_pm_bus_resume @ 729, parent: platform
+<6>[  154.304387] simple-pm-bus soc@0: PM: simple_pm_bus_resume returned 0 after 0 usecs
+<6>[  154.304410] exynos-usi 105500c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+<6>[  154.304440] exynos-usi 105500c0.usi: PM: exynos_usi_resume_noirq returned 0 after 21 usecs
+<6>[  154.304447] exynos-usi 105600c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+<6>[  154.304468] exynos-usi 105600c0.usi: PM: exynos_usi_resume_noirq returned 0 after 14 usecs
+<6>[  154.304475] exynos-usi 105700c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+<6>[  154.304486] exynos-usi 105700c0.usi: PM: exynos_usi_resume_noirq returned 0 after 5 usecs
+<6>[  154.304493] exynos-usi 105b00c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+<6>[  154.304514] exynos-usi 105b00c0.usi: PM: exynos_usi_resume_noirq returned 0 after 14 usecs
+<6>[  154.304521] exynos-usi 105d00c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+<6>[  154.304542] exynos-usi 105d00c0.usi: PM: exynos_usi_resume_noirq returned 0 after 14 usecs
+<6>[  154.304556] exynos-usi 108400c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+<6>[  154.304583] exynos-usi 108400c0.usi: PM: exynos_usi_resume_noirq returned 0 after 20 usecs
+<6>[  154.304593] exynos-usi 11f100c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+<6>[  154.304617] exynos-usi 11f100c0.usi: PM: exynos_usi_resume_noirq returned 0 after 17 usecs
+<6>[  154.304646] exynos2100-cmu 18c00000.clock-controller: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.304655] exynos2100-cmu 18c00000.clock-controller: PM: genpd_resume_noirq returned 0 after 0 usecs
+<6>[  154.304688] exynos-pcie 113b0000.pcie: PM: calling exynos_pcie_resume_noirq @ 729, parent: soc@0
+<6>[  154.304696] exynos-pcie 113b0000.pcie: PM: exynos_pcie_resume_noirq returned 0 after 0 usecs
+<6>[  154.304706] exynos5-hsi2c 10550000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105500c0.usi
+<6>[  154.304714] pcieport 0000:00:00.0: PM: calling pci_pm_resume_noirq @ 776, parent: pci0000:00
+<6>[  154.304729] exynos5-hsi2c 10550000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 15 usecs
+<6>[  154.304738] exynos5-hsi2c 10560000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105600c0.usi
+<6>[  154.304760] exynos5-hsi2c 10560000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 14 usecs
+<6>[  154.304769] exynos5-hsi2c 10570000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105700c0.usi
+<6>[  154.304780] exynos5-hsi2c 10570000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 4 usecs
+<6>[  154.304789] exynos5-hsi2c 105b0000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105b00c0.usi
+<6>[  154.304811] exynos5-hsi2c 105b0000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 14 usecs
+<6>[  154.304820] exynos5-hsi2c 105d0000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105d00c0.usi
+<6>[  154.304841] exynos5-hsi2c 105d0000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 14 usecs
+<6>[  154.304851] samsung-uart 10840000.serial: PM: calling s3c24xx_serial_resume_noirq @ 729, parent: 108400c0.usi
+<6>[  154.304875] samsung-uart 10840000.serial: PM: s3c24xx_serial_resume_noirq returned 0 after 16 usecs
+<6>[  154.304883] exynos5-hsi2c 11f10000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 11f100c0.usi
+<6>[  154.304908] exynos5-hsi2c 11f10000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 17 usecs
+<6>[  154.305035] exynos-pd 15862000.power-domain: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.305042] exynos-pd 15862000.power-domain: PM: genpd_resume_noirq returned 0 after 0 usecs
+<6>[  154.305051] exynos-pd 15862080.power-domain: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.308317] exynos-pd 15862080.power-domain: PM: genpd_resume_noirq returned 0 after 3259 usecs
+<6>[  154.308325] exynos-pd 15862100.power-domain: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.308333] exynos-pd 15862100.power-domain: PM: genpd_resume_noirq returned 0 after 0 usecs
+<6>[  154.308341] exynos-dsim-backlight 19ec0000.backlight: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.308348] exynos-dsim-backlight 19ec0000.backlight: PM: genpd_resume_noirq returned 0 after 0 usecs
+<6>[  154.308357] genpd genpd:0:chosen:framebuffer: PM: calling genpd_resume_noirq @ 729, parent: none
+<6>[  154.308364] genpd genpd:0:chosen:framebuffer: PM: genpd_resume_noirq returned 0 after 0 usecs
+<6>[  154.308372] genpd genpd:1:chosen:framebuffer: PM: calling genpd_resume_noirq @ 729, parent: none
+<6>[  154.312311] genpd genpd:1:chosen:framebuffer: PM: genpd_resume_noirq returned 0 after 3931 usecs
+<6>[  154.312321] genpd genpd:2:chosen:framebuffer: PM: calling genpd_resume_noirq @ 729, parent: none
+<6>[  154.316309] genpd genpd:2:chosen:framebuffer: PM: genpd_resume_noirq returned 0 after 3980 usecs
+<6>[  154.316347] cs35l41 5-0041: PM: calling cs35l41_sys_resume_noirq @ 68, parent: i2c-5
+<6>[  154.316347] cs35l41 5-0040: PM: calling cs35l41_sys_resume_noirq @ 782, parent: i2c-5
+<6>[  154.316355] exynos5_usb3drd_phy 10c00000.phy: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.316359] cs35l41 5-0040: PM: cs35l41_sys_resume_noirq returned 0 after 2 usecs
+<6>[  154.316364] cs35l41 5-0041: PM: cs35l41_sys_resume_noirq returned 0 after 1 usecs
+<6>[  154.316371] exynos5_usb3drd_phy 10c00000.phy: PM: genpd_resume_noirq returned 0 after 0 usecs
+<6>[  154.316386] dwc3 10e00000.usb: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.316393] dwc3 10e00000.usb: PM: genpd_resume_noirq returned 0 after 0 usecs
+<6>[  154.316498] panfrost 18500000.gpu: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+<6>[  154.320313] panfrost 18500000.gpu: PM: genpd_resume_noirq returned 0 after 3808 usecs
+<6>[  154.320336] pcieport 0000:00:00.0: PM: pci_pm_resume_noirq returned 0 after 15612 usecs
+<6>[  154.320353] pci 0000:01:00.0: PM: calling pci_pm_resume_noirq @ 68, parent: 0000:00:00.0
+<6>[  154.321050] pci 0000:01:00.0: PM: pci_pm_resume_noirq returned 0 after 675 usecs
+<7>[  154.321072] PM: noirq resume of devices complete after 16.757 msecs
+<6>[  154.321163] samsung-pinctrl 10430000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+<6>[  154.321222] samsung-pinctrl 10430000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 48 usecs
+<6>[  154.321238] samsung-pinctrl 10730000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+<6>[  154.321310] samsung-pinctrl 10730000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 64 usecs
+<6>[  154.321325] samsung-pinctrl 11d30000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+<6>[  154.321358] samsung-pinctrl 11d30000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 26 usecs
+<6>[  154.321368] samsung-pinctrl 11040000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+<6>[  154.321394] samsung-pinctrl 11040000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 18 usecs
+<6>[  154.321404] samsung-pinctrl 14e30000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+<6>[  154.321412] samsung-pinctrl 14e30000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 0 usecs
+<6>[  154.321426] samsung-pinctrl 14ec0000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+<6>[  154.321434] samsung-pinctrl 14ec0000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 0 usecs
+<6>[  154.321445] samsung-pinctrl 15850000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+<6>[  154.321452] samsung-pinctrl 15850000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 0 usecs
+<6>[  154.321519] pcieport 0000:00:00.0: PM: calling pci_pm_resume_early @ 71, parent: pci0000:00
+<6>[  154.321531] pcieport 0000:00:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+<6>[  154.321542] pci 0000:01:00.0: PM: calling pci_pm_resume_early @ 71, parent: 0000:00:00.0
+<6>[  154.321548] pci 0000:01:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+<7>[  154.321784] PM: early resume of devices complete after 0.676 msecs
+<6>[  154.321831] regulator regulator.0: PM: calling regulator_resume @ 729, parent: reg-dummy
+<6>[  154.321839] regulator regulator.0: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.321846] ramoops ramoops: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.321853] ramoops ramoops: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321860] platform 8f000000.ramoops: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.321866] platform 8f000000.ramoops: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321873] psci-cpuidle-domain psci: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.321879] psci-cpuidle-domain psci: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321887] platform timer: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.321892] platform timer: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321899] simple-pm-bus soc@0: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.321906] simple-pm-bus soc@0: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321917] platform 2039000.sram: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.321922] platform 2039000.sram: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321928] exynos-acpm-mbox 15900000.mailbox: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.321934] exynos-acpm-mbox 15900000.mailbox: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321942] platform 15940000.mailbox: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.321947] platform 15940000.mailbox: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321954] platform 15960000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.321960] platform 15960000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321967] platform 15980000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.321973] platform 15980000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321979] exynos2100-cmu 10400000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.321986] exynos2100-cmu 10400000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.321994] samsung-pinctrl 10430000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322000] samsung-pinctrl 10430000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322011] platform 10421000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322017] platform 10421000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322024] exynos-usi 105500c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322030] exynos-usi 105500c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322036] exynos-usi 105600c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322042] exynos-usi 105600c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322048] exynos-usi 105700c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322054] exynos-usi 105700c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322061] exynos-usi 105b00c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322068] exynos-usi 105b00c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322075] exynos-usi 105d00c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322081] exynos-usi 105d00c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322088] exynos2100-cmu 10700000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322094] exynos2100-cmu 10700000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322102] samsung-pinctrl 10730000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322108] samsung-pinctrl 10730000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322121] platform 10721000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322126] platform 10721000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322133] exynos-usi 108400c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322138] exynos-usi 108400c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322144] exynos2100-cmu 11d00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322150] exynos2100-cmu 11d00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322156] platform 11d21000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322162] platform 11d21000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322169] samsung-pinctrl 11d30000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322175] samsung-pinctrl 11d30000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322183] exynos-usi 11f100c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322189] exynos-usi 11f100c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322195] exynos2100-cmu 11000000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322201] exynos2100-cmu 11000000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322208] platform 11020000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322213] platform 11020000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322219] samsung-pinctrl 11040000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322225] samsung-pinctrl 11040000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322233] samsung-ufs-phy 13104000.phy: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322239] samsung-ufs-phy 13104000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322246] samsung-pinctrl 14e30000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322253] samsung-pinctrl 14e30000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322267] samsung-pinctrl 14ec0000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322273] samsung-pinctrl 14ec0000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322283] samsung-pinctrl 15850000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322288] samsung-pinctrl 15850000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322296] s3c2410-wdt 10050000.watchdog: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322309] s3c2410-wdt 10050000.watchdog: watchdog enabled
+<6>[  154.322313] s3c2410-wdt 10050000.watchdog: PM: platform_pm_resume returned 0 after 11 usecs
+<6>[  154.322320] platform 15860000.system-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322326] platform 15860000.system-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322332] syscon-reboot 15860000.system-controller:syscon-reboot: PM: calling platform_pm_resume @ 729, parent: 15860000.system-controller
+<6>[  154.322339] syscon-reboot 15860000.system-controller:syscon-reboot: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322346] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: calling platform_pm_resume @ 729, parent: 15860000.system-controller
+<6>[  154.322353] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322361] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: calling platform_pm_resume @ 729, parent: 15860000.system-controller
+<6>[  154.322367] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322375] exynos-pd 15861880.power-domain: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322380] exynos-pd 15861880.power-domain: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322388] exynos-pd 15862300.power-domain: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322394] exynos-pd 15862300.power-domain: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322400] exynos-pd 15862480.power-domain: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322406] exynos-pd 15862480.power-domain: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322412] exynos2100-cmu 10a00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322418] exynos2100-cmu 10a00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322424] exynos2100-cmu 18400000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322430] exynos2100-cmu 18400000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322437] exynos2100-cmu 19c00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322443] exynos2100-cmu 19c00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322449] exynos2100-cmu 19e00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322455] exynos2100-cmu 19e00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322461] gpio-keys gpio-keys: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.322475] gpio-keys gpio-keys: PM: platform_pm_resume returned 0 after 7 usecs
+<6>[  154.322481] platform battery-cell: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.322487] platform battery-cell: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322493] reg-fixed-voltage regulator-ufs-vcc: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.322500] reg-fixed-voltage regulator-ufs-vcc: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322507] reg-fixed-voltage regulator-wlan: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.322513] reg-fixed-voltage regulator-wlan: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322519] reg-fixed-voltage regulator-vdd-g3d: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.322525] reg-fixed-voltage regulator-vdd-g3d: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322532] reg-fixed-voltage regulator-vbat: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.322538] reg-fixed-voltage regulator-vbat: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322545] regulator regulator.1: PM: calling regulator_resume @ 729, parent: regulator-vdd-g3d
+<6>[  154.322553] regulator regulator.1: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.322560] regulator regulator.3: PM: calling regulator_resume @ 729, parent: regulator-vbat
+<6>[  154.322567] regulator regulator.3: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.322574] regulator regulator.4: PM: calling regulator_resume @ 729, parent: regulator-wlan
+<6>[  154.322580] regulator regulator.4: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.322587] regulator regulator.2: PM: calling regulator_resume @ 729, parent: regulator-ufs-vcc
+<6>[  154.322595] regulator regulator.2: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.322625] exynos-pcie 113b0000.pcie: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.322630] exynos-pcie 113b0000.pcie: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322638] exynos5-hsi2c 10550000.i2c: PM: calling platform_pm_resume @ 729, parent: 105500c0.usi
+<6>[  154.322643] exynos5-hsi2c 10550000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322645] pcieport 0000:00:00.0: PM: calling pci_pm_resume @ 778, parent: pci0000:00
+<6>[  154.322651] exynos5-hsi2c 10560000.i2c: PM: calling platform_pm_resume @ 729, parent: 105600c0.usi
+<6>[  154.322657] pcieport 0000:00:00.0: PM: pci_pm_resume returned 0 after 3 usecs
+<6>[  154.322658] exynos5-hsi2c 10560000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322664] pci 0000:01:00.0: PM: calling pci_pm_resume @ 778, parent: 0000:00:00.0
+<6>[  154.322668] pci 0000:01:00.0: PM: pci_pm_resume returned 0 after 0 usecs
+<6>[  154.322672] exynos5-hsi2c 10570000.i2c: PM: calling platform_pm_resume @ 729, parent: 105700c0.usi
+<6>[  154.322679] exynos5-hsi2c 10570000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322679] sec-pmic-i2c 1-0060: PM: calling sec_pmic_resume @ 780, parent: i2c-1
+<6>[  154.322686] exynos5-hsi2c 105b0000.i2c: PM: calling platform_pm_resume @ 729, parent: 105b00c0.usi
+<6>[  154.322690] sec-pmic-i2c 1-0060: PM: sec_pmic_resume returned 0 after 0 usecs
+<6>[  154.322698] exynos5-hsi2c 105b0000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322705] exynos5-hsi2c 105d0000.i2c: PM: calling platform_pm_resume @ 729, parent: 105d00c0.usi
+<6>[  154.322711] exynos5-hsi2c 105d0000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322722] samsung-uart 10840000.serial: PM: calling platform_pm_resume @ 729, parent: 108400c0.usi
+<6>[  154.322790] samsung-uart 10840000.serial: PM: platform_pm_resume returned 0 after 63 usecs
+<6>[  154.322797] exynos5-hsi2c 11f10000.i2c: PM: calling platform_pm_resume @ 729, parent: 11f100c0.usi
+<6>[  154.322802] exynos5-hsi2c 11f10000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322930] port 10840000.serial:0.0: PM: calling pm_runtime_force_resume @ 729, parent: 10840000.serial:0
+<6>[  154.322938] port 10840000.serial:0.0: PM: pm_runtime_force_resume returned 0 after 1 usecs
+<6>[  154.322952] s2dos05 s2dos05-regulator: PM: calling platform_pm_resume @ 729, parent: 1-0060
+<6>[  154.322958] s2dos05 s2dos05-regulator: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.322965] regulator regulator.5: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+<6>[  154.322972] regulator regulator.5: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.322980] regulator regulator.6: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+<6>[  154.322987] regulator regulator.6: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.322995] regulator regulator.7: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+<6>[  154.323001] regulator regulator.7: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.323008] regulator regulator.8: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+<6>[  154.323015] regulator regulator.8: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.323022] regulator regulator.9: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+<6>[  154.323018] s6sy761 4-0048: PM: calling s6sy761_resume @ 782, parent: i2c-4
+<6>[  154.323028] regulator regulator.9: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.465109] s6sy761 4-0048: PM: s6sy761_resume returned 0 after 142072 usecs
+<6>[  154.465136] input input0: PM: calling input_dev_resume @ 729, parent: 4-0048
+<6>[  154.465145] input input0: PM: input_dev_resume returned 0 after 0 usecs
+<6>[  154.465155] regulator regulator.10: PM: calling regulator_resume @ 729, parent: 2-0069
+<6>[  154.465162] regulator regulator.10: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.465170] psci-cpuidle psci-cpuidle: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.465176] psci-cpuidle psci-cpuidle: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.465187] backlight s6e3had-backlight: PM: calling backlight_resume @ 729, parent: 19ec0000.backlight
+<6>[  154.465194] backlight s6e3had-backlight: PM: backlight_resume returned 0 after 0 usecs
+<6>[  154.465202] simple-framebuffer chosen:framebuffer: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.476087] simple-framebuffer chosen:framebuffer: PM: platform_pm_resume returned 0 after 10877 usecs
+<6>[  154.483778] max17042 max77705-battery.0.auto: PM: calling platform_pm_resume @ 729, parent: 2-0036
+<6>[  154.491514] max17042 max77705-battery.0.auto: PM: platform_pm_resume returned 0 after 1 usecs
+<6>[  154.499192] max77705-hwmon max77705-hwmon.1.auto: PM: calling platform_pm_resume @ 729, parent: 2-0036
+<6>[  154.506950] max77705-hwmon max77705-hwmon.1.auto: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.514653] exynos-acpm-protocol firmware:power-management: PM: calling platform_pm_resume @ 729, parent: platform
+<6>[  154.517793] exynos-acpm-protocol firmware:power-management: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.525563] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+<6>[  154.533333] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.536505] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+<6>[  154.539660] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.542858] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+<6>[  154.551957] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: platform_pm_resume returned 0 after 1 usecs
+<6>[  154.556159] regulator regulator.11: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.560312] regulator regulator.11: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.562396] regulator regulator.12: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.566533] regulator regulator.12: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.568629] regulator regulator.14: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.572761] regulator regulator.14: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.574858] regulator regulator.15: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.578983] regulator regulator.15: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.581084] regulator regulator.16: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.585210] regulator regulator.16: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.587288] regulator regulator.17: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.591427] regulator regulator.17: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.593515] regulator regulator.18: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.597648] regulator regulator.18: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.599715] regulator regulator.19: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.603853] regulator regulator.19: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.605927] regulator regulator.13: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.610052] regulator regulator.13: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.612141] regulator regulator.20: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.612156] cs35l41 5-0040: PM: calling cs35l41_sys_resume @ 68, parent: i2c-5
+<6>[  154.612157] cs35l41 5-0041: PM: calling cs35l41_sys_resume @ 71, parent: i2c-5
+<6>[  154.612172] cs35l41 5-0041: PM: cs35l41_sys_resume returned 0 after 3 usecs
+<6>[  154.616251] regulator regulator.20: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.616259] regulator regulator.22: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.620843] cs35l41 5-0040: PM: cs35l41_sys_resume returned 0 after 4 usecs
+<6>[  154.622846] regulator regulator.22: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.637430] regulator regulator.21: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.641484] regulator regulator.21: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.643536] regulator regulator.23: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.647586] regulator regulator.23: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.649647] regulator regulator.24: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.653691] regulator regulator.24: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.655724] regulator regulator.25: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.659768] regulator regulator.25: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.661806] regulator regulator.26: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.665844] regulator regulator.26: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.667854] regulator regulator.27: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.671863] regulator regulator.27: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.673879] regulator regulator.29: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.677873] regulator regulator.29: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.679872] regulator regulator.30: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.683849] regulator regulator.30: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.685834] regulator regulator.28: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.689797] regulator regulator.28: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.691779] regulator regulator.31: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.695720] regulator regulator.31: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.697709] regulator regulator.33: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.701618] regulator regulator.33: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.703587] regulator regulator.32: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.707472] regulator regulator.32: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.709429] regulator regulator.34: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.713280] regulator regulator.34: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.715226] regulator regulator.35: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.719061] regulator regulator.35: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.720993] regulator regulator.36: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.724830] regulator regulator.36: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.726749] regulator regulator.38: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.730549] regulator regulator.38: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.732457] regulator regulator.37: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.736236] regulator regulator.37: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.738131] regulator regulator.39: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.741893] regulator regulator.39: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.743779] regulator regulator.40: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.747522] regulator regulator.40: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.749405] regulator regulator.41: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.753129] regulator regulator.41: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.754979] regulator regulator.43: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.758687] regulator regulator.43: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.760545] regulator regulator.42: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.764233] regulator regulator.42: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.766097] regulator regulator.44: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.769787] regulator regulator.44: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.771636] regulator regulator.45: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.775334] regulator regulator.45: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.777184] regulator regulator.46: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+<6>[  154.780876] regulator regulator.46: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.782723] regulator regulator.47: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.786432] regulator regulator.47: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.788288] platform 14020000.modem: PM: calling platform_pm_resume @ 729, parent: soc@0
+<6>[  154.792000] platform 14020000.modem: PM: platform_pm_resume returned 0 after 0 usecs
+<6>[  154.793873] regulator regulator.48: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.797602] regulator regulator.48: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.799462] regulator regulator.49: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.803188] regulator regulator.49: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.805056] regulator regulator.50: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.808786] regulator regulator.50: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.810651] regulator regulator.51: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.814387] regulator regulator.51: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.816257] regulator regulator.52: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.820023] regulator regulator.52: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.821918] regulator regulator.53: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.825697] regulator regulator.53: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.827591] regulator regulator.54: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.831354] regulator regulator.54: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.833252] regulator regulator.55: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.837021] regulator regulator.55: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.838918] regulator regulator.56: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.842668] regulator regulator.56: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.844578] regulator regulator.57: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.848342] regulator regulator.57: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.850234] regulator regulator.58: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.853993] regulator regulator.58: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.855893] regulator regulator.59: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.859643] regulator regulator.59: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.861542] regulator regulator.60: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.865294] regulator regulator.60: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.867202] regulator regulator.61: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.870968] regulator regulator.61: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.872877] regulator regulator.62: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.872908] tsl2510 3-0029: PM: calling tsl2510_resume @ 774, parent: i2c-3
+<6>[  154.876628] regulator regulator.62: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.876637] regulator regulator.63: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.876640] regulator regulator.63: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.876644] regulator regulator.64: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.876647] regulator regulator.64: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.876651] regulator regulator.65: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.886423] tsl2510 3-0029: PM: tsl2510_resume returned 0 after 5602 usecs
+<6>[  154.899648] regulator regulator.65: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.901538] regulator regulator.66: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.905310] regulator regulator.66: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.907188] regulator regulator.67: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+<6>[  154.910956] regulator regulator.67: PM: regulator_resume returned 0 after 0 usecs
+<6>[  154.912849] dwc3 10e00000.usb: PM: calling dwc3_plat_resume @ 729, parent: soc@0
+<0>[  168.016308] watchdog: CPU3: Watchdog detected hard LOCKUP on cpu 4
+<4>[  168.020534] Modules linked in: brcmutil p3s_dpkms(O) p3s_dp(O) s3c2410_wdt exynos2100_acpm_cpufreq ufs_exynos ufshcd_pltfrm ufshcd_core phy_exynos_ufs [last unloaded: brcmfmac]
+<6>[  168.020557] Sending NMI from CPU 3 to CPUs 4:
+<4>[  178.033762] After 10 seconds, these CPUS still haven't responded to the NMI: 4
+<0>[  178.037962] Kernel panic - not syncing: Hard LOCKUP
+<4>[  178.042085] CPU: 3 UID: 0 PID: 0 Comm: swapper/3 Tainted: G S      W  O        7.3.0-p3s-rescue+ #1 PREEMPTLAZY 
+<4>[  178.050312] Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN, [O]=OOT_MODULE
+<4>[  178.054420] Hardware name: Samsung Galaxy S21 Ultra 5G (SM-G998B) (DT)
+<4>[  178.058535] Call trace:
+<4>[  178.062611]  show_stack+0x20/0x40 (C)
+<4>[  178.066675]  dump_stack_lvl+0x60/0x80
+<4>[  178.070721]  dump_stack+0x18/0x24
+<4>[  178.074726]  vpanic+0x138/0x318
+<4>[  178.078699]  panic+0x68/0x78
+<4>[  178.082654]  nmi_panic+0x74/0x80
+<4>[  178.086579]  watchdog_hardlockup_check+0x1f0/0x2e0
+<4>[  178.090492]  watchdog_buddy_check_hardlockup+0x3c/0x60
+<4>[  178.094395]  watchdog_timer_fn+0xa8/0x2f0
+<4>[  178.098262]  __hrtimer_run_queues+0x124/0x358
+<4>[  178.102104]  hrtimer_run_queues+0xc0/0xf8
+<4>[  178.105937]  update_process_times+0x3c/0xf0
+<4>[  178.109742]  tick_nohz_handler+0x17c/0x1c8
+<4>[  178.113518]  tick_nohz_lowres_handler+0x40/0x68
+<4>[  178.117287]  arch_timer_handler_virt+0x3c/0x60
+<4>[  178.121029]  handle_percpu_devid_irq+0xb8/0x340
+<4>[  178.124744]  handle_irq_desc+0x3c/0x68
+<4>[  178.128441]  generic_handle_domain_irq+0x20/0x40
+<4>[  178.132119]  gic_handle_irq+0x54/0x140
+<4>[  178.135765]  call_on_irq_stack+0x30/0x88
+<4>[  178.139405]  do_interrupt_handler+0x88/0x98
+<4>[  178.143016]  el1_interrupt+0x3c/0x60
+<4>[  178.146597]  el1h_64_irq_handler+0x18/0x28
+<4>[  178.150155]  el1h_64_irq+0x6c/0x70
+<4>[  178.153673]  cpuidle_enter_state+0xb8/0x720 (P)
+<4>[  178.157175]  cpuidle_enter+0x40/0x60
+<4>[  178.160645]  do_idle+0x154/0x308
+<4>[  178.164078]  cpu_startup_entry+0x3c/0x50
+<4>[  178.167490]  secondary_start_kernel+0x118/0x140
+<4>[  178.170893]  __secondary_switched+0xc0/0xc8
+<2>[  178.174271] SMP: stopping secondary CPUs
+<4>[  179.232811] SMP: failed to stop secondary CPUs 4
+<0>[  179.236152] Kernel Offset: disabled
+<0>[  179.239454] CPU features: 0x0,70000000,00700028,01080a02,0800e20b
+<0>[  179.242764] Memory Limit: none
+====CONSOLE
+
+[  148.913785] regulator regulator.11: PM: regulator_suspend returned 0 after 0 usecs
+[  148.915419] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management
+[  148.918640] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.921861] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management
+[  148.925096] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.928355] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: calling platform_pm_suspend @ 729, parent: firmware:power-management
+[  148.931601] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.934863] exynos-acpm-protocol firmware:power-management: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.938126] exynos-acpm-protocol firmware:power-management: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.941409] max77705-hwmon max77705-hwmon.1.auto: PM: calling platform_pm_suspend @ 729, parent: 2-0036
+[  148.944686] max77705-hwmon max77705-hwmon.1.auto: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.948006] max17042 max77705-battery.0.auto: PM: calling platform_pm_suspend @ 729, parent: 2-0036
+[  148.951282] max17042 max77705-battery.0.auto: PM: platform_pm_suspend returned 0 after 1 usecs
+[  148.954610] simple-framebuffer chosen:framebuffer: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961223] simple-framebuffer chosen:framebuffer: PM: platform_pm_suspend returned 0 after 3293 usecs
+[  148.961245] backlight s6e3had-backlight: PM: calling backlight_suspend @ 729, parent: 19ec0000.backlight
+[  148.961254] backlight s6e3had-backlight: PM: backlight_suspend returned 0 after 1 usecs
+[  148.961272] psci-cpuidle psci-cpuidle: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961278] psci-cpuidle psci-cpuidle: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961286] regulator regulator.10: PM: calling regulator_suspend @ 729, parent: 2-0069
+[  148.961294] regulator regulator.10: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961310] input input0: PM: calling input_dev_suspend @ 729, parent: 4-0048
+[  148.961317] input input0: PM: input_dev_suspend returned 0 after 0 usecs
+[  148.961334] regulator regulator.9: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+[  148.961334] s6sy761 4-0048: PM: calling s6sy761_suspend @ 779, parent: i2c-4
+[  148.961341] regulator regulator.9: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961351] regulator regulator.8: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+[  148.961351] s6sy761 4-0048: PM: s6sy761_suspend returned 0 after 6 usecs
+[  148.961360] regulator regulator.8: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961367] regulator regulator.7: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+[  148.961374] regulator regulator.7: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961381] regulator regulator.6: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+[  148.961388] regulator regulator.6: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961395] regulator regulator.5: PM: calling regulator_suspend @ 729, parent: s2dos05-regulator
+[  148.961402] regulator regulator.5: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961409] s2dos05 s2dos05-regulator: PM: calling platform_pm_suspend @ 729, parent: 1-0060
+[  148.961415] s2dos05 s2dos05-regulator: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961428] sec-pmic-i2c 1-0060: PM: calling sec_pmic_suspend @ 779, parent: i2c-1
+[  148.961438] sec-pmic-i2c 1-0060: PM: sec_pmic_suspend returned 0 after 0 usecs
+[  148.961442] port 10840000.serial:0.0: PM: calling pm_runtime_force_suspend @ 729, parent: 10840000.serial:0
+[  148.961446] port 10840000.serial:0.0: PM: pm_runtime_force_suspend returned 0 after 1 usecs
+[  148.961667] exynos5-hsi2c 11f10000.i2c: PM: calling platform_pm_suspend @ 729, parent: 11f100c0.usi
+[  148.961675] exynos5-hsi2c 11f10000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961682] samsung-uart 10840000.serial: PM: calling platform_pm_suspend @ 729, parent: 108400c0.usi
+[  148.961723] samsung-uart 10840000.serial: PM: platform_pm_suspend returned 0 after 33 usecs
+[  148.961731] exynos5-hsi2c 105d0000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105d00c0.usi
+[  148.961737] exynos5-hsi2c 105d0000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961744] exynos5-hsi2c 105b0000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105b00c0.usi
+[  148.961750] exynos5-hsi2c 105b0000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961758] exynos5-hsi2c 10570000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105700c0.usi
+[  148.961764] exynos5-hsi2c 10570000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961772] exynos5-hsi2c 10560000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105600c0.usi
+[  148.961778] exynos5-hsi2c 10560000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961786] exynos5-hsi2c 10550000.i2c: PM: calling platform_pm_suspend @ 729, parent: 105500c0.usi
+[  148.961792] exynos5-hsi2c 10550000.i2c: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961801] exynos-pcie 113b0000.pcie: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.961808] exynos-pcie 113b0000.pcie: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961861] regulator regulator.2: PM: calling regulator_suspend @ 729, parent: regulator-ufs-vcc
+[  148.961868] regulator regulator.2: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961875] regulator regulator.4: PM: calling regulator_suspend @ 729, parent: regulator-wlan
+[  148.961882] regulator regulator.4: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961890] regulator regulator.3: PM: calling regulator_suspend @ 729, parent: regulator-vbat
+[  148.961898] regulator regulator.3: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961906] regulator regulator.1: PM: calling regulator_suspend @ 729, parent: regulator-vdd-g3d
+[  148.961913] regulator regulator.1: PM: regulator_suspend returned 0 after 0 usecs
+[  148.961921] reg-fixed-voltage regulator-vbat: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961927] reg-fixed-voltage regulator-vbat: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961934] reg-fixed-voltage regulator-vdd-g3d: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961940] reg-fixed-voltage regulator-vdd-g3d: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961947] reg-fixed-voltage regulator-wlan: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961953] reg-fixed-voltage regulator-wlan: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961962] reg-fixed-voltage regulator-ufs-vcc: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961968] reg-fixed-voltage regulator-ufs-vcc: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961976] platform battery-cell: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961982] platform battery-cell: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.961989] gpio-keys gpio-keys: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.961996] gpio-keys gpio-keys: PM: platform_pm_suspend returned 0 after 1 usecs
+[  148.962004] exynos2100-cmu 19e00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962010] exynos2100-cmu 19e00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962017] exynos2100-cmu 19c00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962023] exynos2100-cmu 19c00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962032] exynos2100-cmu 18400000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962039] exynos2100-cmu 18400000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962047] exynos2100-cmu 10a00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962053] exynos2100-cmu 10a00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962061] exynos-pd 15862480.power-domain: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962067] exynos-pd 15862480.power-domain: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962075] exynos-pd 15862300.power-domain: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962081] exynos-pd 15862300.power-domain: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962089] exynos-pd 15861880.power-domain: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962095] exynos-pd 15861880.power-domain: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962102] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: calling platform_pm_suspend @ 729, parent: 15860000.system-controller
+[  148.962110] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962117] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: calling platform_pm_suspend @ 729, parent: 15860000.system-controller
+[  148.962125] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962133] syscon-reboot 15860000.system-controller:syscon-reboot: PM: calling platform_pm_suspend @ 729, parent: 15860000.system-controller
+[  148.962141] syscon-reboot 15860000.system-controller:syscon-reboot: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962149] platform 15860000.system-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962155] platform 15860000.system-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962163] s3c2410-wdt 10050000.watchdog: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962182] s3c2410-wdt 10050000.watchdog: PM: platform_pm_suspend returned 0 after 12 usecs
+[  148.962191] samsung-pinctrl 15850000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962198] samsung-pinctrl 15850000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962211] samsung-pinctrl 14ec0000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962217] samsung-pinctrl 14ec0000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962241] samsung-pinctrl 14e30000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962247] samsung-pinctrl 14e30000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962255] samsung-ufs-phy 13104000.phy: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962261] samsung-ufs-phy 13104000.phy: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962271] samsung-pinctrl 11040000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962277] samsung-pinctrl 11040000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962284] platform 11020000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962290] platform 11020000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962296] exynos2100-cmu 11000000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962303] exynos2100-cmu 11000000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962310] exynos-usi 11f100c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962317] exynos-usi 11f100c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962328] samsung-pinctrl 11d30000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962334] samsung-pinctrl 11d30000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962341] platform 11d21000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962347] platform 11d21000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962353] exynos2100-cmu 11d00000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962359] exynos2100-cmu 11d00000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962367] exynos-usi 108400c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962373] exynos-usi 108400c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962380] platform 10721000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962386] platform 10721000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962402] samsung-pinctrl 10730000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962408] samsung-pinctrl 10730000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962415] exynos2100-cmu 10700000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962421] exynos2100-cmu 10700000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962428] exynos-usi 105d00c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962434] exynos-usi 105d00c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962441] exynos-usi 105b00c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962447] exynos-usi 105b00c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962455] exynos-usi 105700c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962461] exynos-usi 105700c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962468] exynos-usi 105600c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962473] exynos-usi 105600c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962481] exynos-usi 105500c0.usi: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962487] exynos-usi 105500c0.usi: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962494] platform 10421000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962500] platform 10421000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962515] samsung-pinctrl 10430000.pinctrl: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962521] samsung-pinctrl 10430000.pinctrl: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962529] exynos2100-cmu 10400000.clock-controller: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962536] exynos2100-cmu 10400000.clock-controller: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962543] platform 15980000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962549] platform 15980000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962556] platform 15960000.syscon: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962561] platform 15960000.syscon: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962569] platform 15940000.mailbox: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962575] platform 15940000.mailbox: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962583] exynos-acpm-mbox 15900000.mailbox: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962590] exynos-acpm-mbox 15900000.mailbox: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962597] platform 2039000.sram: PM: calling platform_pm_suspend @ 729, parent: soc@0
+[  148.962602] platform 2039000.sram: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962615] simple-pm-bus soc@0: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.962621] simple-pm-bus soc@0: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962628] platform timer: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.962633] platform timer: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962640] psci-cpuidle-domain psci: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.962648] psci-cpuidle-domain psci: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962654] platform 8f000000.ramoops: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.962660] platform 8f000000.ramoops: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962668] ramoops ramoops: PM: calling platform_pm_suspend @ 729, parent: platform
+[  148.962674] ramoops ramoops: PM: platform_pm_suspend returned 0 after 0 usecs
+[  148.962682] regulator regulator.0: PM: calling regulator_suspend @ 729, parent: reg-dummy
+[  148.962689] regulator regulator.0: PM: regulator_suspend returned 0 after 0 usecs
+[  148.962712] PM: suspend of devices complete after 546.885 msecs
+[  148.962718] PM: start suspend of devices complete after 548.636 msecs
+[  148.963192] pci 0000:01:00.0: PM: calling pci_pm_suspend_late @ 71, parent: 0000:00:00.0
+[  148.963217] pci 0000:01:00.0: PM: pci_pm_suspend_late returned 0 after 1 usecs
+[  148.963236] pcieport 0000:00:00.0: PM: calling pci_pm_suspend_late @ 68, parent: pci0000:00
+[  148.963249] pcieport 0000:00:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[  148.963559] samsung-pinctrl 15850000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+[  148.963572] samsung-pinctrl 15850000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 0 usecs
+[  148.963583] samsung-pinctrl 14ec0000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+[  148.963591] samsung-pinctrl 14ec0000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 0 usecs
+[  148.963611] samsung-pinctrl 14e30000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+[  148.963619] samsung-pinctrl 14e30000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 1 usecs
+[  148.963629] samsung-pinctrl 11040000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+[  148.963655] samsung-pinctrl 11040000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 19 usecs
+[  148.963668] samsung-pinctrl 11d30000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+[  148.963703] samsung-pinctrl 11d30000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 28 usecs
+[  148.963719] samsung-pinctrl 10730000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+[  148.963793] samsung-pinctrl 10730000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 67 usecs
+[  148.963810] samsung-pinctrl 10430000.pinctrl: PM: calling samsung_pinctrl_suspend @ 729, parent: soc@0
+[  148.963869] samsung-pinctrl 10430000.pinctrl: PM: samsung_pinctrl_suspend returned 0 after 52 usecs
+[  148.963895] PM: late suspend of devices complete after 1.170 msecs
+[  148.964316] cs35l41 5-0040: PM: calling cs35l41_sys_suspend_noirq @ 774, parent: i2c-5
+[  148.964323] cs35l41 5-0041: PM: calling cs35l41_sys_suspend_noirq @ 68, parent: i2c-5
+[  148.964329] cs35l41 5-0040: PM: cs35l41_sys_suspend_noirq returned 0 after 1 usecs
+[  148.964343] panfrost 18500000.gpu: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  148.964352] cs35l41 5-0041: PM: cs35l41_sys_suspend_noirq returned 0 after 1 usecs
+[  148.964374] pci 0000:01:00.0: PM: calling pci_pm_suspend_noirq @ 68, parent: 0000:00:00.0
+[  148.964974] pci 0000:01:00.0: PM: pci_pm_suspend_noirq returned 0 after 584 usecs
+[  148.964994] pcieport 0000:00:00.0: PM: calling pci_pm_suspend_noirq @ 780, parent: pci0000:00
+[  148.968317] panfrost 18500000.gpu: PM: genpd_suspend_noirq returned 0 after 3962 usecs
+[  148.968405] dwc3 10e00000.usb: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  148.968413] dwc3 10e00000.usb: PM: genpd_suspend_noirq returned 0 after 0 usecs
+[  148.968422] exynos5_usb3drd_phy 10c00000.phy: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  148.968429] exynos5_usb3drd_phy 10c00000.phy: PM: genpd_suspend_noirq returned 0 after 0 usecs
+[  148.968474] genpd genpd:2:chosen:framebuffer: PM: calling genpd_suspend_noirq @ 729, parent: none
+[  148.972314] genpd genpd:2:chosen:framebuffer: PM: genpd_suspend_noirq returned 0 after 3832 usecs
+[  148.972322] genpd genpd:1:chosen:framebuffer: PM: calling genpd_suspend_noirq @ 729, parent: none
+[  148.976311] genpd genpd:1:chosen:framebuffer: PM: genpd_suspend_noirq returned 0 after 3980 usecs
+[  148.976321] genpd genpd:0:chosen:framebuffer: PM: calling genpd_suspend_noirq @ 729, parent: none
+[  148.976329] genpd genpd:0:chosen:framebuffer: PM: genpd_suspend_noirq returned 0 after 0 usecs
+[  148.976338] exynos-dsim-backlight 19ec0000.backlight: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  148.976346] exynos-dsim-backlight 19ec0000.backlight: PM: genpd_suspend_noirq returned 0 after 0 usecs
+[  148.976355] exynos-pd 15862100.power-domain: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  148.976363] exynos-pd 15862100.power-domain: PM: genpd_suspend_noirq returned 0 after 0 usecs
+[  148.976371] exynos-pd 15862080.power-domain: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  148.980310] exynos-pd 15862080.power-domain: PM: genpd_suspend_noirq returned 0 after 3930 usecs
+[  148.980316] pcieport 0000:00:00.0: PM: pci_pm_suspend_noirq returned 0 after 15312 usecs
+[  148.980321] exynos-pd 15862000.power-domain: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  149.180307] Power domain power-domain@15862480 disable failed (status=0x1)
+[  149.180318] exynos-pd 15862000.power-domain: PM: genpd_suspend_noirq returned 0 after 199989 usecs
+[  149.180484] exynos5-hsi2c 11f10000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 11f100c0.usi
+[  149.180495] exynos5-hsi2c 11f10000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 3 usecs
+[  149.180505] exynos5-hsi2c 105d0000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105d00c0.usi
+[  149.180515] exynos5-hsi2c 105d0000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 2 usecs
+[  149.180523] exynos5-hsi2c 105b0000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105b00c0.usi
+[  149.180533] exynos5-hsi2c 105b0000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+[  149.180541] exynos5-hsi2c 10570000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105700c0.usi
+[  149.180549] exynos5-hsi2c 10570000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+[  149.180558] exynos5-hsi2c 10560000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105600c0.usi
+[  149.180567] exynos5-hsi2c 10560000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+[  149.180575] exynos5-hsi2c 10550000.i2c: PM: calling exynos5_i2c_suspend_noirq @ 729, parent: 105500c0.usi
+[  149.180583] exynos5-hsi2c 10550000.i2c: PM: exynos5_i2c_suspend_noirq returned 0 after 1 usecs
+[  149.180591] exynos-pcie 113b0000.pcie: PM: calling exynos_pcie_suspend_noirq @ 729, parent: soc@0
+[  149.180601] exynos-pcie 113b0000.pcie: PM: exynos_pcie_suspend_noirq returned 0 after 0 usecs
+[  149.180639] exynos2100-cmu 18c00000.clock-controller: PM: calling genpd_suspend_noirq @ 729, parent: soc@0
+[  149.180647] exynos2100-cmu 18c00000.clock-controller: PM: genpd_suspend_noirq returned 0 after 0 usecs
+[  149.180699] simple-pm-bus soc@0: PM: calling simple_pm_bus_suspend @ 729, parent: platform
+[  149.180707] simple-pm-bus soc@0: PM: simple_pm_bus_suspend returned 0 after 0 usecs
+[  149.180724] PM: noirq suspend of devices complete after 216.761 msecs
+[  149.180729] PM: suspend debug: Waiting for 5 second(s).
+[  153.824316] ------------[ cut here ]------------
+[  153.824320] i2c i2c-2: Transfer while suspended
+[  153.824334] WARNING: drivers/i2c/i2c-core.h:57 at __i2c_transfer+0x7b0/0x850, CPU#7: kworker/7:0/53
+[  153.824344] Modules linked in: brcmutil p3s_dpkms(O) p3s_dp(O) s3c2410_wdt exynos2100_acpm_cpufreq ufs_exynos ufshcd_pltfrm ufshcd_core phy_exynos_ufs [last unloaded: brcmfmac]
+[  153.824366] CPU: 7 UID: 0 PID: 53 Comm: kworker/7:0 Tainted: G S         O        7.3.0-p3s-rescue+ #1 PREEMPTLAZY 
+[  153.824374] Tainted: [S]=CPU_OUT_OF_SPEC, [O]=OOT_MODULE
+[  153.824378] Hardware name: Samsung Galaxy S21 Ultra 5G (SM-G998B) (DT)
+[  153.824384] Workqueue: events max77705_poll_work
+[  153.824392] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  153.824398] pc : __i2c_transfer+0x7b0/0x850
+[  153.824404] lr : __i2c_transfer+0x7b0/0x850
+[  153.824410] sp : ffff800081b8bb90
+[  153.824413] x29: ffff800081b8bb90 x28: 0000000000000000 x27: 0000000000000000
+[  153.824422] x26: ffff000a7d16fae8 x25: 00000000fffffef7 x24: ffff00081e3b6370
+[  153.824430] x23: ffff00081d079805 x22: ffff800081b8bc38 x21: 0000000000000002
+[  153.824437] x20: ffff00081f88d080 x19: ffff00081f88d0f0 x18: 0000000000000006
+[  153.824444] x17: 0000000000000000 x16: 0000000000000000 x15: ffff800081b8b77f
+[  153.824452] x14: 0000000000000000 x13: 6465646e65707375 x12: 7320656c69687720
+[  153.824459] x11: 726566736e617254 x10: 203a322d63326920 x9 : ffff800080286094
+[  153.824466] x8 : 0000000000000765 x7 : ffff800081926bf0 x6 : ffff800081926bf0
+[  153.824474] x5 : 3fffffffffffefff x4 : fffffffffffff000 x3 : 0000000000000000
+[  153.824482] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff00081d852940
+[  153.824489] Call trace:
+[  153.824493]  __i2c_transfer+0x7b0/0x850 (P)
+[  153.824500]  i2c_transfer+0x78/0x100
+[  153.824506]  regmap_i2c_read+0x78/0xc8
+[  153.824512]  _regmap_raw_read+0x10c/0x3d0
+[  153.824518]  _regmap_bus_read+0x4c/0x90
+[  153.824522]  _regmap_read+0x68/0x200
+[  153.824527]  regmap_read+0x54/0x88
+[  153.824532]  max77705_poll_work+0x48/0x110
+[  153.824539]  process_one_work+0x1a8/0x518
+[  153.824546]  worker_thread+0x190/0x320
+[  153.824552]  kthread+0x138/0x150
+[  153.824558]  ret_from_fork+0x10/0x20
+[  153.824565] ---[ end trace 0000000000000000 ]---
+[  153.824602] power_supply max77705-charger: driver failed to report `health' property: -108
+[  153.824618] power_supply max170xx_battery: driver failed to report `health' property: -108
+[  154.304377] simple-pm-bus soc@0: PM: calling simple_pm_bus_resume @ 729, parent: platform
+[  154.304387] simple-pm-bus soc@0: PM: simple_pm_bus_resume returned 0 after 0 usecs
+[  154.304410] exynos-usi 105500c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+[  154.304440] exynos-usi 105500c0.usi: PM: exynos_usi_resume_noirq returned 0 after 21 usecs
+[  154.304447] exynos-usi 105600c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+[  154.304468] exynos-usi 105600c0.usi: PM: exynos_usi_resume_noirq returned 0 after 14 usecs
+[  154.304475] exynos-usi 105700c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+[  154.304486] exynos-usi 105700c0.usi: PM: exynos_usi_resume_noirq returned 0 after 5 usecs
+[  154.304493] exynos-usi 105b00c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+[  154.304514] exynos-usi 105b00c0.usi: PM: exynos_usi_resume_noirq returned 0 after 14 usecs
+[  154.304521] exynos-usi 105d00c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+[  154.304542] exynos-usi 105d00c0.usi: PM: exynos_usi_resume_noirq returned 0 after 14 usecs
+[  154.304556] exynos-usi 108400c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+[  154.304583] exynos-usi 108400c0.usi: PM: exynos_usi_resume_noirq returned 0 after 20 usecs
+[  154.304593] exynos-usi 11f100c0.usi: PM: calling exynos_usi_resume_noirq @ 729, parent: soc@0
+[  154.304617] exynos-usi 11f100c0.usi: PM: exynos_usi_resume_noirq returned 0 after 17 usecs
+[  154.304646] exynos2100-cmu 18c00000.clock-controller: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.304655] exynos2100-cmu 18c00000.clock-controller: PM: genpd_resume_noirq returned 0 after 0 usecs
+[  154.304688] exynos-pcie 113b0000.pcie: PM: calling exynos_pcie_resume_noirq @ 729, parent: soc@0
+[  154.304696] exynos-pcie 113b0000.pcie: PM: exynos_pcie_resume_noirq returned 0 after 0 usecs
+[  154.304706] exynos5-hsi2c 10550000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105500c0.usi
+[  154.304714] pcieport 0000:00:00.0: PM: calling pci_pm_resume_noirq @ 776, parent: pci0000:00
+[  154.304729] exynos5-hsi2c 10550000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 15 usecs
+[  154.304738] exynos5-hsi2c 10560000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105600c0.usi
+[  154.304760] exynos5-hsi2c 10560000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 14 usecs
+[  154.304769] exynos5-hsi2c 10570000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105700c0.usi
+[  154.304780] exynos5-hsi2c 10570000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 4 usecs
+[  154.304789] exynos5-hsi2c 105b0000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105b00c0.usi
+[  154.304811] exynos5-hsi2c 105b0000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 14 usecs
+[  154.304820] exynos5-hsi2c 105d0000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 105d00c0.usi
+[  154.304841] exynos5-hsi2c 105d0000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 14 usecs
+[  154.304851] samsung-uart 10840000.serial: PM: calling s3c24xx_serial_resume_noirq @ 729, parent: 108400c0.usi
+[  154.304875] samsung-uart 10840000.serial: PM: s3c24xx_serial_resume_noirq returned 0 after 16 usecs
+[  154.304883] exynos5-hsi2c 11f10000.i2c: PM: calling exynos5_i2c_resume_noirq @ 729, parent: 11f100c0.usi
+[  154.304908] exynos5-hsi2c 11f10000.i2c: PM: exynos5_i2c_resume_noirq returned 0 after 17 usecs
+[  154.305035] exynos-pd 15862000.power-domain: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.305042] exynos-pd 15862000.power-domain: PM: genpd_resume_noirq returned 0 after 0 usecs
+[  154.305051] exynos-pd 15862080.power-domain: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.308317] exynos-pd 15862080.power-domain: PM: genpd_resume_noirq returned 0 after 3259 usecs
+[  154.308325] exynos-pd 15862100.power-domain: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.308333] exynos-pd 15862100.power-domain: PM: genpd_resume_noirq returned 0 after 0 usecs
+[  154.308341] exynos-dsim-backlight 19ec0000.backlight: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.308348] exynos-dsim-backlight 19ec0000.backlight: PM: genpd_resume_noirq returned 0 after 0 usecs
+[  154.308357] genpd genpd:0:chosen:framebuffer: PM: calling genpd_resume_noirq @ 729, parent: none
+[  154.308364] genpd genpd:0:chosen:framebuffer: PM: genpd_resume_noirq returned 0 after 0 usecs
+[  154.308372] genpd genpd:1:chosen:framebuffer: PM: calling genpd_resume_noirq @ 729, parent: none
+[  154.312311] genpd genpd:1:chosen:framebuffer: PM: genpd_resume_noirq returned 0 after 3931 usecs
+[  154.312321] genpd genpd:2:chosen:framebuffer: PM: calling genpd_resume_noirq @ 729, parent: none
+[  154.316309] genpd genpd:2:chosen:framebuffer: PM: genpd_resume_noirq returned 0 after 3980 usecs
+[  154.316347] cs35l41 5-0041: PM: calling cs35l41_sys_resume_noirq @ 68, parent: i2c-5
+[  154.316347] cs35l41 5-0040: PM: calling cs35l41_sys_resume_noirq @ 782, parent: i2c-5
+[  154.316355] exynos5_usb3drd_phy 10c00000.phy: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.316359] cs35l41 5-0040: PM: cs35l41_sys_resume_noirq returned 0 after 2 usecs
+[  154.316364] cs35l41 5-0041: PM: cs35l41_sys_resume_noirq returned 0 after 1 usecs
+[  154.316371] exynos5_usb3drd_phy 10c00000.phy: PM: genpd_resume_noirq returned 0 after 0 usecs
+[  154.316386] dwc3 10e00000.usb: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.316393] dwc3 10e00000.usb: PM: genpd_resume_noirq returned 0 after 0 usecs
+[  154.316498] panfrost 18500000.gpu: PM: calling genpd_resume_noirq @ 729, parent: soc@0
+[  154.320313] panfrost 18500000.gpu: PM: genpd_resume_noirq returned 0 after 3808 usecs
+[  154.320336] pcieport 0000:00:00.0: PM: pci_pm_resume_noirq returned 0 after 15612 usecs
+[  154.320353] pci 0000:01:00.0: PM: calling pci_pm_resume_noirq @ 68, parent: 0000:00:00.0
+[  154.321050] pci 0000:01:00.0: PM: pci_pm_resume_noirq returned 0 after 675 usecs
+[  154.321072] PM: noirq resume of devices complete after 16.757 msecs
+[  154.321163] samsung-pinctrl 10430000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+[  154.321222] samsung-pinctrl 10430000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 48 usecs
+[  154.321238] samsung-pinctrl 10730000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+[  154.321310] samsung-pinctrl 10730000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 64 usecs
+[  154.321325] samsung-pinctrl 11d30000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+[  154.321358] samsung-pinctrl 11d30000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 26 usecs
+[  154.321368] samsung-pinctrl 11040000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+[  154.321394] samsung-pinctrl 11040000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 18 usecs
+[  154.321404] samsung-pinctrl 14e30000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+[  154.321412] samsung-pinctrl 14e30000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 0 usecs
+[  154.321426] samsung-pinctrl 14ec0000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+[  154.321434] samsung-pinctrl 14ec0000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 0 usecs
+[  154.321445] samsung-pinctrl 15850000.pinctrl: PM: calling samsung_pinctrl_resume @ 729, parent: soc@0
+[  154.321452] samsung-pinctrl 15850000.pinctrl: PM: samsung_pinctrl_resume returned 0 after 0 usecs
+[  154.321519] pcieport 0000:00:00.0: PM: calling pci_pm_resume_early @ 71, parent: pci0000:00
+[  154.321531] pcieport 0000:00:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[  154.321542] pci 0000:01:00.0: PM: calling pci_pm_resume_early @ 71, parent: 0000:00:00.0
+[  154.321548] pci 0000:01:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[  154.321784] PM: early resume of devices complete after 0.676 msecs
+[  154.321831] regulator regulator.0: PM: calling regulator_resume @ 729, parent: reg-dummy
+[  154.321839] regulator regulator.0: PM: regulator_resume returned 0 after 0 usecs
+[  154.321846] ramoops ramoops: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.321853] ramoops ramoops: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321860] platform 8f000000.ramoops: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.321866] platform 8f000000.ramoops: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321873] psci-cpuidle-domain psci: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.321879] psci-cpuidle-domain psci: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321887] platform timer: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.321892] platform timer: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321899] simple-pm-bus soc@0: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.321906] simple-pm-bus soc@0: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321917] platform 2039000.sram: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.321922] platform 2039000.sram: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321928] exynos-acpm-mbox 15900000.mailbox: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.321934] exynos-acpm-mbox 15900000.mailbox: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321942] platform 15940000.mailbox: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.321947] platform 15940000.mailbox: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321954] platform 15960000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.321960] platform 15960000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321967] platform 15980000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.321973] platform 15980000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321979] exynos2100-cmu 10400000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.321986] exynos2100-cmu 10400000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.321994] samsung-pinctrl 10430000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322000] samsung-pinctrl 10430000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322011] platform 10421000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322017] platform 10421000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322024] exynos-usi 105500c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322030] exynos-usi 105500c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322036] exynos-usi 105600c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322042] exynos-usi 105600c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322048] exynos-usi 105700c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322054] exynos-usi 105700c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322061] exynos-usi 105b00c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322068] exynos-usi 105b00c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322075] exynos-usi 105d00c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322081] exynos-usi 105d00c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322088] exynos2100-cmu 10700000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322094] exynos2100-cmu 10700000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322102] samsung-pinctrl 10730000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322108] samsung-pinctrl 10730000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322121] platform 10721000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322126] platform 10721000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322133] exynos-usi 108400c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322138] exynos-usi 108400c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322144] exynos2100-cmu 11d00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322150] exynos2100-cmu 11d00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322156] platform 11d21000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322162] platform 11d21000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322169] samsung-pinctrl 11d30000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322175] samsung-pinctrl 11d30000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322183] exynos-usi 11f100c0.usi: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322189] exynos-usi 11f100c0.usi: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322195] exynos2100-cmu 11000000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322201] exynos2100-cmu 11000000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322208] platform 11020000.syscon: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322213] platform 11020000.syscon: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322219] samsung-pinctrl 11040000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322225] samsung-pinctrl 11040000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322233] samsung-ufs-phy 13104000.phy: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322239] samsung-ufs-phy 13104000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322246] samsung-pinctrl 14e30000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322253] samsung-pinctrl 14e30000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322267] samsung-pinctrl 14ec0000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322273] samsung-pinctrl 14ec0000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322283] samsung-pinctrl 15850000.pinctrl: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322288] samsung-pinctrl 15850000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322296] s3c2410-wdt 10050000.watchdog: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322309] s3c2410-wdt 10050000.watchdog: watchdog enabled
+[  154.322313] s3c2410-wdt 10050000.watchdog: PM: platform_pm_resume returned 0 after 11 usecs
+[  154.322320] platform 15860000.system-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322326] platform 15860000.system-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322332] syscon-reboot 15860000.system-controller:syscon-reboot: PM: calling platform_pm_resume @ 729, parent: 15860000.system-controller
+[  154.322339] syscon-reboot 15860000.system-controller:syscon-reboot: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322346] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: calling platform_pm_resume @ 729, parent: 15860000.system-controller
+[  154.322353] syscon-poweroff 15860000.system-controller:syscon-poweroff: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322361] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: calling platform_pm_resume @ 729, parent: 15860000.system-controller
+[  154.322367] syscon-reboot-mode 15860000.system-controller:reboot-mode: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322375] exynos-pd 15861880.power-domain: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322380] exynos-pd 15861880.power-domain: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322388] exynos-pd 15862300.power-domain: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322394] exynos-pd 15862300.power-domain: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322400] exynos-pd 15862480.power-domain: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322406] exynos-pd 15862480.power-domain: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322412] exynos2100-cmu 10a00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322418] exynos2100-cmu 10a00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322424] exynos2100-cmu 18400000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322430] exynos2100-cmu 18400000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322437] exynos2100-cmu 19c00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322443] exynos2100-cmu 19c00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322449] exynos2100-cmu 19e00000.clock-controller: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322455] exynos2100-cmu 19e00000.clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322461] gpio-keys gpio-keys: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.322475] gpio-keys gpio-keys: PM: platform_pm_resume returned 0 after 7 usecs
+[  154.322481] platform battery-cell: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.322487] platform battery-cell: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322493] reg-fixed-voltage regulator-ufs-vcc: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.322500] reg-fixed-voltage regulator-ufs-vcc: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322507] reg-fixed-voltage regulator-wlan: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.322513] reg-fixed-voltage regulator-wlan: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322519] reg-fixed-voltage regulator-vdd-g3d: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.322525] reg-fixed-voltage regulator-vdd-g3d: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322532] reg-fixed-voltage regulator-vbat: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.322538] reg-fixed-voltage regulator-vbat: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322545] regulator regulator.1: PM: calling regulator_resume @ 729, parent: regulator-vdd-g3d
+[  154.322553] regulator regulator.1: PM: regulator_resume returned 0 after 0 usecs
+[  154.322560] regulator regulator.3: PM: calling regulator_resume @ 729, parent: regulator-vbat
+[  154.322567] regulator regulator.3: PM: regulator_resume returned 0 after 0 usecs
+[  154.322574] regulator regulator.4: PM: calling regulator_resume @ 729, parent: regulator-wlan
+[  154.322580] regulator regulator.4: PM: regulator_resume returned 0 after 0 usecs
+[  154.322587] regulator regulator.2: PM: calling regulator_resume @ 729, parent: regulator-ufs-vcc
+[  154.322595] regulator regulator.2: PM: regulator_resume returned 0 after 0 usecs
+[  154.322625] exynos-pcie 113b0000.pcie: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.322630] exynos-pcie 113b0000.pcie: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322638] exynos5-hsi2c 10550000.i2c: PM: calling platform_pm_resume @ 729, parent: 105500c0.usi
+[  154.322643] exynos5-hsi2c 10550000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322645] pcieport 0000:00:00.0: PM: calling pci_pm_resume @ 778, parent: pci0000:00
+[  154.322651] exynos5-hsi2c 10560000.i2c: PM: calling platform_pm_resume @ 729, parent: 105600c0.usi
+[  154.322657] pcieport 0000:00:00.0: PM: pci_pm_resume returned 0 after 3 usecs
+[  154.322658] exynos5-hsi2c 10560000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322664] pci 0000:01:00.0: PM: calling pci_pm_resume @ 778, parent: 0000:00:00.0
+[  154.322668] pci 0000:01:00.0: PM: pci_pm_resume returned 0 after 0 usecs
+[  154.322672] exynos5-hsi2c 10570000.i2c: PM: calling platform_pm_resume @ 729, parent: 105700c0.usi
+[  154.322679] exynos5-hsi2c 10570000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322679] sec-pmic-i2c 1-0060: PM: calling sec_pmic_resume @ 780, parent: i2c-1
+[  154.322686] exynos5-hsi2c 105b0000.i2c: PM: calling platform_pm_resume @ 729, parent: 105b00c0.usi
+[  154.322690] sec-pmic-i2c 1-0060: PM: sec_pmic_resume returned 0 after 0 usecs
+[  154.322698] exynos5-hsi2c 105b0000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322705] exynos5-hsi2c 105d0000.i2c: PM: calling platform_pm_resume @ 729, parent: 105d00c0.usi
+[  154.322711] exynos5-hsi2c 105d0000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322722] samsung-uart 10840000.serial: PM: calling platform_pm_resume @ 729, parent: 108400c0.usi
+[  154.322790] samsung-uart 10840000.serial: PM: platform_pm_resume returned 0 after 63 usecs
+[  154.322797] exynos5-hsi2c 11f10000.i2c: PM: calling platform_pm_resume @ 729, parent: 11f100c0.usi
+[  154.322802] exynos5-hsi2c 11f10000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322930] port 10840000.serial:0.0: PM: calling pm_runtime_force_resume @ 729, parent: 10840000.serial:0
+[  154.322938] port 10840000.serial:0.0: PM: pm_runtime_force_resume returned 0 after 1 usecs
+[  154.322952] s2dos05 s2dos05-regulator: PM: calling platform_pm_resume @ 729, parent: 1-0060
+[  154.322958] s2dos05 s2dos05-regulator: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.322965] regulator regulator.5: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+[  154.322972] regulator regulator.5: PM: regulator_resume returned 0 after 0 usecs
+[  154.322980] regulator regulator.6: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+[  154.322987] regulator regulator.6: PM: regulator_resume returned 0 after 0 usecs
+[  154.322995] regulator regulator.7: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+[  154.323001] regulator regulator.7: PM: regulator_resume returned 0 after 0 usecs
+[  154.323008] regulator regulator.8: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+[  154.323015] regulator regulator.8: PM: regulator_resume returned 0 after 0 usecs
+[  154.323022] regulator regulator.9: PM: calling regulator_resume @ 729, parent: s2dos05-regulator
+[  154.323018] s6sy761 4-0048: PM: calling s6sy761_resume @ 782, parent: i2c-4
+[  154.323028] regulator regulator.9: PM: regulator_resume returned 0 after 0 usecs
+[  154.465109] s6sy761 4-0048: PM: s6sy761_resume returned 0 after 142072 usecs
+[  154.465136] input input0: PM: calling input_dev_resume @ 729, parent: 4-0048
+[  154.465145] input input0: PM: input_dev_resume returned 0 after 0 usecs
+[  154.465155] regulator regulator.10: PM: calling regulator_resume @ 729, parent: 2-0069
+[  154.465162] regulator regulator.10: PM: regulator_resume returned 0 after 0 usecs
+[  154.465170] psci-cpuidle psci-cpuidle: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.465176] psci-cpuidle psci-cpuidle: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.465187] backlight s6e3had-backlight: PM: calling backlight_resume @ 729, parent: 19ec0000.backlight
+[  154.465194] backlight s6e3had-backlight: PM: backlight_resume returned 0 after 0 usecs
+[  154.465202] simple-framebuffer chosen:framebuffer: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.476087] simple-framebuffer chosen:framebuffer: PM: platform_pm_resume returned 0 after 10877 usecs
+[  154.483778] max17042 max77705-battery.0.auto: PM: calling platform_pm_resume @ 729, parent: 2-0036
+[  154.491514] max17042 max77705-battery.0.auto: PM: platform_pm_resume returned 0 after 1 usecs
+[  154.499192] max77705-hwmon max77705-hwmon.1.auto: PM: calling platform_pm_resume @ 729, parent: 2-0036
+[  154.506950] max77705-hwmon max77705-hwmon.1.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.514653] exynos-acpm-protocol firmware:power-management: PM: calling platform_pm_resume @ 729, parent: platform
+[  154.517793] exynos-acpm-protocol firmware:power-management: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.525563] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+[  154.533333] s2mps2x-acpm-regulator firmware:power-management:pmic-main: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.536505] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+[  154.539660] exynos-acpm-tmu firmware:power-management:thermal-sensor: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.542858] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: calling platform_pm_resume @ 729, parent: firmware:power-management
+[  154.551957] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: PM: platform_pm_resume returned 0 after 1 usecs
+[  154.556159] regulator regulator.11: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.560312] regulator regulator.11: PM: regulator_resume returned 0 after 0 usecs
+[  154.562396] regulator regulator.12: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.566533] regulator regulator.12: PM: regulator_resume returned 0 after 0 usecs
+[  154.568629] regulator regulator.14: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.572761] regulator regulator.14: PM: regulator_resume returned 0 after 0 usecs
+[  154.574858] regulator regulator.15: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.578983] regulator regulator.15: PM: regulator_resume returned 0 after 0 usecs
+[  154.581084] regulator regulator.16: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.585210] regulator regulator.16: PM: regulator_resume returned 0 after 0 usecs
+[  154.587288] regulator regulator.17: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.591427] regulator regulator.17: PM: regulator_resume returned 0 after 0 usecs
+[  154.593515] regulator regulator.18: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.597648] regulator regulator.18: PM: regulator_resume returned 0 after 0 usecs
+[  154.599715] regulator regulator.19: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.603853] regulator regulator.19: PM: regulator_resume returned 0 after 0 usecs
+[  154.605927] regulator regulator.13: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.610052] regulator regulator.13: PM: regulator_resume returned 0 after 0 usecs
+[  154.612141] regulator regulator.20: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.612156] cs35l41 5-0040: PM: calling cs35l41_sys_resume @ 68, parent: i2c-5
+[  154.612157] cs35l41 5-0041: PM: calling cs35l41_sys_resume @ 71, parent: i2c-5
+[  154.612172] cs35l41 5-0041: PM: cs35l41_sys_resume returned 0 after 3 usecs
+[  154.616251] regulator regulator.20: PM: regulator_resume returned 0 after 0 usecs
+[  154.616259] regulator regulator.22: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.620843] cs35l41 5-0040: PM: cs35l41_sys_resume returned 0 after 4 usecs
+[  154.622846] regulator regulator.22: PM: regulator_resume returned 0 after 0 usecs
+[  154.637430] regulator regulator.21: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.641484] regulator regulator.21: PM: regulator_resume returned 0 after 0 usecs
+[  154.643536] regulator regulator.23: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.647586] regulator regulator.23: PM: regulator_resume returned 0 after 0 usecs
+[  154.649647] regulator regulator.24: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.653691] regulator regulator.24: PM: regulator_resume returned 0 after 0 usecs
+[  154.655724] regulator regulator.25: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.659768] regulator regulator.25: PM: regulator_resume returned 0 after 0 usecs
+[  154.661806] regulator regulator.26: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.665844] regulator regulator.26: PM: regulator_resume returned 0 after 0 usecs
+[  154.667854] regulator regulator.27: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.671863] regulator regulator.27: PM: regulator_resume returned 0 after 0 usecs
+[  154.673879] regulator regulator.29: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.677873] regulator regulator.29: PM: regulator_resume returned 0 after 0 usecs
+[  154.679872] regulator regulator.30: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.683849] regulator regulator.30: PM: regulator_resume returned 0 after 0 usecs
+[  154.685834] regulator regulator.28: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.689797] regulator regulator.28: PM: regulator_resume returned 0 after 0 usecs
+[  154.691779] regulator regulator.31: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.695720] regulator regulator.31: PM: regulator_resume returned 0 after 0 usecs
+[  154.697709] regulator regulator.33: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.701618] regulator regulator.33: PM: regulator_resume returned 0 after 0 usecs
+[  154.703587] regulator regulator.32: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.707472] regulator regulator.32: PM: regulator_resume returned 0 after 0 usecs
+[  154.709429] regulator regulator.34: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.713280] regulator regulator.34: PM: regulator_resume returned 0 after 0 usecs
+[  154.715226] regulator regulator.35: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.719061] regulator regulator.35: PM: regulator_resume returned 0 after 0 usecs
+[  154.720993] regulator regulator.36: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.724830] regulator regulator.36: PM: regulator_resume returned 0 after 0 usecs
+[  154.726749] regulator regulator.38: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.730549] regulator regulator.38: PM: regulator_resume returned 0 after 0 usecs
+[  154.732457] regulator regulator.37: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.736236] regulator regulator.37: PM: regulator_resume returned 0 after 0 usecs
+[  154.738131] regulator regulator.39: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.741893] regulator regulator.39: PM: regulator_resume returned 0 after 0 usecs
+[  154.743779] regulator regulator.40: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.747522] regulator regulator.40: PM: regulator_resume returned 0 after 0 usecs
+[  154.749405] regulator regulator.41: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.753129] regulator regulator.41: PM: regulator_resume returned 0 after 0 usecs
+[  154.754979] regulator regulator.43: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.758687] regulator regulator.43: PM: regulator_resume returned 0 after 0 usecs
+[  154.760545] regulator regulator.42: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.764233] regulator regulator.42: PM: regulator_resume returned 0 after 0 usecs
+[  154.766097] regulator regulator.44: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.769787] regulator regulator.44: PM: regulator_resume returned 0 after 0 usecs
+[  154.771636] regulator regulator.45: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.775334] regulator regulator.45: PM: regulator_resume returned 0 after 0 usecs
+[  154.777184] regulator regulator.46: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-sub
+[  154.780876] regulator regulator.46: PM: regulator_resume returned 0 after 0 usecs
+[  154.782723] regulator regulator.47: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.786432] regulator regulator.47: PM: regulator_resume returned 0 after 0 usecs
+[  154.788288] platform 14020000.modem: PM: calling platform_pm_resume @ 729, parent: soc@0
+[  154.792000] platform 14020000.modem: PM: platform_pm_resume returned 0 after 0 usecs
+[  154.793873] regulator regulator.48: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.797602] regulator regulator.48: PM: regulator_resume returned 0 after 0 usecs
+[  154.799462] regulator regulator.49: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.803188] regulator regulator.49: PM: regulator_resume returned 0 after 0 usecs
+[  154.805056] regulator regulator.50: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.808786] regulator regulator.50: PM: regulator_resume returned 0 after 0 usecs
+[  154.810651] regulator regulator.51: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.814387] regulator regulator.51: PM: regulator_resume returned 0 after 0 usecs
+[  154.816257] regulator regulator.52: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.820023] regulator regulator.52: PM: regulator_resume returned 0 after 0 usecs
+[  154.821918] regulator regulator.53: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.825697] regulator regulator.53: PM: regulator_resume returned 0 after 0 usecs
+[  154.827591] regulator regulator.54: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.831354] regulator regulator.54: PM: regulator_resume returned 0 after 0 usecs
+[  154.833252] regulator regulator.55: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.837021] regulator regulator.55: PM: regulator_resume returned 0 after 0 usecs
+[  154.838918] regulator regulator.56: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.842668] regulator regulator.56: PM: regulator_resume returned 0 after 0 usecs
+[  154.844578] regulator regulator.57: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.848342] regulator regulator.57: PM: regulator_resume returned 0 after 0 usecs
+[  154.850234] regulator regulator.58: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.853993] regulator regulator.58: PM: regulator_resume returned 0 after 0 usecs
+[  154.855893] regulator regulator.59: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.859643] regulator regulator.59: PM: regulator_resume returned 0 after 0 usecs
+[  154.861542] regulator regulator.60: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.865294] regulator regulator.60: PM: regulator_resume returned 0 after 0 usecs
+[  154.867202] regulator regulator.61: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.870968] regulator regulator.61: PM: regulator_resume returned 0 after 0 usecs
+[  154.872877] regulator regulator.62: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.872908] tsl2510 3-0029: PM: calling tsl2510_resume @ 774, parent: i2c-3
+[  154.876628] regulator regulator.62: PM: regulator_resume returned 0 after 0 usecs
+[  154.876637] regulator regulator.63: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.876640] regulator regulator.63: PM: regulator_resume returned 0 after 0 usecs
+[  154.876644] regulator regulator.64: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.876647] regulator regulator.64: PM: regulator_resume returned 0 after 0 usecs
+[  154.876651] regulator regulator.65: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.886423] tsl2510 3-0029: PM: tsl2510_resume returned 0 after 5602 usecs
+[  154.899648] regulator regulator.65: PM: regulator_resume returned 0 after 0 usecs
+[  154.901538] regulator regulator.66: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.905310] regulator regulator.66: PM: regulator_resume returned 0 after 0 usecs
+[  154.907188] regulator regulator.67: PM: calling regulator_resume @ 729, parent: firmware:power-management:pmic-main
+[  154.910956] regulator regulator.67: PM: regulator_resume returned 0 after 0 usecs
+[  154.912849] dwc3 10e00000.usb: PM: calling dwc3_plat_resume @ 729, parent: soc@0
+[  168.016308] watchdog: CPU3: Watchdog detected hard LOCKUP on cpu 4
+[  168.020534] Modules linked in: brcmutil p3s_dpkms(O) p3s_dp(O) s3c2410_wdt exynos2100_acpm_cpufreq ufs_exynos ufshcd_pltfrm ufshcd_core phy_exynos_ufs [last unloaded: brcmfmac]
+[  168.020557] Sending NMI from CPU 3 to CPUs 4:
+[  178.033762] After 10 seconds, these CPUS still haven't responded to the NMI: 4
+[  178.037962] Kernel panic - not syncing: Hard LOCKUP
+[  178.042085] CPU: 3 UID: 0 PID: 0 Comm: swapper/3 Tainted: G S      W  O        7.3.0-p3s-rescue+ #1 PREEMPTLAZY 
+[  178.050312] Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN, [O]=OOT_MODULE
+[  178.054420] Hardware name: Samsung Galaxy S21 Ultra 5G (SM-G998B) (DT)
+[  178.058535] Call trace:
+[  178.062611]  show_stack+0x20/0x40 (C)
+[  178.066675]  dump_stack_lvl+0x60/0x80
+[  178.070721]  dump_stack+0x18/0x24
+[  178.074726]  vpanic+0x138/0x318
+[  178.078699]  panic+0x68/0x78
+[  178.082654]  nmi_panic+0x74/0x80
+[  178.086579]  watchdog_hardlockup_check+0x1f0/0x2e0
+[  178.090492]  watchdog_buddy_check_hardlockup+0x3c/0x60
+[  178.094395]  watchdog_timer_fn+0xa8/0x2f0
+[  178.098262]  __hrtimer_run_queues+0x124/0x358
+[  178.102104]  hrtimer_run_queues+0xc0/0xf8
+[  178.105937]  update_process_times+0x3c/0xf0
+[  178.109742]  tick_nohz_handler+0x17c/0x1c8
+[  178.113518]  tick_nohz_lowres_handler+0x40/0x68
+[  178.117287]  arch_timer_handler_virt+0x3c/0x60
+[  178.121029]  handle_percpu_devid_irq+0xb8/0x340
+[  178.124744]  handle_irq_desc+0x3c/0x68
+[  178.128441]  generic_handle_domain_irq+0x20/0x40
+[  178.132119]  gic_handle_irq+0x54/0x140
+[  178.135765]  call_on_irq_stack+0x30/0x88
+[  178.139405]  do_interrupt_handler+0x88/0x98
+[  178.143016]  el1_interrupt+0x3c/0x60
+[  178.146597]  el1h_64_irq_handler+0x18/0x28
+[  178.150155]  el1h_64_irq+0x6c/0x70
+[  178.153673]  cpuidle_enter_state+0xb8/0x720 (P)
+[  178.157175]  cpuidle_enter+0x40/0x60
+[  178.160645]  do_idle+0x154/0x308
+[  178.164078]  cpu_startup_entry+0x3c/0x50
+[  178.167490]  secondary_start_kernel+0x118/0x140
+[  178.170893]  __secondary_switched+0xc0/0xc8
+[  178.174271] SMP: stopping secondary CPUs
+[  179.232811] SMP: failed to stop secondary CPUs 4
+[  179.236152] Kernel Offset: disabled
+[  179.239454] CPU features: 0x0,70000000,00700028,01080a02,0800e20b
+[  179.242764] Memory Limit: none
+[  179.253597] Rebooting in 10 seconds..

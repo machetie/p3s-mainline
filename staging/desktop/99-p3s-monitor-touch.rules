@@ -1,0 +1,7 @@
+# External USB-C monitor touch controller (222a:0001 "ILITEK ILITEK-TP").
+# niri maps every touchscreen onto the phone output (Unknown-1, 480x1067 logical
+# at 0,0). This per-device libinput matrix stretches and shifts the monitor's
+# touches onto its own output (1920x1080 logical at x=480 y=0):
+#   a = 1920/480 = 4   c = 480/480 = 1   e = 1080/1067 = 1.012184
+# Recompute if either output's scale, position, mode or rotation changes.
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ATTRS{idProduct}=="0001", ENV{LIBINPUT_CALIBRATION_MATRIX}="4 0 1 0 1.012184 0"

@@ -1,0 +1,15 @@
+[Unit]
+Description=p3s userspace thermal throttling (stopgap)
+After=systemd-modules-load.service
+
+[Service]
+ExecStart=/usr/local/bin/p3s-thermal
+# also covers a killed daemon, whose own trap never ran
+ExecStopPost=/usr/local/bin/p3s-thermal --restore
+Restart=always
+RestartSec=5
+OOMScoreAdjust=-900
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

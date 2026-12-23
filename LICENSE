@@ -1,0 +1,18 @@
+Licence note
+============
+
+Our own out-of-tree kernel modules (dp/p3s_*, diag/) and kernel
+patches (patches/) are licensed GPL-2.0-only. The licence text is in
+LICENSES/GPL-2.0. Where a file carries its own SPDX line or copyright notice,
+that applies.
+
+Third-party material keeps its own licence and copyright, for example:
+
+- dp/ref/vendor/: Samsung kernel sources, GPL-2.0.
+- dp/ref/t2s/*.c: from jimmycarles9991-glitch/t2s-mainline-linux, GPL-2.0.
+- drivers-oot/cs40l25/: by the author named in MODULE_AUTHOR, marked GPL-2.0.
+- patches/charger/: patches by their named authors, against the GPL-2.0 kernel.
+- staging/desktop/config.kdl: based on the niri default configuration
+  (see the niri project for its licence).
+
+No licence is granted here yet for the documentation and notes.

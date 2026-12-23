@@ -1,0 +1,2 @@
+obj-m := p3s_dpaudio.o
+ccflags-y += -I$(src)/../p3s_dp

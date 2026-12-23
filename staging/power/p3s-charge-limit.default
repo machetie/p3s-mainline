@@ -1,0 +1,8 @@
+# /etc/default/p3s-charge-limit: battery window in percent for p3s-charge-limit.service
+HIGH=80
+LOW=75
+# Float voltage (mV) held once HIGH is reached; 50 mV steps up to 4200.
+HOLD_MV=4150
+# Nothing is written while these are empty. Copy them from "p3s-charge-limit status".
+I2C_BUS=
+I2C_ADDR=

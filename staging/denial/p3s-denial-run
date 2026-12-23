@@ -1,0 +1,54 @@
+#!/bin/sh
+# usage: p3s-denial-run phone|desk|auto   (start through mesa-g78-env)
+# auto: desk when the USB-C monitor (DP-1) is connected, else phone.
+# Denial drives one KMS card per session, so docking means a session restart
+# (p3s-denial-dock does that).
+set -eu
+dp_connected() {
+  for f in /sys/class/drm/card*-DP-1/status; do
+    [ "$(cat "$f" 2>/dev/null)" = connected ] && return 0
+  done
+  return 1
+}
+mode=${1:-}
+if [ "$mode" = auto ]; then
+  mode=phone
+  # the monitor needs a few seconds after the modules load
+  for i in 1 2 3 4 5 6; do
+    if dp_connected; then mode=desk; break; fi
+    sleep 2
+  done
+fi
+# the panel is DSI-1 from kernel merged6 on, Unknown-1 before
+panel=Unknown-1; for c in /sys/class/drm/card*-DSI-1; do [ -e "$c" ] && panel=DSI-1; done
+case "$mode" in phone) conn=$panel profile=mobile ;; desk) conn=DP-1 profile=desktop ;; *) exit 2 ;; esac
+card= render=
+for c in /sys/class/drm/card*-"$conn"; do [ -e "$c" ] && { n=${c##*/}; card=/dev/dri/${n%%-*}; }; done
+for r in /sys/class/drm/renderD*; do
+  [ "$(basename "$(readlink -f "$r/device/driver")")" = panfrost ] && render=/dev/dri/${r##*/}
+done
+[ -n "$card" ] && [ -n "$render" ] || { echo "p3s-denial: no card for $conn or no panfrost" >&2; exit 1; }
+BL=/sys/class/backlight/s6e3had-backlight/bl_power
+mkdir -p /run/udev/rules.d
+if [ "$mode" = desk ]; then
+  # identity matrix for the monitor's touch panel (sorts after any niri rule)
+  echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ATTRS{idProduct}=="0001", ENV{LIBINPUT_CALIBRATION_MATRIX}="1 0 0 0 1 0"' >/run/udev/rules.d/99-zz-p3s-denial.rules
+  # the monitor's hub can go silent after output restarts: re-enumerate it
+  for d in /sys/bus/usb/devices/*; do
+    [ "$(cat "$d/idVendor" 2>/dev/null)" = 222a ] || continue
+    hub=${d%.*}
+    if [ "$hub" != "$d" ] && [ -w "$hub/authorized" ]; then
+      echo 0 >"$hub/authorized"; sleep 1; echo 1 >"$hub/authorized"; sleep 3
+    fi
+  done
+  [ -w "$BL" ] && echo 4 >"$BL" || true
+else
+  echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ENV{LIBINPUT_IGNORE_DEVICE}="1"' >/run/udev/rules.d/99-zz-p3s-denial.rules
+  [ -w "$BL" ] && echo 0 >"$BL" || true
+fi
+udevadm control --reload; udevadm trigger --subsystem-match=input --action=change; udevadm settle
+echo "$mode" >/run/p3s-denial-mode
+echo "p3s-denial: $mode mode on $card"
+export DENIAL_DRM_DEVICE="$card" DENIAL_RENDER_DEVICE="$render" DENIAL_SHELL_PROFILE="$profile"
+export DENIAL_NO_VULKAN=1 DENIAL_NO_RT=1 LANG=C.UTF-8
+exec denial-session

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Interim only, NOT wired to Denial's slider. usage: p3s-brightness [1-100]
+set -eu
+d=/sys/class/backlight/s6e3had-backlight
+max=$(cat "$d/max_brightness")
+if [ $# -eq 0 ]; then
+  echo "$(( ($(cat "$d/brightness") * 100 + max / 2) / max ))%"
+  exit 0
+fi
+case $1 in ''|*[!0-9]*) echo "usage: p3s-brightness [1-100]" >&2; exit 2 ;; esac
+[ "$1" -ge 1 ] && [ "$1" -le 100 ] || { echo "p3s-brightness: 1-100" >&2; exit 2; }
+echo "$(( max * $1 / 100 ))" >"$d/brightness"

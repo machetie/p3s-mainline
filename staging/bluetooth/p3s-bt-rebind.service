@@ -1,0 +1,18 @@
+# The Bluetooth driver is built in and runs its chip setup before the root
+# filesystem (and the firmware patch file) is there, so the first setup fails
+# ("Patch file not found", "Opcode 0x140c failed: -16") and hci0 stays hidden.
+# Rebinding once the firmware is reachable makes setup succeed.
+# Remove when the kernel carries the firmware built in (patches/bluetooth/0003).
+[Unit]
+Description=p3s: re-run Bluetooth chip setup with firmware available
+Before=bluetooth.service
+ConditionPathExists=/sys/bus/serial/drivers/hci_uart_bcm
+ConditionPathExists=/lib/firmware/brcm/BCM.samsung,p3s.hcd
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'D=/sys/bus/serial/drivers/hci_uart_bcm; [ -e $D/serial0-0 ] && echo serial0-0 > $D/unbind; sleep 1; echo serial0-0 > $D/bind; sleep 6'
+
+[Install]
+WantedBy=bluetooth.target multi-user.target

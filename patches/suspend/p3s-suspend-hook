@@ -1,0 +1,8 @@
+#!/bin/sh
+# Install as /usr/lib/systemd/system-sleep/p3s-suspend-hook (mode 755), or run
+# by hand with "pre suspend" / "post suspend" around a raw /sys/power/state write.
+# brcmfmac times out entering PCIe D3 (omnipha #148), so unload it across sleep.
+case "$1" in
+pre)	modprobe -r brcmfmac_wcc brcmfmac ;;
+post)	modprobe brcmfmac ;;
+esac

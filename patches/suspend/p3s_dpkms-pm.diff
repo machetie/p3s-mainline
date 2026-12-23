@@ -1,0 +1,43 @@
+--- a/drv.c	2026-12-23 03:18:51.667503726 +0000
++++ b/drv.c	2026-12-23 03:18:51.678303570 +0000
+@@ -22,6 +22,7 @@
+ #include <linux/string.h>
+ #include <linux/workqueue.h>
+ 
++#include <drm/drm_modeset_helper.h>
+ #include <drm/clients/drm_client_setup.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
+@@ -638,10 +639,32 @@
+ 		drm_atomic_helper_shutdown(&p->drm);
+ }
+ 
++static int p3s_suspend(struct device *dev)
++{
++	struct p3s_dpkms *p = dev_get_drvdata(dev);
++	int ret;
++
++	ret = drm_mode_config_helper_suspend(&p->drm);
++	if (ret)
++		return ret;
++	cancel_delayed_work_sync(&p->retry);
++	return 0;
++}
++
++static int p3s_resume(struct device *dev)
++{
++	struct p3s_dpkms *p = dev_get_drvdata(dev);
++
++	return drm_mode_config_helper_resume(&p->drm);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(p3s_pm_ops, p3s_suspend, p3s_resume);
++
+ static struct platform_driver p3s_platform_driver = {
+ 	.driver = {
+ 		.name		= P3S_NAME,
+ 		.probe_type	= PROBE_FORCE_SYNCHRONOUS,
++		.pm		= pm_sleep_ptr(&p3s_pm_ops),
+ 	},
+ 	.probe		= p3s_probe,
+ 	.remove		= p3s_remove,

@@ -1,0 +1,55 @@
+# secrets
+/keys/
+*.pem
+*.key
+*_rsa
+*_ed25519
+wifi-password*
+authorized_keys
+
+# firmware, device backups, third-party downloads
+/firmware-stock/
+/stock/
+/backups/
+/downloads/
+/tools/samloader/
+/toolchains/
+
+# build output and kernel worktrees (published separately)
+/out/
+/build/
+/src/
+build.log
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+*.order
+*.symvers
+*.img
+*.bin
+*.dtb
+*.dtbo
+*.wmfw
+*.hcd
+*.edid
+*.apk
+*.xz
+*.gz
+*.zip
+*.tar
+
+# snapshots
+/dp/*.before-*/
+/dp/p3s_panel_probe.panel-*/
+
+# stray file
+/x
+
+# not redistributable (no licence stated) or not ours
+/page
+/dp/ref/t2s/DP_OUT.md
+/dp/ref/t2s/t2s-dp.fragment
+/dp/ref/vendor/cmucal-*.c
+/patches/unboundsrv/*.patch

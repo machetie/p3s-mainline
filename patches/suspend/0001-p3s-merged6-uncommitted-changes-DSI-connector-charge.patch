@@ -1,0 +1,86 @@
+From 00ca6db4eb07f331ba1fff13abd10f8df9578851 Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 03:13:37 +0000
+Subject: [PATCH 1/7] p3s: merged6 uncommitted changes (DSI connector,
+ charge-current clamp)
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ arch/arm64/boot/dts/exynos/exynos2100-p3s.dts | 1 +
+ drivers/gpu/drm/sysfb/simpledrm.c             | 6 +++++-
+ drivers/power/supply/max77705_charger.c       | 2 +-
+ include/linux/power/max77705_charger.h        | 2 ++
+ 4 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+index c5503ab5a..86c84bb12 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
++++ b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+@@ -29,6 +29,7 @@ framebuffer: framebuffer {
+ 			compatible = "simple-framebuffer";
+ 			memory-region = <&cont_splash_mem>;
+ 			panel = <&display_panel>;
++			samsung,dsi-panel;
+ 			samsung,decon-trig = <0x00 0x19f00000 0x0030>;
+ 			clocks = <&cmu_dpub CLK_GOUT_DPUB_ACLK_DECON>,
+ 				 <&cmu_dpub CLK_GOUT_DPUB_AD_APB_DECON_MAIN_PCLKM>,
+diff --git a/drivers/gpu/drm/sysfb/simpledrm.c b/drivers/gpu/drm/sysfb/simpledrm.c
+index 7a83ecfe7..b510357f1 100644
+--- a/drivers/gpu/drm/sysfb/simpledrm.c
++++ b/drivers/gpu/drm/sysfb/simpledrm.c
+@@ -627,6 +627,7 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 	u16 width_mm = 0, height_mm = 0;
+ 	struct device_node *panel_node;
+ 	enum drm_panel_orientation orientation = DRM_MODE_PANEL_ORIENTATION_UNKNOWN;
++	int connector_type = DRM_MODE_CONNECTOR_Unknown;
+ 	const struct drm_format_info *format;
+ 	u64 size;
+ 	struct resource *res, *mem = NULL;
+@@ -710,6 +711,9 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 			drm_of_get_panel_orientation(panel_node, &orientation);
+ 			of_node_put(panel_node);
+ 		}
++		/* userspace pairs a backlight only with an internal panel */
++		if (of_property_read_bool(of_node, "samsung,dsi-panel"))
++			connector_type = DRM_MODE_CONNECTOR_DSI;
+ 	} else {
+ 		drm_err(dev, "no simplefb configuration found\n");
+ 		return ERR_PTR(-ENODEV);
+@@ -867,7 +871,7 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 
+ 	connector = &sdev->connector;
+ 	ret = drm_connector_init(dev, connector, &simpledrm_connector_funcs,
+-				 DRM_MODE_CONNECTOR_Unknown);
++				 connector_type);
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 	drm_connector_helper_add(connector, &simpledrm_connector_helper_funcs);
+diff --git a/drivers/power/supply/max77705_charger.c b/drivers/power/supply/max77705_charger.c
+index 846873d71..45c9948e4 100644
+--- a/drivers/power/supply/max77705_charger.c
++++ b/drivers/power/supply/max77705_charger.c
+@@ -468,7 +468,7 @@ static int max77705_set_property(struct power_supply *psy,
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
+ 		err = max77705_set_integer(chg, MAX77705_CHG_CC_LIM,
+ 					   MAX77705_CURRENT_CHGIN_MIN,
+-					   MAX77705_CURRENT_CHGIN_MAX,
++					   MAX77705_CURRENT_CHG_MAX,
+ 					   MAX77705_CURRENT_CHG_STEP,
+ 					   val->intval);
+ 		break;
+diff --git a/include/linux/power/max77705_charger.h b/include/linux/power/max77705_charger.h
+index a52315b2e..7cc0eb87f 100644
+--- a/include/linux/power/max77705_charger.h
++++ b/include/linux/power/max77705_charger.h
+@@ -132,6 +132,8 @@
+ #define MAX77705_CURRENT_CHG_STEP	50000
+ #define MAX77705_CURRENT_CHGIN_MIN	100000
+ #define MAX77705_CURRENT_CHGIN_MAX	3200000
++/* CHG_CC_LIM is a 6-bit field: more than 63 steps wraps to the lowest code */
++#define MAX77705_CURRENT_CHG_MAX	(63 * MAX77705_CURRENT_CHG_STEP)
+ /* vendor MINIMUM_INPUT_CURRENT, 300 mA, as a CHGIN_LIM code */
+ #define MAX77705_CHGIN_LIM_AICL_MIN	(300 / 25 - 1)
+ #define MAX77705_VBUS_DEFAULT_UV	5000000
+-- 
+2.47.3
+

@@ -1,0 +1,7 @@
+[Unit]
+Description=p3s: boot-loop guard and display modules before niri
+After=p3s-gpu-init.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/p3s-niri-pre

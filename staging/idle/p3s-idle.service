@@ -1,0 +1,15 @@
+[Unit]
+Description=p3s: deep CPU idle states (PMU handshake)
+After=multi-user.target
+# Suspend is not handled with the handshake armed.
+Conflicts=sleep.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/p3s-idle start
+ExecStop=/usr/local/bin/p3s-idle stop
+ExecStopPost=/usr/local/bin/p3s-idle stop
+
+[Install]
+WantedBy=graphical.target

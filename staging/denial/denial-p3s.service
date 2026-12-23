@@ -1,0 +1,29 @@
+# Denial on tty1 at boot: phone shell on the panel, or desktop shell on the
+# USB-C monitor when it is connected at start.
+# Back to niri over ssh:
+#   systemctl disable --now denial-p3s.service && systemctl enable --now niri-p3s.service
+# Console only: touch /etc/p3s-no-niri (the shared pre-service honours it).
+[Unit]
+Description=p3s: Denial session on tty1
+Requires=p3s-niri-pre.service
+After=p3s-niri-pre.service p3s-gpu-init.service systemd-user-sessions.service systemd-logind.service getty@tty1.service
+Wants=p3s-gpu-init.service p3s-denial-dock.service
+Conflicts=getty@tty1.service niri-p3s.service
+OnFailure=niri-p3s.service
+ConditionPathExists=/usr/local/bin/mesa-g78-env
+
+[Service]
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+# deniald exits 143 on a normal stop: not a failure, or the niri fallback hijacks a dock switch
+SuccessExitStatus=143 SIGTERM
+Environment=LIBSEAT_BACKEND=logind XDG_SESSION_TYPE=wayland
+ExecStart=/usr/local/bin/mesa-g78-env /usr/local/bin/p3s-denial-run auto
+
+[Install]
+WantedBy=graphical.target

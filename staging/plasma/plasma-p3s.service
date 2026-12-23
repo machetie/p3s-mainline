@@ -1,0 +1,28 @@
+# Plasma Mobile / Desktop on tty1, trial. Do NOT enable.
+# Start by hand:  systemctl start plasma-p3s     (stops denial-p3s)
+# Back:           systemctl start denial-p3s
+# Console only: touch /etc/p3s-no-niri (the shared pre-service honours it).
+[Unit]
+Description=p3s: Plasma session on tty1 (trial)
+Requires=p3s-niri-pre.service
+# After= the other sessions: their stop finishes before this start (and the reverse),
+# so two compositors never fight for DRM master.
+After=p3s-niri-pre.service p3s-gpu-init.service systemd-user-sessions.service systemd-logind.service getty@tty1.service denial-p3s.service niri-p3s.service
+Wants=p3s-gpu-init.service
+Conflicts=getty@tty1.service niri-p3s.service denial-p3s.service
+OnFailure=denial-p3s.service
+ConditionPathExists=/usr/local/bin/mesa-g78-env
+
+[Service]
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+SuccessExitStatus=143 SIGTERM
+TimeoutStopSec=20
+Environment=LIBSEAT_BACKEND=logind XDG_SESSION_TYPE=wayland
+ExecStart=/usr/local/bin/mesa-g78-env /usr/local/bin/p3s-plasma-run auto
+ExecStopPost=+/usr/local/bin/p3s-plasma-run stop

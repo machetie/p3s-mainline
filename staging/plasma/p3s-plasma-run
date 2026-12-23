@@ -1,0 +1,188 @@
+#!/bin/sh
+# usage: p3s-plasma-run [auto|both|single|phone|desk]   (start through mesa-g78-env)
+#        p3s-plasma-run stop                            (cleanup, from ExecStopPost)
+# auto:   KWin drives both cards if the DP-1 card exists, else the phone panel.
+# both:   both cards; p3s-plasma-dock swaps the shell live.
+# single: one card (desk if the monitor is plugged in); dock restarts the session.
+# phone, desk: one card, never restarted.
+# Overrides, one VAR=value per line, in /etc/p3s-plasma.conf (runbook, "knobs").
+# Citations are to KWin v6.8.4, https://invent.kde.org/plasma/kwin/-/blob/v6.8.4/
+set -eu
+BL=/sys/class/backlight/s6e3had-backlight/bl_power
+RULES=/run/udev/rules.d/99-zzz-p3s-plasma.rules
+
+udev_apply() {
+  udevadm control --reload
+  udevadm trigger --subsystem-match=input --action=change
+  udevadm settle
+}
+
+mode=${1:-auto}
+if [ "$mode" = stop ]; then
+  # PAMName moves children into a login session scope, outside the unit's cgroup,
+  # and Qt clients wait for a new compositor (QT_WAYLAND_RECONNECT) instead of
+  # exiting: end the whole tty1 session this launcher recorded.
+  if [ -r /run/p3s-plasma.session ]; then
+    loginctl terminate-session "$(cat /run/p3s-plasma.session)" 2>/dev/null || true
+    sleep 2
+  fi
+  # fallback; names are cut to 15 characters
+  for p in startplasma-way plasma_session ksmserver plasmashell kded6 kwin_wayland_wr kwin_wayland p3s-plasma-dock; do
+    pkill -x "$p" 2>/dev/null || true
+  done
+  sleep 2
+  pkill -KILL -x kwin_wayland 2>/dev/null || true
+  rm -f "$RULES" /run/p3s-plasma.env /run/p3s-plasma.mode /run/p3s-plasma.session
+  [ -w "$BL" ] && echo 0 >"$BL" || true
+  udev_apply
+  exit 0
+fi
+
+if [ "$mode" = inner ]; then
+  # inside dbus-run-session: the watcher needs this bus
+  /usr/local/bin/p3s-plasma-dock &
+  exec startplasmamobile
+fi
+
+# for "stop"; only the tty1 session, never an ssh one
+if [ "${XDG_VTNR:-}" = 1 ] && [ -n "${XDG_SESSION_ID:-}" ]; then
+  echo "$XDG_SESSION_ID" >/run/p3s-plasma.session
+else
+  rm -f /run/p3s-plasma.session
+fi
+
+[ -r /etc/p3s-plasma.conf ] && { set -a; . /etc/p3s-plasma.conf; set +a; }
+
+connector_card() { # $1 connector name; card numbers can change
+  for c in /sys/class/drm/card*-"$1"; do
+    [ -e "$c" ] && { n=${c##*/}; echo "/dev/dri/${n%%-*}"; return 0; }
+  done
+  return 1
+}
+dp_connected() {
+  for f in /sys/class/drm/card*-DP-1/status; do
+    [ "$(cat "$f" 2>/dev/null)" = connected ] && return 0
+  done
+  return 1
+}
+wait_dp() { for i in 1 2 3 4 5 6; do "$@" && return 0; sleep 2; done; return 1; }
+
+want=$mode
+case "$mode" in
+  auto) if wait_dp connector_card DP-1 >/dev/null; then mode=both; else mode=phone; fi ;;
+  single) if wait_dp dp_connected; then mode=desk; else mode=phone; fi ;;
+  both|phone|desk) ;;
+  *) echo "usage: p3s-plasma-run [auto|both|single|phone|desk|stop]" >&2; exit 2 ;;
+esac
+phone= dp=
+[ "$mode" = desk ] || phone=$(connector_card Unknown-1) || { echo "p3s-plasma: no card for Unknown-1" >&2; exit 1; }
+[ "$mode" = phone ] || dp=$(connector_card DP-1) || { echo "p3s-plasma: no card for DP-1" >&2; exit 1; }
+
+# A HOME of its own: root's niri and Denial settings stay untouched, uninstall is rm -rf.
+# (startplasmamobile hardcodes $HOME/.config, so XDG_CONFIG_HOME alone would not do.)
+export HOME=/root/plasma-home
+unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
+mkdir -p "$HOME/.config"
+cd "$HOME"
+
+# cfg <file> <group> [subgroup...] <key> <value>
+cfg() {
+  f=$1; shift
+  n=$#
+  i=0
+  while [ "$i" -lt $((n - 2)) ]; do set -- "$@" --group "$1"; shift; i=$((i + 1)); done
+  k=$1 v=$2; shift 2
+  kwriteconfig6 --file "$f" "$@" --key "$k" -- "$v"
+}
+# classic boot: kwin and plasmashell are children of this unit, inherit the Mesa
+# environment and die with it (plasma-workspace startkde/startplasma.cpp, useSystemdBoot)
+cfg startkderc General systemdBoot false
+cfg kscreenlockerrc Daemon Autolock false
+cfg kscreenlockerrc Daemon LockOnResume false
+cfg kscreenlockerrc Daemon Timeout 0
+# powerdevil PowerDevilProfileSettings.kcfg; 0 = NoAction
+for p in AC Battery LowBattery; do
+  cfg powerdevilrc $p Display DimDisplayWhenIdle false
+  cfg powerdevilrc $p Display TurnOffDisplayWhenIdle false
+  cfg powerdevilrc $p SuspendAndShutdown AutoSuspendAction 0
+  cfg powerdevilrc $p SuspendAndShutdown PowerButtonAction 0
+done
+cfg baloofilerc "Basic Settings" Indexing-Enabled false
+cfg kwalletrc Wallet Enabled false
+cfg ksmserverrc General loginMode emptySession
+cfg ksplashrc KSplash Engine none
+cfg kdeglobals KDE AnimationDurationFactor 0
+cfg kwinrc Plugins blurEnabled false
+cfg kwinrc Plugins contrastEnabled false
+cfg kwinrc Wayland InputMethod /usr/share/applications/org.kde.plasma.keyboard.desktop
+cfg kwinrc Wayland VirtualKeyboardEnabled true
+cfg plasmamobilerc General convergenceModeEnabled false
+# plasmashell persists a software fallback after one GL failure (plasma-workspace
+# shell/main.cpp): drop it, so every start tries the GPU again
+for f in kdeglobals plasmashellrc; do
+  kwriteconfig6 --file $f --group QtQuickRendererSettings --key SceneGraphBackend --delete
+done
+
+# Touch to output: KWin reads OutputName from kcminputrc [Libinput][vendor][product][name]
+# (src/backends/libinput/connection.cpp applyDeviceConfig, device.cpp loadConfiguration).
+# Without it a touchscreen is matched by size, else goes to the first output.
+map_touch() { # $1 name pattern, $2 output
+  awk -v pat="$1" '
+    /^I:/ { match($0, /Vendor=[0-9a-f]+/); v = substr($0, RSTART+7, RLENGTH-7)
+            match($0, /Product=[0-9a-f]+/); p = substr($0, RSTART+8, RLENGTH-8) }
+    /^N:/ { n = $0; sub(/^N: Name="/, "", n); sub(/"$/, "", n); if (n ~ pat) print v "|" p "|" n }
+  ' /proc/bus/input/devices |
+  while IFS='|' read -r v p n; do
+    cfg kcminputrc Libinput "$((0x$v))" "$((0x$p))" "$n" OutputName "$2"
+  done
+}
+map_touch s6sy761 Unknown-1
+map_touch ILITEK DP-1
+
+# Udev: drop Denial's leftover rule (it can ignore the monitor touch; its
+# launcher rewrites it on every start). Identity matrix overrides the niri rule.
+rm -f /run/udev/rules.d/99-zz-p3s-denial.rules
+mkdir -p /run/udev/rules.d
+{
+  echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ATTRS{idProduct}=="0001", ENV{LIBINPUT_CALIBRATION_MATRIX}="1 0 0 0 1 0"'
+  [ "$mode" = phone ] && echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ENV{LIBINPUT_IGNORE_DEVICE}="1"'
+  [ "$mode" = desk ] && echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="*s6sy761*", ENV{LIBINPUT_IGNORE_DEVICE}="1"'
+  true
+} >"$RULES"
+if [ -n "$dp" ] && dp_connected; then
+  # the monitor's hub can go silent after output restarts: re-enumerate it
+  for d in /sys/bus/usb/devices/*; do
+    [ "$(cat "$d/idVendor" 2>/dev/null)" = 222a ] || continue
+    hub=${d%.*}
+    if [ "$hub" != "$d" ] && [ -w "$hub/authorized" ]; then
+      echo 0 >"$hub/authorized"; sleep 1; echo 1 >"$hub/authorized"; sleep 3
+    fi
+  done
+fi
+udev_apply
+if [ "$mode" = desk ]; then b=4; else b=0; fi
+[ -w "$BL" ] && echo "$b" >"$BL" || true
+
+# Only explicitly listed cards are opened, split on ':' (src/backends/drm/drm_backend.cpp
+# DrmBackend::initialize). The renderer is chosen for the first listed card
+# (src/compositor.cpp selectRenderDevice). The render node is found by udev.
+# the card in use goes first: the panel, or the monitor when started docked
+if [ -z "$phone" ] || [ -z "$dp" ]; then devs=$phone$dp
+elif dp_connected; then devs=$dp:$phone
+else devs=$phone:$dp
+fi
+export KWIN_DRM_DEVICES="$devs"
+# No Vulkan driver exists here (src/core/renderdevice.cpp s_disableVulkan).
+export KWIN_DISABLE_VULKAN=1
+# Ask for OpenGL compositing ("O2ES" is an accepted value,
+# src/compositor.cpp attemptOpenGLCompositing).
+export KWIN_COMPOSE=O2ES
+# Qt Quick clients on OpenGL, never Vulkan: https://doc.qt.io/qt-6/qtquick-visualcanvas-scenegraph.html
+export QSG_RHI_BACKEND=opengl
+export LANG=C.UTF-8 XDG_SESSION_TYPE=wayland
+
+# for p3s-plasma-dock
+export P3S_MODE="$mode" P3S_WANT="$want"
+echo "$mode" >/run/p3s-plasma.mode
+echo "p3s-plasma: $mode mode, KWIN_DRM_DEVICES=$devs"
+exec dbus-run-session /usr/local/bin/p3s-plasma-run inner

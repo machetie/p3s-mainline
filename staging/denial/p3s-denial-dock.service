@@ -1,0 +1,7 @@
+[Unit]
+Description=p3s: restart Denial when the monitor is plugged in or removed
+BindsTo=denial-p3s.service
+After=denial-p3s.service
+
+[Service]
+ExecStart=/usr/local/bin/p3s-denial-dock

@@ -1,0 +1,247 @@
+#!/bin/sh
+# p3s-thermal: userspace throttling stopgap for the Galaxy S21 Ultra (p3s).
+#
+# Polls the four SoC thermal zones and caps cpufreq scaling_max_freq in steps.
+# It adds to the kernel's own thermal cap (the lower one wins); it does not
+# replace the 110 C critical trip.
+#
+# usage: p3s-thermal                       run the daemon
+#        p3s-thermal --dry-run TEMP_C...   print decisions for a temperature
+#                                          sequence; writes and stops nothing
+#        p3s-thermal --restore             set every policy to its highest
+#                                          frequency and exit
+#
+# Settings (environment or /etc/p3s-thermal.conf):
+#   STOP_UNITS   units to "systemctl stop" at STOP_C (space separated)
+#   STOP_C       last-resort temperature, default 95
+#   HYST_C       hysteresis for stepping down, default 5
+set -u
+
+CONF=${P3S_CONF:-/etc/p3s-thermal.conf}
+# shellcheck disable=SC1090
+[ -r "$CONF" ] && . "$CONF"
+
+SYSFS=${P3S_SYSFS:-/sys}
+STOP_UNITS=${STOP_UNITS:-}
+STOP_C=${STOP_C:-95}
+HYST_C=${HYST_C:-5}
+FAST=${P3S_FAST:-5}	# poll interval above 60 C or while capped
+SLOW=${P3S_SLOW:-15}	# poll interval otherwise
+SYSTEMCTL=${P3S_SYSTEMCTL:-systemctl}
+ZONES="big-thermal mid-thermal little-thermal gpu-thermal"
+
+level=0
+stopped=0
+dry=0
+sleeper=
+last7= last4= last0=	# frequency we last wrote, empty if never
+seen=			# zones that have read successfully
+failing=		# zones whose failure has been logged
+missing=		# policies whose absence has been logged
+
+log() { echo "p3s-thermal: $*"; }
+
+# has LIST WORD
+has() { case " $1 " in *" $2 "*) return 0 ;; esac; return 1; }
+
+# Sets temp (millidegrees, hottest readable zone, empty if none) and partial
+# (1 if a zone that used to read now does not).
+read_zones() {
+	temp= partial=0 ok=
+	for z in "$SYSFS"/class/thermal/thermal_zone*; do
+		type=
+		{ read -r type < "$z/type"; } 2>/dev/null
+		has "$ZONES" "$type" || continue
+		t=
+		{ read -r t < "$z/temp"; } 2>/dev/null
+		case $t in ''|-|*[!0-9-]*|?*-*) continue ;; esac
+		[ "$t" -gt -40000 ] && [ "$t" -lt 150000 ] || continue
+		ok="$ok $type"
+		has "$seen" "$type" || seen="$seen $type"
+		if [ -z "$temp" ] || [ "$t" -gt "$temp" ]; then temp=$t; fi
+	done
+	for type in $ZONES; do
+		if has "$ok" "$type"; then
+			if has "$failing" "$type"; then
+				log "zone $type reads again"
+				new=
+				for f in $failing; do [ "$f" = "$type" ] || new="$new $f"; done
+				failing=$new
+			fi
+			continue
+		fi
+		has "$seen" "$type" && partial=1
+		if ! has "$failing" "$type"; then
+			failing="$failing $type"
+			log "warning: cannot read zone $type"
+		fi
+	done
+}
+
+# threshold LEVEL: temperature in C at which the level is entered
+threshold() {
+	case $1 in 1) echo 70 ;; 2) echo 75 ;; 3) echo 80 ;; 4) echo 85 ;; 5) echo 90 ;; esac
+}
+
+# percent LEVEL POLICY: cap as percent of the highest frequency, 0 = lowest
+percent() {
+	case $1 in
+	0) set -- "$2" 100 100 100 ;;
+	1) set -- "$2" 75 100 100 ;;
+	2) set -- "$2" 65 75 100 ;;
+	3) set -- "$2" 50 60 75 ;;
+	4) set -- "$2" 40 45 60 ;;
+	*) set -- "$2" 0 0 0 ;;
+	esac
+	case $1 in 7) echo "$2" ;; 4) echo "$3" ;; 0) echo "$4" ;; esac
+}
+
+# Move level for a temperature in millidegrees: up at once, down one step per
+# poll and only HYST_C below the level's entry temperature.
+update_level() {
+	want=0
+	for l in 1 2 3 4 5; do
+		[ "$1" -ge $(($(threshold $l) * 1000)) ] && want=$l
+	done
+	if [ "$want" -gt "$level" ]; then
+		level=$want
+		log "$(($1 / 1000)) C: level $level"
+	elif [ "$level" -gt 0 ] && [ "$partial" = 0 ] &&
+	     [ "$1" -le $((($(threshold $level) - HYST_C) * 1000)) ]; then
+		level=$((level - 1))
+		log "$(($1 / 1000)) C: level $level"
+	fi
+}
+
+# Available frequencies of policy $1, ascending, one per line.
+freqs() {
+	tr -s ' \t' '\n\n' 2>/dev/null \
+		< "$SYSFS/devices/system/cpu/cpufreq/policy$1/scaling_available_frequencies" |
+		grep -x '[0-9][0-9]*' | sort -n
+}
+
+# pick PERCENT FREQ...: highest listed frequency within PERCENT of the last
+pick() {
+	pct=$1
+	shift
+	eval "max=\${$#}"
+	best=$1
+	for f in "$@"; do
+		[ "$f" -le $((max * pct / 100)) ] && best=$f
+	done
+	echo "$best"
+}
+
+apply() {
+	for p in 7 4 0; do
+		dir=$SYSFS/devices/system/cpu/cpufreq/policy$p
+		# shellcheck disable=SC2046
+		set -- $(freqs $p)
+		if [ $# = 0 ]; then
+			has "$missing" $p || { missing="$missing $p"; log "warning: no frequencies for policy$p, leaving it alone"; }
+			continue
+		fi
+		eval "max=\${$#}"
+		target=$(pick "$(percent $level $p)" "$@")
+		eval "last=\$last$p"
+		# never capped and nothing to cap: keep hands off
+		[ -z "$last" ] && [ "$target" = "$max" ] && continue
+		if [ $dry = 1 ]; then
+			[ "$target" = "$last" ] || log "would set policy$p scaling_max_freq=$target"
+			eval "last$p=$target"
+			continue
+		fi
+		cur=
+		{ read -r cur < "$dir/scaling_max_freq"; } 2>/dev/null
+		# the kernel may hold the value lower than ours; only rewrite
+		# on our own change or if something raised it
+		if [ "$target" = "$last" ]; then
+			case $cur in ''|*[!0-9]*) continue ;; esac
+			[ "$cur" -gt "$target" ] || continue
+		fi
+		if { echo "$target" > "$dir/scaling_max_freq"; } 2>/dev/null; then
+			[ "$target" = "$last" ] || log "policy$p scaling_max_freq=$target"
+			eval "last$p=$target"
+		else
+			log "error: cannot write $target to policy$p"
+		fi
+	done
+}
+
+stop_units() {
+	if [ "$1" -ge $((STOP_C * 1000)) ] && [ $stopped = 0 ]; then
+		stopped=1
+		if [ -z "$STOP_UNITS" ]; then
+			log "$(($1 / 1000)) C: at STOP_C but STOP_UNITS is empty"
+		elif [ $dry = 1 ]; then
+			log "would stop: $STOP_UNITS"
+		else
+			log "$(($1 / 1000)) C: stopping $STOP_UNITS"
+			# shellcheck disable=SC2086
+			$SYSTEMCTL --no-block stop $STOP_UNITS || log "error: systemctl stop failed"
+		fi
+	elif [ "$1" -le $(((STOP_C - HYST_C) * 1000)) ] && [ $stopped = 1 ]; then
+		stopped=0	# rearm; units are not restarted
+		log "$(($1 / 1000)) C: last resort rearmed, stopped units stay stopped"
+	fi
+}
+
+# restore [all]: highest frequency on the policies we capped, or on all
+restore() {
+	for p in 7 4 0; do
+		eval "last=\$last$p"
+		[ -n "$last" ] || [ "${1:-}" = all ] || continue
+		max=$(freqs $p | tail -n 1)
+		[ -n "$max" ] || continue
+		if { echo "$max" > "$SYSFS/devices/system/cpu/cpufreq/policy$p/scaling_max_freq"; } 2>/dev/null; then
+			log "restored policy$p scaling_max_freq=$max"
+		else
+			log "error: cannot restore policy$p"
+		fi
+	done
+}
+
+case ${1:-} in
+--dry-run)
+	shift
+	dry=1 partial=0
+	for c in "$@"; do
+		case $c in ''|*[!0-9]*) log "not a temperature: $c"; exit 2 ;; esac
+		echo "== $c C"
+		update_level $((c * 1000))
+		apply
+		stop_units $((c * 1000))
+		echo "   level $level, poll every $([ $level -gt 0 ] || [ "$c" -gt 60 ] && echo "$FAST" || echo "$SLOW") s"
+	done
+	exit 0
+	;;
+--restore)
+	restore all
+	exit 0
+	;;
+'') ;;
+*)
+	echo "usage: p3s-thermal [--dry-run TEMP_C... | --restore]" >&2
+	exit 2
+	;;
+esac
+
+trap 'restore' EXIT
+trap '[ -n "$sleeper" ] && kill "$sleeper" 2>/dev/null; exit 0' INT TERM HUP
+
+log "started: stop at $STOP_C C, units: ${STOP_UNITS:-none}"
+while :; do
+	read_zones
+	if [ -n "$temp" ]; then
+		update_level "$temp"
+		stop_units "$temp"
+	fi
+	apply	# with no reading at all, the current level is held
+	interval=$SLOW
+	if [ $level -gt 0 ] || [ -z "$temp" ] || [ "$temp" -gt 60000 ]; then
+		interval=$FAST
+	fi
+	sleep "$interval" &
+	sleeper=$!
+	wait "$sleeper"
+done

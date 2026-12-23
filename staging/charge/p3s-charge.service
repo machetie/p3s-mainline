@@ -1,0 +1,11 @@
+[Unit]
+Description=p3s: 9 V charging with temperature control
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/local/bin/p3s-charge
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

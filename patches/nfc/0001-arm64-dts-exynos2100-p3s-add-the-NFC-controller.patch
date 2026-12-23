@@ -1,0 +1,101 @@
+From 99fa03129fa941307509145fceab875de5dc734d Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 14:46:15 +1100
+Subject: [PATCH] arm64: dts: exynos2100-p3s: add the NFC controller
+
+NXP controller at 0x2b on hsi2c_6, control pins from the stock device tree (the interrupt pin state is assumed),
+driven by nxp-nci. p3s_nfc.config builds the NFC modules.
+
+The reference clock stock provides on PMU CLKOUT1 is not set up.
+Untested on hardware.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ arch/arm64/boot/dts/exynos/exynos2100-p3s.dts | 42 +++++++++++++++++++
+ arch/arm64/configs/p3s_nfc.config             |  7 ++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 arch/arm64/configs/p3s_nfc.config
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+index 62632563a..68343e144 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
++++ b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+@@ -432,6 +432,18 @@ hall_cover: hall-cover-pins {
+ 		samsung,pin-drv = <0>;
+ 	};
+ 
++	nfc_irq: nfc-irq-pins {
++		samsung,pins = "gpa1-2";
++		samsung,pin-function = <0xf>;
++		samsung,pin-pud = <0>;
++	};
++
++	nfc_clk_req: nfc-clk-req-pins {
++		samsung,pins = "gpa4-1";
++		samsung,pin-function = <2>;
++		samsung,pin-pud = <1>;
++	};
++
+ 	tray_detect: tray-detect-pins {
+ 		samsung,pins = "gpa1-5";
+ 		samsung,pin-function = <0xf>;
+@@ -566,6 +578,23 @@ als_rear: light-sensor@29 {
+ 		vdd-supply = <&vdd_ldo27>;
+ 		vddio-supply = <&vdd_ldo26>;
+ 	};
++
++	/*
++	 * NFC controller (stock: "pn547" binding). Its pad supply is LDO26,
++	 * which nxp-nci cannot claim; the light sensor keeps it on. The stock
++	 * reference clock (PMU CLKOUT1) has no provider here yet. Stock sets
++	 * gpa4-1 (clock request) to function 2, so keep that pin state.
++	 */
++	nfc@2b {
++		compatible = "nxp,nxp-nci-i2c";
++		reg = <0x2b>;
++		interrupt-parent = <&gpa1>;
++		interrupts = <2 IRQ_TYPE_LEVEL_HIGH>;
++		enable-gpios = <&gpg0 1 GPIO_ACTIVE_HIGH>;
++		firmware-gpios = <&gpp13 1 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&nfc_irq &nfc_en &nfc_firm &nfc_clk_req>;
++	};
+ };
+ 
+ &usi_8 {
+@@ -995,6 +1024,19 @@ &cpboot {
+ };
+ 
+ &pinctrl_peric0 {
++	nfc_en: nfc-en-pins {
++		samsung,pins = "gpg0-1";
++		samsung,pin-function = <1>;
++		samsung,pin-pud = <0>;
++		samsung,pin-drv = <0>;
++	};
++
++	nfc_firm: nfc-firm-pins {
++		samsung,pins = "gpp13-1";
++		samsung,pin-function = <1>;
++		samsung,pin-pud = <0>;
++	};
++
+ 	motor_rst: motor-rst-pins {
+ 		samsung,pins = "gpg0-0";
+ 		samsung,pin-function = <1>;
+diff --git a/arch/arm64/configs/p3s_nfc.config b/arch/arm64/configs/p3s_nfc.config
+new file mode 100644
+index 000000000..beea32eea
+--- /dev/null
++++ b/arch/arm64/configs/p3s_nfc.config
+@@ -0,0 +1,7 @@
++# NFC first slice: mainline nxp-nci on hsi2c_6. Kept out of the defconfig on
++# purpose: the DT node is enabled, so a module installed in /lib/modules would
++# be autoloaded by udev. Load the modules by hand.
++CONFIG_NFC=m
++CONFIG_NFC_NCI=m
++CONFIG_NFC_NXP_NCI=m
++CONFIG_NFC_NXP_NCI_I2C=m
+-- 
+2.56.1
+

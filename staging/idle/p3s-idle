@@ -1,0 +1,33 @@
+#!/bin/sh
+# p3s deep CPU idle: arm the Exynos 2100 PMU handshake, then enable the PSCI
+# idle states. "stop" disables the states again (always before shutdown or
+# reboot: the handshake is skipped there while firmware is still called).
+# Never arm after enabling; the handshake cannot be disarmed without a reboot.
+P=/sys/module/exynos_pmu/parameters/exynos2100_c2
+M=/var/lib/p3s/idle.trying
+states() { for f in /sys/devices/system/cpu/cpu*/cpuidle/state1/disable; do echo "$1" >"$f"; done; }
+case "$1" in
+start)
+	[ -e /etc/p3s-no-idle ] && { echo "p3s-idle: /etc/p3s-no-idle exists, staying in light sleep"; exit 0; }
+	[ -w "$P" ] || { echo "p3s-idle: this kernel has no handshake parameter, nothing done"; exit 0; }
+	if [ -e "$M" ]; then
+		rm -f "$M"
+		echo "p3s-idle: the previous boot did not survive two minutes with deep idle; skipped this boot"
+		exit 0
+	fi
+	mkdir -p /var/lib/p3s && : >"$M" && sync
+	systemd-run --quiet --on-active=120 /usr/bin/rm -f "$M"
+	states 1
+	echo Y >"$P" || exit 1
+	sleep 2
+	[ "$(cat "$P")" = Y ] || { echo "p3s-idle: handshake did not arm"; exit 1; }
+	sync
+	states 0
+	echo "p3s-idle: deep idle enabled on $(grep -l 0 /sys/devices/system/cpu/cpu*/cpuidle/state1/disable | wc -l) CPUs"
+	;;
+stop)
+	states 1
+	echo "p3s-idle: deep idle states disabled"
+	;;
+*)	echo "usage: $0 start|stop" >&2; exit 2 ;;
+esac

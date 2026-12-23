@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Keep the battery between LOW and HIGH percent on a phone that is always plugged in.
+
+Ported from unboundsrv scripts/phone/p3s-charge-limit (GPL-2.0).
+
+The kernel has no charge threshold for the MAX77705 and its float voltage is read-only
+in sysfs, so this writes the charger register itself (CNFG_04 bits 5:0, unlocked through
+CNFG_06) with raw I2C transfers beside the bound driver:
+
+  capacity >= HIGH                 float voltage -> HOLD_MV
+  capacity >  HIGH + DRAIN_MARGIN  also lower the input current limit
+  capacity <= LOW                  float voltage -> the battery's design maximum
+
+Nothing is written unless I2C_BUS and I2C_ADDR in the config equal what sysfs reports for
+the charger. Run "status" first; it prints both and never opens /dev/i2c-*.
+
+  p3s-charge-limit status    show state (read-only)
+  p3s-charge-limit run       service loop
+  p3s-charge-limit full      one-off: allow a full charge (stop the service first)
+"""
+import ctypes, fcntl, os, sys, time
+
+CONF = "/etc/default/p3s-charge-limit"
+CHG = "/sys/class/power_supply/max77705-charger/"
+BAT = "/sys/class/power_supply/max170xx_battery/"
+STATE = "/run/p3s-charge-limit.input-limit"
+CHG_NAME, CHG_COMPATIBLE, CHG_ADDR = "max77705-charger", "maxim,max77705-charger", 0x69
+REG_CNFG_04, CV_MASK = 0xBB, 0x3F
+REG_CNFG_06, PROT_UNLOCKED = 0xBD, 0x0C     # write protection for CNFG_04, bits 3:2
+I2C_RDWR, I2C_M_RD = 0x0707, 0x0001
+
+cfg = {"HIGH": 80, "LOW": 75, "DRAIN_MARGIN": 2, "HOLD_MV": 4150,
+       "DRAIN_INPUT_UA": 100000, "INTERVAL": 60, "I2C_BUS": None, "I2C_ADDR": None}
+
+
+class I2CMsg(ctypes.Structure):
+    _fields_ = [("addr", ctypes.c_uint16), ("flags", ctypes.c_uint16),
+                ("len", ctypes.c_uint16), ("buf", ctypes.POINTER(ctypes.c_uint8))]
+
+
+class I2CRdwr(ctypes.Structure):
+    _fields_ = [("msgs", ctypes.POINTER(I2CMsg)), ("nmsgs", ctypes.c_uint32)]
+
+
+def load_conf():
+    try:
+        for line in open(CONF):
+            line = line.split("#", 1)[0].strip()
+            if "=" in line:
+                k, v = (s.strip() for s in line.split("=", 1))
+                if k in cfg and v:
+                    cfg[k] = int(v, 0)
+    except FileNotFoundError:
+        pass
+    if not (20 <= cfg["LOW"] < cfg["HIGH"] <= 100):
+        sys.exit("p3s-charge-limit: need 20 <= LOW < HIGH <= 100")
+
+
+def rd(path):
+    with open(path) as f:
+        return f.read().strip()
+
+
+def wr(path, value):
+    with open(path, "w") as f:
+        f.write(str(value))
+
+
+def mv_to_code(mv):
+    mv = max(4000, min(4500, mv))
+    return (mv - 4000) // 50 if mv <= 4200 else (mv - 4200) // 10 + 4
+
+
+def code_to_mv(code):
+    return code * 50 + 4000 if code <= 4 else (code - 4) * 10 + 4200
+
+
+def sysfs_target():
+    """(bus, address) of the I2C client behind the charger power supply."""
+    dev = os.path.realpath(CHG + "device")
+    try:
+        bus, addr = os.path.basename(dev).split("-")
+        bus, addr = int(bus), int(addr, 16)
+        driver = os.path.basename(os.path.realpath(dev + "/driver"))
+        compatible = rd(dev + "/of_node/compatible").split("\0")
+    except (OSError, ValueError) as e:
+        sys.exit("p3s-charge-limit: cannot identify the charger in sysfs: %s" % e)
+    if driver != CHG_NAME or CHG_COMPATIBLE not in compatible or addr != CHG_ADDR:
+        sys.exit("p3s-charge-limit: refusing: %s is not the expected MAX77705 charger" % dev)
+    return bus, addr
+
+
+def check_target():
+    bus, addr = sysfs_target()
+    if (cfg["I2C_BUS"], cfg["I2C_ADDR"]) != (bus, addr):
+        have = cfg["I2C_ADDR"]
+        sys.exit("p3s-charge-limit: refusing to write: %s has I2C_BUS=%s I2C_ADDR=%s, sysfs "
+                 "reports I2C_BUS=%d I2C_ADDR=0x%02x. Run 'status' first."
+                 % (CONF, cfg["I2C_BUS"], None if have is None else "0x%02x" % have, bus, addr))
+    return bus, addr
+
+
+def transfer(fd, addr, out, nread=0):
+    """One I2C_RDWR transaction, so the kernel driver cannot get in between."""
+    wbuf = (ctypes.c_uint8 * len(out))(*out)
+    rbuf = (ctypes.c_uint8 * max(nread, 1))()
+    msgs = (I2CMsg * 2)(I2CMsg(addr, 0, len(out), wbuf), I2CMsg(addr, I2C_M_RD, nread, rbuf))
+    fcntl.ioctl(fd, I2C_RDWR, I2CRdwr(msgs, 2 if nread else 1))
+    return rbuf[0]
+
+
+def float_mv():
+    return int(rd(CHG + "constant_charge_voltage")) // 1000
+
+
+def max_mv():
+    mv = int(rd(CHG + "voltage_max_design")) // 1000
+    if not 4000 < mv <= 4500:
+        sys.exit("p3s-charge-limit: refusing: implausible voltage_max_design %d mV" % mv)
+    return mv
+
+
+def set_float(mv):
+    if not 4000 <= mv <= max_mv():
+        sys.exit("p3s-charge-limit: refusing %d mV, allowed 4000..%d" % (mv, max_mv()))
+    code = mv_to_code(mv)
+    if float_mv() == code_to_mv(code):
+        return False
+    bus, addr = check_target()
+    fd = os.open("/dev/i2c-%d" % bus, os.O_RDWR)
+    try:
+        cur = transfer(fd, addr, [REG_CNFG_04], 1)
+        # The raw register must agree with what the driver reports, or this is not that chip.
+        if code_to_mv(cur & CV_MASK) != float_mv():
+            sys.exit("p3s-charge-limit: refusing: CNFG_04=0x%02x does not match sysfs %d mV"
+                     % (cur, float_mv()))
+        # The chip relocks the register by itself after a detach and re-attach.
+        prot = transfer(fd, addr, [REG_CNFG_06], 1)
+        if prot & PROT_UNLOCKED != PROT_UNLOCKED:
+            transfer(fd, addr, [REG_CNFG_06, prot | PROT_UNLOCKED])
+        transfer(fd, addr, [REG_CNFG_04, (cur & ~CV_MASK & 0xFF) | code])
+    finally:
+        os.close(fd)
+    if float_mv() != code_to_mv(code):
+        print("float voltage write did not take: wanted %d mV, reads %d mV" % (mv, float_mv()),
+              file=sys.stderr, flush=True)
+    return True
+
+
+def input_ua():
+    return int(rd(CHG + "input_current_limit"))
+
+
+def set_drain(on):
+    """Drain mode lowers the input current limit; the value found before is put back after."""
+    if on:
+        if not os.path.exists(STATE):
+            check_target()
+            wr(STATE, input_ua())
+            wr(CHG + "input_current_limit", cfg["DRAIN_INPUT_UA"])
+            return True
+    elif os.path.exists(STATE):
+        check_target()
+        want = int(rd(STATE))
+        wr(CHG + "input_current_limit", want)
+        got = input_ua()        # the driver reads back one 25 mA step above what it wrote
+        if got > want:
+            wr(CHG + "input_current_limit", 2 * want - got)
+        os.unlink(STATE)
+        return True
+    return False
+
+
+def status():
+    return ("capacity=%s%% status=%s float=%dmV max=%dmV input_limit=%dmA battery=%dmV %+dmA drain=%s"
+            % (rd(BAT + "capacity"), rd(BAT + "status"), float_mv(), max_mv(), input_ua() // 1000,
+               int(rd(BAT + "voltage_now")) // 1000, int(rd(BAT + "current_now")) // 1000,
+               "on" if os.path.exists(STATE) else "off"))
+
+
+def step():
+    cap = int(rd(BAT + "capacity"))
+    changed = False
+    if cap >= cfg["HIGH"]:
+        changed |= set_float(cfg["HOLD_MV"])
+    elif cap <= cfg["LOW"]:
+        changed |= set_float(max_mv())
+    if cap > cfg["HIGH"] + cfg["DRAIN_MARGIN"]:
+        changed |= set_drain(True)
+    elif cap <= cfg["HIGH"]:
+        changed |= set_drain(False)
+    if changed:
+        print(status(), flush=True)
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    load_conf()
+    if cmd == "status":
+        bus, addr = sysfs_target()
+        print(status())
+        print("charger in sysfs: I2C_BUS=%d I2C_ADDR=0x%02x" % (bus, addr))
+        print("%s: %s" % (CONF, "matches" if (cfg["I2C_BUS"], cfg["I2C_ADDR"]) == (bus, addr)
+                          else "does NOT match, writes are refused"))
+    elif cmd == "full":
+        check_target()
+        set_drain(False)
+        set_float(max_mv())
+        print(status())
+    elif cmd == "run":
+        check_target()
+        print("limits %d-%d%%; %s" % (cfg["LOW"], cfg["HIGH"], status()), flush=True)
+        try:
+            while True:
+                step()
+                time.sleep(cfg["INTERVAL"])
+        finally:
+            set_drain(False)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,71 @@
+From 34f5911dc1086a5da87a7b6d2acb27f4605f4ef4 Mon Sep 17 00:00:00 2001
+From: sprintberlin <sprintberlin@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 18:18:49 +0100
+Subject: [PATCH 2/3] power: supply: max17042/max77705: fix near-full status
+ flapping & disabled status (#12) (#196)
+
+* power: supply: max17042/max77705: fix near-full status flapping & disabled status (#12)
+
+* docs: beyond2lte: record Issue #12 boot verification on 7.2.0-rc2-g90e3918d1835
+
+Signed-off-by: Gregor Sprint <gregor@sprintcx.de>
+
+---------
+
+Signed-off-by: Gregor Sprint <gregor@sprintcx.de>
+
+[p3s port: beyond2lte docs dropped. The upstream max77705 get_status hunk is already in our file. Instead, our get_charge_type() returned POWER_SUPPLY_STATUS_NOT_CHARGING (3, which reads as CHARGE_TYPE_FAST) with charging disabled; it now returns CHARGE_TYPE_NONE.]
+---
+ drivers/power/supply/max17042_battery.c | 15 +++++++++++++++
+ drivers/power/supply/max77705_charger.c |  2 +-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supply/max17042_battery.c
+index d6d7f4278..c6eefb2aa 100644
+--- a/drivers/power/supply/max17042_battery.c
++++ b/drivers/power/supply/max17042_battery.c
+@@ -146,6 +146,7 @@ static int max17042_get_status(struct max17042_chip *chip, int *status)
+ {
+ 	int ret, charge_full, charge_now;
+ 	int current_now;
++	union power_supply_propval val;
+ 	u32 data;
+ 
+ 	ret = power_supply_am_i_supplied(chip->battery);
+@@ -158,6 +159,20 @@ static int max17042_get_status(struct max17042_chip *chip, int *status)
+ 		return 0;
+ 	}
+ 
++	/*
++	 * If a supplier reports Full (charger reached EOC/Done), trust it
++	 * before comparing FullCAP vs RepCap, which can diverge by more than
++	 * MAX17042_FULL_THRESHOLD and otherwise proceed to zero-crossing
++	 * instantaneous current noise.
++	 */
++	if (!power_supply_get_property_from_supplier(chip->battery,
++						     POWER_SUPPLY_PROP_STATUS,
++						     &val) &&
++	    val.intval == POWER_SUPPLY_STATUS_FULL) {
++		*status = POWER_SUPPLY_STATUS_FULL;
++		return 0;
++	}
++
+ 	/*
+ 	 * The MAX170xx has builtin end-of-charge detection and will update
+ 	 * FullCAP to match RepCap when it detects end of charging.
+diff --git a/drivers/power/supply/max77705_charger.c b/drivers/power/supply/max77705_charger.c
+index 187d15277..e6a38dff3 100644
+--- a/drivers/power/supply/max77705_charger.c
++++ b/drivers/power/supply/max77705_charger.c
+@@ -203,7 +203,7 @@ static int max77705_get_charge_type(struct max77705_charger_data *chg, int *val)
+ 
+ 	regmap_field_read(chg->rfield[MAX77705_CHG_EN], &chg_en);
+ 	if (!chg_en) {
+-		*val = POWER_SUPPLY_STATUS_NOT_CHARGING;
++		*val = POWER_SUPPLY_CHARGE_TYPE_NONE;
+ 		return 0;
+ 	}
+ 
+-- 
+2.56.1
+

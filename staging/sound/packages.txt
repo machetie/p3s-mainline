@@ -1,0 +1,11 @@
+pipewire
+pipewire-audio
+pipewire-pulse
+wireplumber
+rtkit
+libpulse
+alsa-utils
+usbutils
+# Bluetooth audio only:
+bluez
+bluez-utils

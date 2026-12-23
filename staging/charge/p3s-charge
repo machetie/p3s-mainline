@@ -1,0 +1,75 @@
+#!/bin/sh
+# p3s charge manager: runs on the phone. On a USB PD charger that offers a
+# fixed 9 V profile it requests 9 V and then steers the charge current by chip
+# temperature. Without 9 V it leaves the kernel defaults alone.
+# Settings: /etc/p3s-charge.conf (shell syntax), all optional.
+AUTO9V=1          # 0: never request 9 V
+FAST_UA=2000000   # charge current while cool
+SLOW_UA=900000    # charge current while hot, and the kernel default
+ICL_UA=1200000    # input limit at 9 V for FAST_UA (driver caps at 15 W)
+HOT_MC=80000      # at or above: SLOW_UA
+COOL_MC=68000     # at or below: FAST_UA
+STOP_PCT=80       # at or above: SLOW_UA and no 9 V request
+VMAX_UV=4350000
+[ -r /etc/p3s-charge.conf ] && . /etc/p3s-charge.conf
+
+D=/sys/kernel/debug/max77705-typec
+B=/sys/class/power_supply/max170xx_battery
+C=/sys/class/power_supply/max77705-charger
+log() { echo "p3s-charge: $*"; }
+maxtemp() { cat /sys/class/thermal/thermal_zone[1-4]/temp | sort -n | tail -1; }
+slow() { echo "$SLOW_UA" >$C/constant_charge_current; echo "$SLOW_UA" >$C/input_current_limit; }
+
+state=idle
+settled=0
+while sleep 30; do
+	cap=$(cat $B/capacity) || continue
+	# Query the charger only when the port has been a plain power sink for
+	# two polls in a row: the query holds the Type-C interrupt off for
+	# seconds, which must not happen while a monitor is attaching or while
+	# the port is a DisplayPort link.
+	if grep -q 'ccstat 1' $D/state 2>/dev/null && grep -q 'altmode 0' $D/state 2>/dev/null; then
+		settled=$((settled + 1))
+	else
+		settled=0
+	fi
+	if [ "$settled" -ge 2 ]; then
+		sc=$(cat $D/srccap 2>/dev/null)
+	else
+		sc=
+	fi
+	if [ -z "$sc" ]; then
+		[ "$state" != idle ] && { slow; log "charger gone, limits back to default"; state=idle; }
+		continue
+	fi
+	at9=$(printf '%s\n' "$sc" | grep -c '8.5-9.5V')
+	if [ "$at9" != 1 ]; then
+		[ "$state" != idle ] && { log "9 V contract ended"; state=idle; }
+		pos=$(printf '%s\n' "$sc" | sed -n 's/^pdo \([0-9]*\): fixed 9000 mV.*/\1/p' | head -1)
+		if [ "$AUTO9V" = 1 ] && [ -n "$pos" ] && [ "$cap" -lt "$STOP_PCT" ] &&
+		   [ "$(maxtemp)" -lt "$HOT_MC" ] && printf '%s\n' "$sc" | grep -q '^selected 1$'; then
+			if echo "$pos" >$D/pd_request 2>/dev/null; then
+				log "requested 9 V (PDO $pos) at $cap%"
+				state=slow
+			else
+				log "9 V request refused; not retrying until replug"
+				state=refused
+				while grep -q "ccstat 1" $D/state 2>/dev/null; do sleep 30; done
+				state=idle
+			fi
+		fi
+		continue
+	fi
+	# on 9 V
+	t=$(maxtemp); v=$(cat $B/voltage_now); h=$(cat $C/health)
+	if [ "$cap" -ge "$STOP_PCT" ]; then
+		[ "$state" != full ] && { slow; log "$cap%: slow charge only"; state=full; }
+	elif [ "$t" -ge "$HOT_MC" ] || [ "$v" -ge "$VMAX_UV" ] || [ "$h" != Good ]; then
+		[ "$state" != slow ] && log "slow: temp $t uV $v health $h"
+		slow; state=slow
+	elif [ "$t" -le "$COOL_MC" ] && [ "$state" != fast ]; then
+		echo "$ICL_UA" >$C/input_current_limit
+		echo "$FAST_UA" >$C/constant_charge_current
+		log "fast: $FAST_UA uA at temp $t, $cap%"; state=fast
+	fi
+done

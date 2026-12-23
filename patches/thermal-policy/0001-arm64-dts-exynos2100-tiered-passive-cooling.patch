@@ -1,0 +1,262 @@
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+index c5503ab5a..a47c740e7 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
++++ b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+@@ -824,8 +824,8 @@ thermal-zones {
+ 		/delete-node/ cp-thermal;
+ 
+ 		big-thermal {
+-			polling-delay-passive = <50>;
+-			polling-delay = <1000>;
++			polling-delay-passive = <250>;
++			polling-delay = <2000>;
+ 			thermal-sensors = <&acpm_tmu 0>;
+ 
+ 			trips {
+@@ -838,8 +838,8 @@ big-hot {
+ 		};
+ 
+ 		mid-thermal {
+-			polling-delay-passive = <50>;
+-			polling-delay = <1000>;
++			polling-delay-passive = <250>;
++			polling-delay = <2000>;
+ 			thermal-sensors = <&acpm_tmu 1>;
+ 
+ 			trips {
+@@ -852,8 +852,8 @@ mid-hot {
+ 		};
+ 
+ 		little-thermal {
+-			polling-delay-passive = <50>;
+-			polling-delay = <1000>;
++			polling-delay-passive = <250>;
++			polling-delay = <2000>;
+ 			thermal-sensors = <&acpm_tmu 2>;
+ 
+ 			trips {
+@@ -867,18 +867,24 @@ little-hot {
+ 
+ 		gpu-thermal {
+ 			polling-delay-passive = <250>;
+-			polling-delay = <1000>;
++			polling-delay = <2000>;
+ 			thermal-sensors = <&acpm_tmu 3>;
+ 
+ 			trips {
+ 				gpu_passive_0: gpu-passive-0 {
+-					temperature = <85000>;
++					temperature = <70000>;
+ 					hysteresis = <5000>;
+ 					type = "passive";
+ 				};
+ 
+ 				gpu_passive_1: gpu-passive-1 {
+-					temperature = <95000>;
++					temperature = <80000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
++				gpu_passive_2: gpu-passive-2 {
++					temperature = <90000>;
+ 					hysteresis = <5000>;
+ 					type = "passive";
+ 				};
+@@ -893,11 +899,16 @@ gpu-hot {
+ 			cooling-maps {
+ 				map0 {
+ 					trip = <&gpu_passive_0>;
+-					cooling-device = <&gpu 0 2>;
++					cooling-device = <&gpu 0 1>;
+ 				};
+ 
+ 				map1 {
+ 					trip = <&gpu_passive_1>;
++					cooling-device = <&gpu 1 2>;
++				};
++
++				map2 {
++					trip = <&gpu_passive_2>;
+ 					cooling-device = <&gpu 2 THERMAL_NO_LIMIT>;
+ 				};
+ 			};
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100.dtsi b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+index 9e7f8507d..89383e9e3 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos2100.dtsi
+@@ -1577,6 +1577,11 @@ dsim0_backlight: backlight@19ec0000 {
+  * Thermal sensors and CPU cooling. The APM firmware owns the TMU; the
+  * "samsung,exynos2100-acpm-tmu" driver polls it. Sensor indices follow the
+  * vendor device tree: 0 BIG, 1 MID, 2 LITTLE, 3 G3D, 4 ISP, 5 NPU, 6 CP.
++ *
++ * CPU cooling has floors at 80 and 90 C. A cooling state is the number of steps
++ * below the highest frequency in exynos2100-acpm-cpufreq's table (19 little,
++ * 17 mid and prime). Crossing 80 C caps little at 1800 MHz and mid and prime at
++ * 1600 MHz at once; crossing 90 C caps them at 1300 and 1100 MHz.
+  */
+ &acpm_ipc {
+ 	acpm_tmu: thermal-sensor {
+@@ -1597,14 +1602,26 @@ acpm_tmu: thermal-sensor {
+ / {
+ 	thermal-zones {
+ 		big-thermal {
+-			polling-delay-passive = <50>;
+-			polling-delay = <1000>;
++			polling-delay-passive = <250>;
++			polling-delay = <2000>;
+ 			thermal-sensors = <&acpm_tmu 0>;
+ 
+ 			trips {
+ 				big_passive: trip-passive {
+ 					temperature = <70000>;
+-					hysteresis = <2000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
++				big_passive_1: trip-passive-1 {
++					temperature = <80000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
++				big_passive_2: trip-passive-2 {
++					temperature = <90000>;
++					hysteresis = <5000>;
+ 					type = "passive";
+ 				};
+ 
+@@ -1624,20 +1641,42 @@ trip-critical {
+ 			cooling-maps {
+ 				map0 {
+ 					trip = <&big_passive>;
+-					cooling-device = <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++					cooling-device = <&cpu7 0 THERMAL_NO_LIMIT>;
++				};
++
++				map1 {
++					trip = <&big_passive_1>;
++					cooling-device = <&cpu7 5 THERMAL_NO_LIMIT>;
++				};
++
++				map2 {
++					trip = <&big_passive_2>;
++					cooling-device = <&cpu7 10 THERMAL_NO_LIMIT>;
+ 				};
+ 			};
+ 		};
+ 
+ 		mid-thermal {
+-			polling-delay-passive = <50>;
+-			polling-delay = <1000>;
++			polling-delay-passive = <250>;
++			polling-delay = <2000>;
+ 			thermal-sensors = <&acpm_tmu 1>;
+ 
+ 			trips {
+ 				mid_passive: trip-passive {
+ 					temperature = <70000>;
+-					hysteresis = <2000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
++				mid_passive_1: trip-passive-1 {
++					temperature = <80000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
++				mid_passive_2: trip-passive-2 {
++					temperature = <90000>;
++					hysteresis = <5000>;
+ 					type = "passive";
+ 				};
+ 
+@@ -1657,22 +1696,48 @@ trip-critical {
+ 			cooling-maps {
+ 				map0 {
+ 					trip = <&mid_passive>;
+-					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+-							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+-							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++					cooling-device = <&cpu4 0 THERMAL_NO_LIMIT>,
++							 <&cpu5 0 THERMAL_NO_LIMIT>,
++							 <&cpu6 0 THERMAL_NO_LIMIT>;
++				};
++
++				map1 {
++					trip = <&mid_passive_1>;
++					cooling-device = <&cpu4 5 THERMAL_NO_LIMIT>,
++							 <&cpu5 5 THERMAL_NO_LIMIT>,
++							 <&cpu6 5 THERMAL_NO_LIMIT>;
++				};
++
++				map2 {
++					trip = <&mid_passive_2>;
++					cooling-device = <&cpu4 10 THERMAL_NO_LIMIT>,
++							 <&cpu5 10 THERMAL_NO_LIMIT>,
++							 <&cpu6 10 THERMAL_NO_LIMIT>;
+ 				};
+ 			};
+ 		};
+ 
+ 		little-thermal {
+-			polling-delay-passive = <50>;
+-			polling-delay = <1000>;
++			polling-delay-passive = <250>;
++			polling-delay = <2000>;
+ 			thermal-sensors = <&acpm_tmu 2>;
+ 
+ 			trips {
+ 				little_passive: trip-passive {
+ 					temperature = <70000>;
+-					hysteresis = <2000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
++				little_passive_1: trip-passive-1 {
++					temperature = <80000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
++				little_passive_2: trip-passive-2 {
++					temperature = <90000>;
++					hysteresis = <5000>;
+ 					type = "passive";
+ 				};
+ 
+@@ -1692,10 +1757,26 @@ trip-critical {
+ 			cooling-maps {
+ 				map0 {
+ 					trip = <&little_passive>;
+-					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+-							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+-							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+-							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++					cooling-device = <&cpu0 0 THERMAL_NO_LIMIT>,
++							 <&cpu1 0 THERMAL_NO_LIMIT>,
++							 <&cpu2 0 THERMAL_NO_LIMIT>,
++							 <&cpu3 0 THERMAL_NO_LIMIT>;
++				};
++
++				map1 {
++					trip = <&little_passive_1>;
++					cooling-device = <&cpu0 4 THERMAL_NO_LIMIT>,
++							 <&cpu1 4 THERMAL_NO_LIMIT>,
++							 <&cpu2 4 THERMAL_NO_LIMIT>,
++							 <&cpu3 4 THERMAL_NO_LIMIT>;
++				};
++
++				map2 {
++					trip = <&little_passive_2>;
++					cooling-device = <&cpu0 9 THERMAL_NO_LIMIT>,
++							 <&cpu1 9 THERMAL_NO_LIMIT>,
++							 <&cpu2 9 THERMAL_NO_LIMIT>,
++							 <&cpu3 9 THERMAL_NO_LIMIT>;
+ 				};
+ 			};
+ 		};

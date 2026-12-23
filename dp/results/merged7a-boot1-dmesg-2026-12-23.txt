@@ -1,0 +1,766 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 7.3.0-p3s-rescue+ (p3s-rescue@p3s-rescue) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT @1797529990
+[    0.000000] Machine model: Samsung Galaxy S21 Ultra 5G (SM-G998B)
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] efi: UEFI not found.
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000ac000000, size 64 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000ac000000..0x00000000afffffff (65536 KiB) map reusable linux,cma
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x0000000080000fff (4 KiB) nomap non-reusable ram_base@80000000
+[    0.000000] OF: reserved mem: 0x0000000080001000..0x0000000080001fff (4 KiB) nomap non-reusable kaslr@80001000
+[    0.000000] OF: reserved mem: 0x000000008f000000..0x000000008f03ffff (256 KiB) nomap non-reusable ramoops@8f000000
+[    0.000000] OF: reserved mem: 0x0000000090000000..0x0000000090039fff (232 KiB) nomap non-reusable ect_binary@90000000
+[    0.000000] OF: reserved mem: 0x0000000091200000..0x00000000921fffff (16384 KiB) nomap non-reusable sec_debug_next@91200000
+[    0.000000] OF: reserved mem: 0x0000000096000000..0x00000000998affff (58048 KiB) nomap non-reusable secure_camera@96000000
+[    0.000000] OF: reserved mem: 0x00000000bff80000..0x00000000bfffffff (512 KiB) nomap non-reusable el3mon@bff80000
+[    0.000000] OF: reserved mem: 0x00000000c1400000..0x00000000c15fffff (2048 KiB) nomap non-reusable el2_code@c1400000
+[    0.000000] OF: reserved mem: 0x00000000c1800000..0x00000000c1ffffff (8192 KiB) nomap non-reusable s2mpu_table@c1800000
+[    0.000000] OF: reserved mem: 0x00000000c3000000..0x00000000c307ffff (512 KiB) nomap non-reusable seclog@c3000000
+[    0.000000] OF: reserved mem: 0x00000000ed210000..0x00000000ed30ffff (1024 KiB) nomap non-reusable camera_rmem@ed210000
+[    0.000000] OF: reserved mem: 0x00000000f0000000..0x00000000f354ffff (54592 KiB) nomap non-reusable debug_snapshot@f0000000
+[    0.000000] OF: reserved mem: 0x00000000f4b00000..0x00000000f4b0ffff (64 KiB) nomap non-reusable log_teegris@f4b00000
+[    0.000000] OF: reserved mem: 0x00000000fa000000..0x00000000fb193fff (18000 KiB) nomap non-reusable framebuffer@fa000000
+[    0.000000] OF: reserved mem: 0x00000000ff000000..0x00000000ffcfffff (13312 KiB) nomap non-reusable log_bcm_llc_ppc@ff000000
+[    0.000000] OF: reserved mem: 0x0000000880000000..0x000000088d7fffff (221184 KiB) nomap non-reusable cp_rmem@880000000
+[    0.000000] OF: reserved mem: 0x000000088d800000..0x000000088fffffff (40960 KiB) nomap non-reusable abox_rmem@88d800000
+[    0.000000] OF: reserved mem: 0x0000000890000000..0x0000000899ffffff (163840 KiB) nomap non-reusable cp_rmem1@890000000
+[    0.000000] OF: reserved mem: 0x000000089a000000..0x000000089a7fffff (8192 KiB) nomap non-reusable memlog_region@89a000000
+[    0.000000] OF: reserved mem: 0x000000089a800000..0x000000089cffffff (40960 KiB) nomap non-reusable abox_slog@89a800000
+[    0.000000] OF: reserved mem: 0x00000008b0000000..0x00000008bb5fffff (186368 KiB) nomap non-reusable sec_rdx_bootdev@8b0000000
+[    0.000000] OF: reserved mem: 0x0000000afe800000..0x0000000affffffff (24576 KiB) nomap non-reusable el2_earlymem@afe800000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] psci: CPU_SUSPEND features: 0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x0000000affffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x0000000080001fff]
+[    0.000000]   node   0: [mem 0x0000000080002000-0x000000008effffff]
+[    0.000000]   node   0: [mem 0x000000008f000000-0x000000008f03ffff]
+[    0.000000]   node   0: [mem 0x000000008f040000-0x000000008fffffff]
+[    0.000000]   node   0: [mem 0x0000000090000000-0x0000000090039fff]
+[    0.000000]   node   0: [mem 0x000000009003a000-0x00000000911fffff]
+[    0.000000]   node   0: [mem 0x0000000091200000-0x00000000921fffff]
+[    0.000000]   node   0: [mem 0x0000000092200000-0x0000000095ffffff]
+[    0.000000]   node   0: [mem 0x0000000096000000-0x00000000998affff]
+[    0.000000]   node   0: [mem 0x00000000998b0000-0x00000000b89fffff]
+[    0.000000]   node   0: [mem 0x00000000c1400000-0x00000000c15fffff]
+[    0.000000]   node   0: [mem 0x00000000c1600000-0x00000000c17fffff]
+[    0.000000]   node   0: [mem 0x00000000c1800000-0x00000000c1ffffff]
+[    0.000000]   node   0: [mem 0x00000000c2000000-0x00000000c2ffffff]
+[    0.000000]   node   0: [mem 0x00000000c3000000-0x00000000c307ffff]
+[    0.000000]   node   0: [mem 0x00000000c3080000-0x00000000dfffffff]
+[    0.000000]   node   0: [mem 0x00000000e1300000-0x00000000ed20ffff]
+[    0.000000]   node   0: [mem 0x00000000ed210000-0x00000000ed30ffff]
+[    0.000000]   node   0: [mem 0x00000000ed310000-0x00000000efffffff]
+[    0.000000]   node   0: [mem 0x00000000f0000000-0x00000000f354ffff]
+[    0.000000]   node   0: [mem 0x00000000f3550000-0x00000000f4afffff]
+[    0.000000]   node   0: [mem 0x00000000f4b00000-0x00000000f4b0ffff]
+[    0.000000]   node   0: [mem 0x00000000f4b10000-0x00000000f9ffffff]
+[    0.000000]   node   0: [mem 0x00000000fa000000-0x00000000fb193fff]
+[    0.000000]   node   0: [mem 0x00000000fb194000-0x00000000feffffff]
+[    0.000000]   node   0: [mem 0x00000000ff000000-0x00000000ffcfffff]
+[    0.000000]   node   0: [mem 0x00000000ffd00000-0x00000000ffffffff]
+[    0.000000]   node   0: [mem 0x0000000880000000-0x000000089cffffff]
+[    0.000000]   node   0: [mem 0x000000089d000000-0x00000008afffffff]
+[    0.000000]   node   0: [mem 0x00000008b0000000-0x00000008bb5fffff]
+[    0.000000]   node   0: [mem 0x00000008bb600000-0x0000000afe7fffff]
+[    0.000000]   node   0: [mem 0x0000000afe800000-0x0000000affffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x0000000affffffff]
+[    0.000000] On node 0, zone DMA: 35328 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 4864 pages in unavailable ranges
+[    0.000000] percpu: Embedded 30 pages/cpu s83864 r8192 d30824 u122880
+[    0.000000] pcpu-alloc: s83864 r8192 d30824 u122880 alloc=30*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyGS0 loglevel=8 ignore_loglevel panic=10 panic_on_oops=1 fbcon=font:TER16x32 console=tty0 printk.devkmsg=on ramoops.mem_address=0x8f000000 ramoops.mem_size=0x40000 ramoops.record_size=0x10000 ramoops.console_size=0x10000 ramoops.pmsg_size=0x10000 ramoops.ftrace_size=0 softlockup_panic=1 max77705_typec.dp_altmode=2
+[    0.000000] Unknown kernel command line parameters "panic_on_oops=1", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f6000000-0x00000000fa000000] (64MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 3105536
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 40506 entries in 159 pages
+[    0.000000] ftrace: allocated 159 pages with 6 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 960 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000010240000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 26.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5ff13d5a9, max_idle_ns: 440795202370 ns
+[    0.000000] sched_clock: 56 bits at 26MHz, resolution 38ns, wraps every 4398046511088ns
+[    0.000340] Console: colour dummy device 80x25
+[    0.000354] printk: legacy console [tty0] enabled
+[    0.004761] Calibrating delay loop (skipped), value calculated using timer frequency.. 52.00 BogoMIPS (lpj=104000)
+[    0.004791] pid_max: default: 32768 minimum: 301
+[    0.005112] landlock: Up and running.
+[    0.005352] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.005413] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.005789] VFS: Finished mounting rootfs on nullfs
+[    0.007925] rcu: Hierarchical SRCU implementation.
+[    0.007942] rcu: 	Max phase no-delay instances is 1000.
+[    0.008224] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.008399] EFI services will not be available.
+[    0.008822] smp: Bringing up secondary CPUs ...
+[    0.009562] Detected VIPT I-cache on CPU1
+[    0.009621] GICv3: CPU1: found redistributor 100 region 0:0x0000000010260000
+[    0.009661] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.010469] Detected VIPT I-cache on CPU2
+[    0.010519] GICv3: CPU2: found redistributor 200 region 0:0x0000000010280000
+[    0.010556] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.011333] Detected VIPT I-cache on CPU3
+[    0.011382] GICv3: CPU3: found redistributor 300 region 0:0x00000000102a0000
+[    0.011419] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.012537] CPU features: detected: Spectre-v4
+[    0.012544] CPU features: detected: Spectre-BHB
+[    0.012551] CPU features: detected: Broken broadcast TLBI completion
+[    0.012555] CPU features: detected: SSBS not fully self-synchronizing
+[    0.012558] Detected PIPT I-cache on CPU4
+[    0.012563] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU4: 0x000000d54a1a4b
+[    0.012579] CPU features: Unsupported CPU feature variation detected.
+[    0.012605] GICv3: CPU4: found redistributor 400 region 0:0x00000000102c0000
+[    0.012634] CPU4: Booted secondary processor 0x0000000400 [0x411fd410]
+[    0.013419] Detected PIPT I-cache on CPU5
+[    0.013427] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU5: 0x00000023debc53
+[    0.013469] GICv3: CPU5: found redistributor 500 region 0:0x00000000102e0000
+[    0.013498] CPU5: Booted secondary processor 0x0000000500 [0x411fd410]
+[    0.014391] Detected PIPT I-cache on CPU6
+[    0.014398] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU6: 0x000000266b6aeb
+[    0.014440] GICv3: CPU6: found redistributor 600 region 0:0x0000000010300000
+[    0.014467] CPU6: Booted secondary processor 0x0000000600 [0x411fd410]
+[    0.015543] Detected PIPT I-cache on CPU7
+[    0.015552] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU7: 0x0000001d2bc710
+[    0.015601] GICv3: CPU7: found redistributor 700 region 0:0x0000000010320000
+[    0.015630] CPU7: Booted secondary processor 0x0000000700 [0x411fd440]
+[    0.015713] smp: Brought up 1 node, 8 CPUs
+[    0.015989] SMP: Total of 8 processors activated.
+[    0.016002] CPU: All CPU(s) started at EL1
+[    0.016015] CPU features: detected: 32-bit EL0 Support
+[    0.016028] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.016060] CPU features: detected: Common not Private translations
+[    0.016074] CPU features: detected: CRC32 instructions
+[    0.016092] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.016107] CPU features: detected: LSE atomic instructions
+[    0.016121] CPU features: detected: Privileged Access Never
+[    0.016134] CPU features: detected: RAS Extension Support
+[    0.016150] CPU features: detected: XNX
+[    0.016164] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.016245] alternatives: applying system-wide alternatives
+[    0.019560] CPU features: detected: Hardware dirty bit management on CPU4-7
+[    0.020186] Memory: 11153548K/12422144K available (12736K kernel code, 1584K rwdata, 3988K rodata, 6720K init, 507K bss, 1195984K reserved, 65536K cma-reserved)
+[    0.020767] devtmpfs: initialized
+[    0.024543] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.024612] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.024819] 26336 pages in range for non-PLT usage
+[    0.024822] 517856 pages in range for PLT usage
+[    0.025304] DMI: not present or invalid.
+[    0.025688] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.026118] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.026260] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.026295] ramoops: using module parameters
+[    0.026506] pstore: Using crash dump compression: deflate
+[    0.026515] printk: legacy console [ramoops-1] enabled
+[    0.026943] pstore: Registered ramoops as persistent store backend
+[    0.026951] ramoops: using 0x40000@0x8f000000, ecc: 0
+[    0.027136] thermal_sys: Registered thermal governor 'step_wise'
+[    0.027167] cpuidle: using governor menu
+[    0.027222] ASID allocator initialised with 65536 entries
+[    0.029331] /soc@0/interrupt-controller@10200000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@10200000
+[    0.041851] exynos-pd 15861880.power-domain: TZPC init for power-domain@15861880: initial_on=1 res.a0=0x0 res.a1=0x0
+[    0.045390] iommu: Default domain type: Translated
+[    0.045403] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.052470] SCSI subsystem initialized
+[    0.052517] usbcore: registered new interface driver usbfs
+[    0.052539] usbcore: registered new interface driver hub
+[    0.052558] usbcore: registered new device driver usb
+[    0.052624] pps_core: LinuxPPS API ver. 1 registered
+[    0.052631] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.052644] PTP clock support registered
+[    0.052798] Advanced Linux Sound Architecture Driver Initialized.
+[    0.053096] Bluetooth: Core ver 2.22
+[    0.053112] NET: Registered PF_BLUETOOTH protocol family
+[    0.053119] Bluetooth: HCI device and connection manager initialized
+[    0.053129] Bluetooth: HCI socket layer initialized
+[    0.053138] Bluetooth: L2CAP socket layer initialized
+[    0.053148] Bluetooth: SCO socket layer initialized
+[    0.053287] vgaarb: loaded
+[    0.053417] clocksource: Switched to clocksource arch_sys_counter
+[    0.056790] NET: Registered PF_INET protocol family
+[    0.057093] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.063188] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.063234] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.063253] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.063446] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.063943] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.064015] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.064227] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.064617] PCI: CLS 0 bytes, default 64
+[    0.081825] Initialise system trusted keyrings
+[    0.081907] workingset: timestamp_bits=46 (anon: 41) max_order=22 bucket_order=0 (anon: 0)
+[    0.082106] fuse: init (API version 7.46)
+[    0.082285] NET: Registered PF_ALG protocol family
+[    0.082303] Key type asymmetric registered
+[    0.082310] Asymmetric key parser 'x509' registered
+[    0.082317] Asymmetric key parser 'pkcs8' registered
+[    0.082339] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    0.082349] io scheduler mq-deadline registered
+[    0.082357] io scheduler kyber registered
+[    0.090496] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 controller bound (stage 0: inert, post-SSH opt-in)
+[    0.126009] 10840000.serial: ttySAC1 MMIO:0x0000000010840000 (irq = 85, base_baud = 0) is a S3C6400/10
+[    0.126219] serial serial0: tty port ttySAC1 registered
+[    0.126728] panfrost 18500000.gpu: Exynos2100 Mali-G78 bound (stage 0: inert, post-SSH opt-in)
+[    0.132229] loop: module loaded
+[    0.132726] usbcore: registered new interface driver usb-storage
+[    0.133055] i2c_dev: i2c /dev entries driver
+[    0.312899] s6sy761 4-0048: fw=28.20.01.00 para=28.20.01.02 img=28.20.01.26 tx=18 rx=40
+[    0.312940] s6sy761 4-0048: axes configured: X 0..4095, Y 0..4095 (MT X 0..4095, MT Y 0..4095)
+[    0.313025] input: s6sy761 as /devices/platform/soc@0/105d00c0.usi/105d0000.i2c/i2c-4/4-0048/input/input0
+[    0.313936] s6sy761 4-0048: probed devid=0x3792 max=4096x4096 event_size=16 irq=91
+[    0.318585] Bluetooth: HCI UART driver ver 2.3
+[    0.318604] Bluetooth: HCI UART protocol H4 registered
+[    0.318654] Bluetooth: HCI UART protocol Broadcom registered
+[    0.318803] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[    0.318882] hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[    0.319298] usbcore: registered new interface driver usbhid
+[    0.319310] usbhid: USB HID core driver
+[    0.319592] usbcore: registered new interface driver snd-usb-audio
+[    0.319858] NET: Registered PF_INET6 protocol family
+[    0.320253] Segment Routing with IPv6
+[    0.320281] In-situ OAM (IOAM) with IPv6
+[    0.320314] NET: Registered PF_PACKET protocol family
+[    0.320418] Bluetooth: RFCOMM TTY layer initialized
+[    0.320429] Bluetooth: RFCOMM socket layer initialized
+[    0.320440] Bluetooth: RFCOMM ver 1.11
+[    0.320450] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    0.320459] Bluetooth: BNEP socket layer initialized
+[    0.320466] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    0.320476] Bluetooth: HIDP socket layer initialized
+[    0.324552] Loading compiled-in X.509 certificates
+[    0.336381] /soc@0/power-domain@15862480 has as child subdomain: /soc@0/power-domain@15862000.
+[    0.336521] /soc@0/power-domain@15862000 has as child subdomain: /soc@0/power-domain@15862080.
+[    0.336635] /soc@0/power-domain@15862000 has as child subdomain: /soc@0/power-domain@15862100.
+[    0.336861] exynos-dsim-backlight 19ec0000.backlight: Exynos DSIM0 DCS 0x51 + 0x28/0x29 backlight ready (dbv 8..2047, default 1023, enable=1, off_mode=3, wake_swreset=1, wake_diag_retry=1, bl_sync=1)
+[    0.337218] simple-framebuffer chosen:framebuffer: DECON0 TE trigger unmasked (GLOBAL_CON=0x00000133 TRIG=0x00003070 -> 0x00003061)
+[    0.337479] [drm] Initialized simpledrm 1.0.0 for chosen:framebuffer on minor 1
+[    0.354732] Console: switching to colour frame buffer device 90x100
+[    0.371798] simple-framebuffer chosen:framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.374326] exynos-acpm-protocol firmware:power-management: chan[0] id=0 poll=1 mlen=16 qlen=15
+[    0.374398] exynos-acpm-protocol firmware:power-management: chan[1] id=1 poll=1 mlen=16 qlen=3
+[    0.374450] exynos-acpm-protocol firmware:power-management: chan[2] id=2 poll=1 mlen=16 qlen=5
+[    0.374501] exynos-acpm-protocol firmware:power-management: chan[3] id=3 poll=0 mlen=16 qlen=1
+[    0.374551] exynos-acpm-protocol firmware:power-management: chan[4] id=4 poll=1 mlen=16 qlen=3
+[    0.374601] exynos-acpm-protocol firmware:power-management: chan[5] id=5 poll=0 mlen=16 qlen=1
+[    0.374651] exynos-acpm-protocol firmware:power-management: chan[6] id=6 poll=0 mlen=16 qlen=1
+[    0.374701] exynos-acpm-protocol firmware:power-management: chan[7] id=7 poll=1 mlen=16 qlen=2
+[    0.374751] exynos-acpm-protocol firmware:power-management: chan[8] id=8 poll=1 mlen=2 qlen=1
+[    0.374802] exynos-acpm-protocol firmware:power-management: chan[9] id=9 poll=1 mlen=16 qlen=10
+[    0.374852] exynos-acpm-protocol firmware:power-management: chan[10] id=10 poll=1 mlen=2 qlen=1
+[    0.374903] exynos-acpm-protocol firmware:power-management: chan[11] id=11 poll=1 mlen=16 qlen=3
+[    0.374953] exynos-acpm-protocol firmware:power-management: chan[12] id=12 poll=1 mlen=16 qlen=3
+[    0.375005] exynos-acpm-protocol firmware:power-management: chan[13] id=13 poll=1 mlen=16 qlen=3
+[    0.375055] exynos-acpm-protocol firmware:power-management: chan[14] id=14 poll=1 mlen=8 qlen=2
+[    0.377303] exynos-acpm-tmu firmware:power-management:thermal-sensor: registered 4 ACPM thermal zone(s) on channel 9
+[    0.378771] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: sub PMIC WTSR (0x18)=0xd2 ret=0
+[    0.381524] s2mps2x-acpm-regulator firmware:power-management:pmic-main: reset_reason: PMU RST_STAT=0x40000000(0) INFORM2=0x4e000000(0) INFORM3=0x25b7ce71(0) PMIC PWRONSRC=0x04(0) OFFSRC1=0x00(0/clr:0) OFFSRC2=0x00(0/clr:0) 0x1B=0xd2(0)
+[    0.381651] s2mps2x-acpm-regulator firmware:power-management:pmic-main: registered sys-off handlers: prepare prio=0 power_off prio=192 (pmic_id=0x19 rev=9 wfi_chan=4)
+[    0.432745] cs35l41 5-0041: Subsystem ID: samsung-p3s
+[    0.437793] cs35l41 5-0041: Cirrus Logic CS35L41 (35a40), Revision: A0
+[    0.437993] exynos5_usb3drd_phy 10c00000.phy: supply pll not found, using dummy regulator
+[    0.438216] exynos5_usb3drd_phy 10c00000.phy: supply vdda-usbdp not found, using dummy regulator
+[    0.438289] exynos5_usb3drd_phy 10c00000.phy: supply vddh-usbdp not found, using dummy regulator
+[    0.497715] input: pmic-keys: KEY_POWER as /devices/platform/firmware:power-management/firmware:power-management:pmic-main/firmware:power-management:pmic-main:s2mps23-keys/input/input1
+[    0.498385] s2mps23-acpm-keys firmware:power-management:pmic-main:s2mps23-keys: S2MPS23 power key ready (pmic_id=0x19, code=116)
+[    0.518938] max77705-typec 2-0066: probe: cc=sink pin=2 rp=3 vconn=0 dfp=0 psrdy=1 vbus=1 chgtyp=1
+[    0.525959] wake enabled for irq 94 (gpa1-6)
+[    0.526008] max77705-typec 2-0066: MAX77705 USB-C hw 1a fw 65, irq 94, vbus regulator, orient_sw yes
+[    0.526345] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: RTC WTSR_SMPL (0x01)=0xe3 (en_bits=0xc0)
+[    0.533841] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: registered as rtc0
+[    0.537671] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: setting system clock to 2026-12-23T03:47:55 UTC (1797997675)
+[    0.559522] tsl2510 3-0029: AMS TSL2510 ALS detected (id=0x5c rev=0x11 aux=0x00)
+[    0.609681] cs35l41 5-0040: Subsystem ID: samsung-p3s
+[    0.614727] cs35l41 5-0040: Cirrus Logic CS35L41 (35a40), Revision: A0
+[    0.615280] input: gpio-keys as /devices/platform/gpio-keys/input/input2
+[    0.615714] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.616532] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.616869] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.616958] clk: Disabling unused clocks
+[    0.617123] PM: genpd: Disabling unused power domains
+[    0.617172] ALSA device list:
+[    0.620383]   No soundcards found.
+[    0.632725] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.633547] Freeing unused kernel memory: 6720K
+[    0.639147] cfg80211: failed to load regulatory.db
+[    0.642434] Run /init as init process
+[    0.648824]   with arguments:
+[    0.652026]     /init
+[    0.655224]   with environment:
+[    0.658424]     HOME=/
+[    0.661592]     TERM=linux
+[    0.664741]     panic_on_oops=1
+[    0.678240] Bluetooth: hci0: BCM: chip id 170
+[    0.687417] Bluetooth: hci0: BCM: features 0x0f
+[    0.690608] p3s-rescue: init start: 7.3.0-p3s-rescue+ cpus=8
+[    0.697292] Bluetooth: hci0: BCM4389C1
+[    0.707899] Bluetooth: hci0: BCM (003.002.009) build 0000
+[    0.716426] Bluetooth: hci0: BCM 'brcm/BCM.samsung,p3s.hcd' Patch
+[    0.757354] p3s-rescue: gadget branch=configfs udc=10e00000.usb function=empty state=not attached
+[    0.772867] printk: legacy console [ttyGS0] enabled
+[    0.783305] p3s-rescue: gadget stage=1:acm-linked ttyGS0 console registered
+[    0.794678] p3s-rescue: gadget stage=1:ncm-linked
+[    0.805837] p3s-rescue: gadget stage=1:rndis-linked
+[    0.816664] configfs-gadget.p3s gadget.0: HOST MAC aa:bb:cc:dd:ee:02
+[    0.819449] configfs-gadget.p3s gadget.0: MAC aa:bb:cc:dd:ee:01
+[    0.822519] configfs-gadget.p3s gadget.0: HOST MAC aa:bb:cc:dd:ee:04
+[    0.825217] configfs-gadget.p3s gadget.0: MAC aa:bb:cc:dd:ee:03
+[    0.890525] p3s-rescue: gadget branch=configfs stage=0:bound udc=10e00000.usb state=not attached linked=[acm.usb2 ncm.usb0 rndis.usb1]
+[    0.911127] p3s-rescue: gadget stage=bound:netdevs ncm=ncm0 rndis=rndis0
+[    0.923079] p3s-rescue: addresses: ncm=ncm0=198.51.100.2 rndis=rndis0=203.0.113.1
+[    0.933789] p3s-rescue: dropbear start
+[    1.621467] random: crng init done
+[    1.634086] p3s-rescue: dropbear hostkey: <ssh-public-key>
+[    1.649777] p3s-rescue: dropbear up on 198.51.100.2:22 and 203.0.113.1:22 (pubkey only)
+[    1.675642] boot menu: gpio-keys: /dev/input/event1 /dev/input/event2 
+[    1.678226] boot menu: gpio-keys: /dev/input/event1 /dev/input/event2 
+
+
+[    1.690564] p3s boot menu (timeout 5s)
+[    1.692927] p3s boot menu (timeout 5s)
+[    1.697628] ---------------------------------------
+[    1.699948] ---------------------------------------
+[    1.704551]  default / timeout         : boot Debian rootfs (userdata p3s-root)
+[    1.706838]  default / timeout         : boot Debian rootfs (userdata p3s-root)
+[    1.711360]  vol-up / power / 'rootfs' : boot Debian rootfs
+[    1.713603]  vol-up / power / 'rootfs' : boot Debian rootfs
+[    1.718025]  vol-down or 'rescue'      : rescue mode (stay in initramfs)
+[    1.720202]  vol-down or 'rescue'      : rescue mode (stay in initramfs)
+[    1.724555]  'telnet'                  : rescue + USB telnet (DEBUG)
+[    1.726731]  'telnet'                  : rescue + USB telnet (DEBUG)
+[    1.730961] ---------------------------------------
+[    1.732861] ---------------------------------------
+[    2.834019] Bluetooth: hci0: BCM: features 0x0f
+[    2.841459] Bluetooth: hci0: BCM4389C1 SEMCO E53 ES40 [Baseline: 0320]
+[    2.847154] Bluetooth: hci0: BCM (000.000.001) build 0203
+[    3.396262] rescue-menu: serial line '[    0.000000] B4 14.2.0, GNU lE29990' ignored
+[    3.400067] rescue-menu: serial enter/rootfs -> boot rootfs
+[    3.450225] p3s-rescue: boot menu: rootfs mode selected (default); will try switch_root after UFS probe
+[    3.466441] p3s-rescue: telnetd disabled (opt in via serial 'telnet' or rescue-telnet arm)
+[    3.495662] exynos-ufshc 13100000.ufs: scheduling non-blocking async UFS probe
+[    3.495677] workqueue: work func exynos_ufs_async_probe_work [ufs_exynos] enqueued on deprecated workqueue. Use system_{percpu|dfl}_wq instead.
+[    3.496213] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    3.496223] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: unable to find vcc-max-microamp
+[    3.496228] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+[    3.496232] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    3.496457] exynos-ufshc 13100000.ufs: UFS DMA mask 32
+[    3.496622] p3s-rescue: UFS modules loaded post-dropbear (async probe; USB/SSH already up)
+[    3.501427] scsi host0: ufshcd
+[    3.555299] p3s-rescue: pcie: automatic post-USB-SSH activation skipped (RESCUE_PCIE_AUTO=0; run p3s-pcie-init post-SSH)
+[    3.569843] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x9540 val 0x1 failed 0 retries
+[    3.569869] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x321 val 0x15 failed 0 retries
+[    3.569891] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x321 val 0x15 failed 0 retries
+[    3.569911] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x9540 val 0x0 failed 0 retries
+[    3.571477] exynos-ufshc 13100000.ufs: Power mode changed to : FAST series_B G_3 L_2
+[    3.572113] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.589348] p3s-rescue: gpu: automatic post-USB-SSH activation skipped (RESCUE_GPU_AUTO=0; run p3s-gpu-init post-SSH)
+[    3.590473] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.599847] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.600857] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.601847] sd 0:0:0:0: [sda] 62473216 4096-byte logical blocks: (256 GB/238 GiB)
+[    3.602030] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.603026] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.603245] sd 0:0:0:1: [sdb] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[    3.603335] sd 0:0:0:1: [sdb] Write Protect is on
+[    3.603345] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 90
+[    3.603483] sd 0:0:0:1: [sdb] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    3.603552] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    3.603562] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    3.604115] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.604316] sd 0:0:0:2: [sdc] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[    3.604410] sd 0:0:0:2: [sdc] Write Protect is on
+[    3.604420] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 90
+[    3.604567] sd 0:0:0:2: [sdc] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    3.604641] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    3.604650] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    3.605275] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[    3.605467] sd 0:0:0:3: [sdd] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[    3.605555] sd 0:0:0:3: [sdd] Write Protect is on
+[    3.605565] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 90
+[    3.605711] sd 0:0:0:3: [sdd] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    3.605785] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[    3.605794] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    3.606503] sd 0:0:0:4: [sde] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[    3.611054] sd 0:0:0:0: [sda] Write Protect is off
+[    3.613625] sd 0:0:0:4: [sde] Write Protect is on
+[    3.618019] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    3.623099] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 90
+[    3.625544] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.628028] sd 0:0:0:4: [sde] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    3.630243] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    3.635409] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    3.637643] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    3.640260] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    3.652940] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    3.698198] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    3.708430]  sdd: sdd1
+[    3.872699] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    3.885664] p3s-rescue: switch_root: waiting up to 20s for userdata (p3s-root)...
+[    3.894897] Alternate GPT is invalid, using primary GPT.
+[    3.897374]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34
+[    3.906645] sd 0:0:0:0: [sda] Attached SCSI disk
+[    3.913884] sd 0:0:0:4: [sde] Attached SCSI disk
+[    4.995814] p3s-rescue: switch_root: found /dev/sda34 with label 'p3s-root' at 1s
+[    5.056574] p3s-rescue: switch_root: e2fsck -p rc=0: p3s-root: clean, 223072/14737408 files, 3285080/58933248 blocks
+[    5.100878] EXT4-fs (sda34): mounted filesystem 643552d9-bc0e-41b6-bcdc-2ea39183aa9b ro with ordered data mode. Quota mode: disabled.
+[    5.110074] p3s-rescue: switch_root: valid init found on /dev/sda34; preparing switch_root
+[    5.142532] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b r/w.
+[    5.150506] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gadget-init into rootfs
+[    5.162587] p3s-rescue: switch_root: syncing 10-gadget.link into rootfs
+[    5.171092] p3s-rescue: switch_root: syncing /usr/sbin/p3s-pcie-init into rootfs
+[    5.179444] p3s-rescue: switch_root: syncing /usr/lib/p3s-pcie.sh into rootfs
+[    5.187958] p3s-rescue: switch_root: syncing /usr/sbin/p3s-touch-probe into rootfs
+[    5.196312] p3s-rescue: switch_root: syncing /usr/sbin/p3s-touch-selftest into rootfs
+[    5.204526] p3s-rescue: switch_root: syncing /usr/sbin/p3s-touch-accept into rootfs
+[    5.212658] p3s-rescue: switch_root: syncing /usr/sbin/p3s-wlan-accept into rootfs
+[    5.220694] p3s-rescue: switch_root: syncing /usr/sbin/p3s-wlan-try into rootfs
+[    5.230878] p3s-rescue: switch_root: syncing kernel modules (7.3.0-p3s-rescue+) into /newroot/usr/lib/modules
+[    5.262249] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gpu-init into rootfs
+[    5.270301] p3s-rescue: switch_root: syncing /usr/lib/p3s-gpu.sh into rootfs
+[    5.278231] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gpu-accept into rootfs
+[    5.286146] p3s-rescue: switch_root: stopping rescue daemons before handing console/USB to rootfs...
+[    5.914518] p3s-rescue: switch_root: moving /dev /proc /sys /run to /newroot...
+[    6.071436] systemd[1]: systemd 262.3-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[    6.081510] systemd[1]: Detected architecture arm64.
+[    6.092069] systemd[1]: Hostname set to <p3s>.
+[    6.189120] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    6.406404] systemd[1]: Queued start job for default target Graphical Interface.
+[    6.435325] systemd[1]: Created slice Slice /system/dirmngr.
+[    6.448706] systemd[1]: Created slice Slice /system/getty.
+[    6.454353] systemd[1]: Created slice Slice /system/gpg-agent.
+[    6.460599] systemd[1]: Created slice Slice /system/gpg-agent-browser.
+[    6.466843] systemd[1]: Created slice Slice /system/gpg-agent-extra.
+[    6.473089] systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+[    6.479299] systemd[1]: Created slice Slice /system/keyboxd.
+[    6.485495] systemd[1]: Created slice Slice /system/modprobe.
+[    6.491737] systemd[1]: Created slice Slice /system/wpa_supplicant.
+[    6.497755] systemd[1]: Created slice User and Session Slice.
+[    6.503457] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[    6.509131] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    6.515105] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    6.523406] systemd[1]: Expecting device /sys/subsystem/net/devices/wlan0...
+[    6.528981] systemd[1]: Reached target Local dm-clone Devices.
+[    6.534526] systemd[1]: Reached target Login Prompts.
+[    6.540012] systemd[1]: Reached target Image Downloads.
+[    6.545497] systemd[1]: Reached target Local Integrity Protected Volumes.
+[    6.551047] systemd[1]: Reached target Path Units.
+[    6.556537] systemd[1]: Reached target Remote File Systems.
+[    6.562042] systemd[1]: Reached target Slice Units.
+[    6.567577] systemd[1]: Reached target Swaps.
+[    6.573097] systemd[1]: Reached target Local Verity Protected Volumes.
+[    6.578880] systemd[1]: Listening on Device-mapper event daemon FIFOs.
+[    6.586153] systemd[1]: Listening on Query the User Interactively for a Password.
+[    6.593890] systemd[1]: Listening on Process Core Dump Socket.
+[    6.600761] systemd[1]: Listening on Credential Encryption/Decryption.
+[    6.607741] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[    6.614917] systemd[1]: Listening on Factory Reset Management.
+[    6.620935] systemd[1]: Listening on Hostname Service Socket.
+[    6.627021] systemd[1]: Listening on Journal Socket (/dev/log).
+[    6.633069] systemd[1]: Listening on Journal Sockets.
+[    6.640572] systemd[1]: Listening on Console Output Muting Service Socket.
+[    6.646714] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[    6.652846] systemd[1]: Listening on Network Management Varlink Socket.
+[    6.658833] systemd[1]: Listening on Network Management Netlink Socket.
+[    6.664684] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[    6.670305] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.677232] systemd[1]: Listening on Disk Repartitioning Service Socket.
+[    6.683449] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+[    6.689580] systemd[1]: Listening on Resolve Service Varlink Socket.
+[    6.696931] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[    6.704403] systemd[1]: Listening on Simple File System Backed Storage Provider.
+[    6.711721] systemd[1]: Listening on System Install Tool.
+[    6.719540] systemd[1]: Listening on System Updates.
+[    6.725731] systemd[1]: Listening on udev Kernel Socket.
+[    6.731961] systemd[1]: Listening on udev Varlink Socket.
+[    6.738203] systemd[1]: Listening on User Database Manager Socket.
+[    6.744474] systemd[1]: Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[    6.752375] systemd[1]: Mounting POSIX Message Queue File System...
+[    6.760101] systemd[1]: Mounting Kernel Debug File System...
+[    6.767660] systemd[1]: Mounting Kernel Trace File System...
+[    6.774272] systemd[1]: tmp.mount: x-systemd.graceful-option=usrquota specified, but option is not available, suppressing.
+[    6.786946] systemd[1]: Mounting Temporary Directory /tmp...
+[    6.795276] systemd[1]: Starting Create List of Static Device Nodes...
+[    6.801598] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    6.807621] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    6.813636] systemd[1]: Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[    6.821245] systemd[1]: Mounting FUSE Control File System...
+[    6.827643] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    6.840401] systemd[1]: Starting Journal Service...
+[    6.849271] systemd[1]: Starting Load Kernel Modules...
+[    6.856817] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+[    6.863076] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    6.869062] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    6.876754] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    6.883030] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    6.889045] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[    6.895189] systemd[1]: Reached target Local Encrypted Volumes.
+[    6.901297] systemd-journald[350]: Collecting audit messages is disabled.
+[    6.904627] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    6.912071] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: cl0: firmware reports 1066000 kHz, 19 steps 400000-2210000 kHz
+[    6.912221] s3c2410-wdt 10050000.watchdog: watchdog inactive, reset disabled, irq disabled
+[    6.918254] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: cl1: firmware reports 1040000 kHz, 17 steps 533000-2080000 kHz
+[    6.918519] systemd[1]: Starting Load udev Rules from Credentials...
+[    6.944409] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: cl2: firmware reports 1040000 kHz, 17 steps 533000-2080000 kHz
+[    6.951221] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 1066000 kHz, changing to: 1100000 kHz
+[    6.952721] cpufreq: cpufreq_policy_online: CPU4: Running at unlisted initial frequency: 1040000 kHz, changing to: 1100000 kHz
+[    6.962100] cpufreq: cpufreq_policy_online: CPU7: Running at unlisted initial frequency: 1040000 kHz, changing to: 1100000 kHz
+[    6.967589] systemd[1]: Starting Coldplug All udev Devices...
+[    6.982860] systemd[1]: Started Journal Service.
+[    7.122238] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b.
+[    7.182283] systemd-journald[350]: Received client request to flush runtime journal.
+[    7.869575] Unable to handle kernel paging request at virtual address ffff800081345d04
+[    7.871499] Mem abort info:
+[    7.873394]   ESR = 0x0000000096000007
+[    7.875330]   EC = 0x25: DABT (current EL), IL = 32 bits
+[    7.877258]   SET = 0, FnV = 0
+[    7.879792]   EA = 0, S1PTW = 0
+[    7.885254]   FSC = 0x07: level 3 translation fault
+[    7.890458] Data abort info:
+[    7.895640]   ISV = 0, ISS = 0x00000007, ISS2 = 0x00000000
+[    7.900707]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
+[    7.905782]   GCS = 0, Overlay = 0, DirtyBit = 0
+[    7.910713] swapper pgtable: 4k pages, 48-bit VAs, pgdp=00000000811a6000
+[    7.915768] [ffff800081345d04] pgd=1000000081a48003, p4d=1000000081a48003, pud=1000000081a49003, pmd=1000000081a4d003, pte=0000000000000000
+[    7.925576] Internal error: Oops: 0000000096000007 [#1]  SMP
+[    7.927720] Modules linked in: exynos_cpboot(+) s3c2410_wdt exynos2100_acpm_cpufreq ufs_exynos ufshcd_pltfrm ufshcd_core phy_exynos_ufs
+[    7.931738] CPU: 4 UID: 0 PID: 419 Comm: (udev-worker) Tainted: G S                  7.3.0-p3s-rescue+ #1 PREEMPTLAZY 
+[    7.935677] Tainted: [S]=CPU_OUT_OF_SPEC
+[    7.937645] Hardware name: Samsung Galaxy S21 Ultra 5G (SM-G998B) (DT)
+[    7.939646] pstate: 00400005 (nzcv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    7.941616] pc : __pi_strcmp+0x98/0x140
+[    7.943565] lr : of_reserved_mem_lookup+0x6c/0xa0
+[    7.945505] sp : ffff800083b33790
+[    7.947483] x29: ffff800083b33790 x28: 000000000000000c x27: ffff80008183fe54
+[    7.949411] x26: ffff0008292bfea0 x25: ffff800079abf588 x24: ffff800079abf5a0
+[    7.951351] x23: ffff00081da6b400 x22: ffff000a7d1d6b70 x21: ffff000a7d1d6e18
+[    7.953300] x20: ffff000a7d1d54e0 x19: ffff000a7d1d6b70 x18: 00000000ffffffff
+[    7.955184] x17: 0000000000000000 x16: 0000000000000000 x15: ffff800083b336ed
+[    7.957064] x14: 000000000000000e x13: 0000000000000008 x12: 0101010101010101
+[    7.958928] x11: 7f7f7f7f7f7f7f7f x10: ffff8009fbe8f7dc x9 : 0000000000000003
+[    7.960780] x8 : 0101010101010101 x7 : 0000006e6f696765 x6 : 0000000000000004
+[    7.962630] x5 : 2332001f073c1510 x4 : 0000000000000000 x3 : 1b82fb936b2b6a00
+[    7.964469] x2 : 000000000000009b x1 : ffff000a7d1d54e0 x0 : ffff800081345d04
+[    7.966328] Call trace:
+[    7.968139]  __pi_strcmp+0x98/0x140 (P)
+[    7.969961]  of_reserved_mem_region_to_resource+0x94/0x118
+[    7.971773]  exynos_cpboot_probe+0x330/0x480 [exynos_cpboot]
+[    7.973582]  platform_probe+0x64/0xb8
+[    7.975358]  really_probe+0xc4/0x2d0
+[    7.977120]  __driver_probe_device+0x124/0x198
+[    7.978870]  driver_probe_device+0x44/0x128
+[    7.980604]  __driver_attach+0x98/0x190
+[    7.982317]  bus_for_each_dev+0x84/0x100
+[    7.984018]  driver_attach+0x2c/0x40
+[    7.985705]  bus_add_driver+0xec/0x220
+[    7.987379]  driver_register+0x70/0x138
+[    7.989036]  __platform_driver_register+0x30/0x50
+[    7.990694]  exynos_cpboot_driver_init+0x30/0xff8 [exynos_cpboot]
+[    7.992351]  do_one_initcall+0x60/0x3e0
+[    7.993993]  do_init_module+0x5c/0x280
+[    7.995608]  load_module+0x18e0/0x20f8
+[    7.997213]  init_module_from_file+0xe4/0x108
+[    7.998804]  __arm64_sys_finit_module+0x1c4/0x340
+[    8.000379]  invoke_syscall.constprop.0+0x60/0x108
+[    8.001955]  do_el0_svc+0xb8/0xd8
+[    8.003514]  el0_svc+0x40/0x230
+[    8.005070]  el0t_64_sync_handler+0xa0/0xe8
+[    8.006622]  el0t_64_sync+0x198/0x1a0
+[    8.008173] Code: aa060042 aa060063 17ffffe6 b4000106 (38401402) 
+[    8.009735] ---[ end trace 0000000000000000 ]---
+[    8.120656] exynos-dsim-backlight 19ec0000.backlight: DECON0 HW_TRIG_EN cleared (TRIG=0x00003070); restoring BIT(0)
+[    9.710448] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[    9.714909] hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[   10.066394] Bluetooth: hci0: BCM: chip id 170
+[   10.082761] Bluetooth: hci0: BCM: features 0x0f
+[   10.091369] Bluetooth: hci0: BCM4389C1
+[   10.107087] Bluetooth: hci0: BCM (003.002.009) build 0000
+[   10.122962] Bluetooth: hci0: BCM 'brcm/BCM.samsung,p3s.hcd' Patch
+[   12.334295] Bluetooth: hci0: BCM: features 0x0f
+[   12.339939] Bluetooth: hci0: BCM4389C1 SEMCO E53 ES40 [Baseline: 0320]
+[   12.344219] Bluetooth: hci0: BCM (000.000.001) build 0203
+[   16.051113] Bluetooth: MGMT ver 1.23
+[   96.819495] panfrost 18500000.gpu: clock rate = 130000000
+[   96.820639] panfrost 18500000.gpu: bus_clock rate = 130000000
+[   96.822853] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 1: resources ready (iomem/clk/supply)
+[   96.829165] p3s-rescue: gpu: stage 1/4 complete
+[   96.832832] panfrost 18500000.gpu: mali-g78 id 0x9202 major 0x0 minor 0x1 status 0x0
+[   96.834633] panfrost 18500000.gpu: features: 00000000,000019f7, issues: 00000000,80000400
+[   96.838187] panfrost 18500000.gpu: Features: L2:0x07120206 Shader:0x00000000 Tiler:0x00000809 Mem:0x301 MMU:0x00002830 AS:0xff JS:0x7
+[   96.842351] panfrost 18500000.gpu: shader_present=0xee0cee l2_present=0x1
+[   96.849449] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 2: GPU reset, ID 0x9202 rev 0x10, coherency=0
+[   96.856060] p3s-rescue: gpu: stage 2/4 complete
+[   96.860681] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 3: MMU/JM/perfcnt/GEM initialized
+[   96.867317] p3s-rescue: gpu: stage 3/4 complete
+[   96.870854] [drm] Initialized panfrost 1.6.0 for 18500000.gpu on minor 0
+[   96.872323] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 4: DRM render node registered
+[   96.880413] p3s-rescue: gpu: stage 4/4 complete
+[   96.891479] p3s-rescue: gpu: activation complete (stage=4/4, stage=4 iomem=1 gpu_id=0x9202 rev=0x10 shader=0xee0cee l2=0x1 coherency=0 drm=1, drm=[card0 card1 renderD128])
+[   97.029464] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 1: vpcie (wlan_power / WL_REG_ON) enabled
+[   97.040056] p3s-rescue: pcie: stage 1/7 complete
+[   97.047102] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 2: HSI1 clocks ungated, active pinctrl selected, PERST asserted (mux=0x00000010 dbi_gate=0x00300000 ctrl_gate=0x00300000 tcxo=0x0000002f gen4=0x00000005 linkup=0x001fea00)
+[   97.060898] p3s-rescue: pcie: stage 2/7 complete
+[   97.067663] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 PHY syscon: pmu+0x71c 00000001->00000001 sysreg+0x1044 0000005a->0000005a sysreg+0x1050 00001d02->00001d04
+[   97.067681] p3s_dp: loading out-of-tree module taints kernel.
+[   97.080544] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 PHY PLL state: 0x000000e7
+[   97.089446] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 DBI check: id=0xa598144d iatu_vp=0x00000000
+[   97.090124] p3s_dp: loaded, no register touched yet (orient=0 pins=C)
+[   97.094734] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 3: PHY initialized, DWC core reset, DBI live
+[   97.099540] p3s-rescue: pcie: stage 3/7 complete
+[   97.109633] exynos-pcie 113b0000.pcie: host bridge /soc@0/pcie@113b0000 ranges:
+[   97.112168] exynos-pcie 113b0000.pcie:      MEM 0x0020000000..0x0020feffff -> 0x0020000000
+[   97.117257] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 DBI check: id=0xa598144d iatu_vp=0x00000000
+[   97.121482] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 Root Port LNKCAP ASPM mask: 0x00733c12 -> 0x00733012
+[   97.125523] exynos-pcie 113b0000.pcie: iATU: unroll F, 3 ob, 5 ib, align 4K, limit 4G
+[   97.131937] p3s-dpkms p3s-dpkms: decon2: 1920x1080 buffer at 0x00000000ac500000 (dma_alloc_wc)
+[   97.140733] [drm] Initialized p3s-dpkms 0.1.0 for p3s-dpkms on minor 2
+[   97.144891] p3s-dpkms p3s-dpkms: [drm] decon2 backend, 1920x1080 scanout
+[   97.245477] exynos-pcie 113b0000.pcie: PCIe Gen.1 x1 link up
+[   97.248479] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 4: RC ready and link up (scan deferred; linkup=0x03755211 irq=0x8e000000/00000002/00000000)
+[   97.258546] p3s-rescue: pcie: stage 4/7 complete
+[   97.263611] exynos-pcie 113b0000.pcie: PCIe stage5 marker: starting pci_scan_root_bus_bridge
+[   97.271083] exynos-pcie 113b0000.pcie: PCI host bridge to bus 0000:00
+[   97.274365] pci_bus 0000:00: root bus resource [bus 00-ff]
+[   97.278218] pci_bus 0000:00: root bus resource [mem 0x20000000-0x20feffff]
+[   97.281999] pci 0000:00:00.0: [144d:a598] type 01 class 0x060400 PCIe Root Port
+[   97.285352] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[   97.289052] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[   97.292392] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[   97.295804] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff pref]
+[   97.298279] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[   97.302325] pci 0000:01:00.0: [14e4:4441] type 00 class 0x028000 PCIe Endpoint
+[   97.304741] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x0000ffff 64bit]
+[   97.307188] pci 0000:01:00.0: BAR 2 [mem 0x00000000-0x003fffff 64bit]
+[   97.310013] pci 0000:01:00.0: supports D1 D2
+[   97.311942] pci 0000:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[   97.314241] pci 0000:01:00.0: 2.000 Gb/s available PCIe bandwidth, limited by 2.5 GT/s PCIe x1 link at 0000:00:00.0 (capable of 4.000 Gb/s with 5.0 GT/s PCIe x1 link)
+[   97.318543] exynos-pcie 113b0000.pcie: PCIe stage5 marker: pci_scan_root_bus_bridge complete
+[   97.322422] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 5: bus scanned (resource assign/portdrv deferred; linkup=0x03c08611 irq=0x8e000100/00000002/00000000)
+[   97.329877] p3s-rescue: pcie: stage 5/7 complete
+[   97.334779] exynos-pcie 113b0000.pcie: PCIe stage6a marker: assigning unassigned root bus resources
+[   97.339065] pci 0000:00:00.0: bridge window [mem 0x20000000-0x204fffff]: assigned
+[   97.341206] pci 0000:01:00.0: BAR 2 [mem 0x20000000-0x203fffff 64bit]: assigned
+[   97.343788] pci 0000:01:00.0: BAR 0 [mem 0x20400000-0x2040ffff 64bit]: assigned
+[   97.346585] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[   97.348731] pci 0000:00:00.0:   bridge window [mem 0x20000000-0x204fffff]
+[   97.350988] pci_bus 0000:00: resource 4 [mem 0x20000000-0x20feffff]
+[   97.353205] pci_bus 0000:01: resource 1 [mem 0x20000000-0x204fffff]
+[   97.353212] exynos-pcie 113b0000.pcie: PCIe stage6b marker: configuring PCIe MPS settings
+[   97.353215] exynos-pcie 113b0000.pcie: PCIe stage6c marker: adding PCI devices (portdrv/endpoint)
+[   97.353221] pci 0000:01:00.0: PCIe stage6c marker: endpoint 14e4:4441 probe gated (driver_override=_p3s_defer_)
+[   97.353461] pcieport 0000:00:00.0: PME: Signaling with IRQ 111
+[   97.370950] exynos-pcie 113b0000.pcie: PCIe stage6d marker: enabling bridge runtime PM
+[   97.370982] exynos-pcie 113b0000.pcie: PCIe stage6e marker: host probe complete
+[   97.370989] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 6: resources assigned and devices added (endpoint probe gated; linkup=0x03b63711 irq=0x8e000100/00000002/00000000)
+[   97.376936] p3s-rescue: pcie: stage 6/7 complete
+[   97.386662] exynos-pcie 113b0000.pcie: PCIe stage7 marker: triggering endpoint driver bind
+[   97.390774] pci 0000:01:00.0: PCIe stage7 marker: attaching driver to PCI endpoint 14e4:4441
+[   97.390928] brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+[   97.517543] brcmfmac 0000:01:00.0: BCM4389 WLBP powerctl: 0x00030300->0x00030200 dar=0x00030000 (pcie2 rev=72)
+[   97.537535] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[0] (regidx=8): bankinfo=0x0f00060f size=0x20000
+[   97.541901] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[1] (regidx=9): bankinfo=0x0f00060f size=0x20000
+[   97.546280] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[2] (regidx=10): bankinfo=0x0f00060f size=0x20000
+[   97.550652] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[3] (regidx=11): bankinfo=0x0f00060f size=0x20000
+[   97.554990] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[4] (regidx=12): bankinfo=0x0f00060f size=0x20000
+[   97.559311] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[5] (regidx=13): bankinfo=0x0f00060f size=0x20000
+[   97.563720] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[6] (regidx=14): bankinfo=0x0f00060f size=0x20000
+[   97.568119] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[7] (regidx=15): bankinfo=0x0f00060f size=0x20000
+[   97.572511] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[8] (regidx=16): bankinfo=0x0f00060f size=0x20000
+[   97.576956] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[9] (regidx=17): bankinfo=0x0f00060f size=0x20000
+[   97.581434] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[10] (regidx=18): bankinfo=0x0f00060f size=0x20000
+[   97.585884] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[11] (regidx=19): bankinfo=0x0f00060f size=0x20000
+[   97.590356] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[12] (regidx=20): bankinfo=0x0f00060f size=0x20000
+[   97.594891] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[13] (regidx=21): bankinfo=0x0f00060f size=0x20000
+[   97.599415] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[14] (regidx=22): bankinfo=0x0f00060f size=0x20000
+[   97.603918] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[15] (regidx=23): bankinfo=0x0f00060f size=0x20000
+[   97.608388] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[16] (regidx=24): bankinfo=0x0f00060f size=0x20000
+[   97.612937] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[17] (regidx=25): bankinfo=0x0f00060f size=0x20000
+[   97.617484] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[18] (regidx=26): bankinfo=0x0f00060f size=0x20000
+[   97.622079] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[19] (regidx=27): bankinfo=0x0f00060f size=0x20000
+[   97.626703] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[20] (regidx=28): bankinfo=0x0f00060f size=0x20000
+[   97.631323] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem rev=9 coreinfo=0x00000115 nrb=8 nb=21 memsize=0x2a0000
+[   97.635990] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4389-pcie for chip BCM4389/3
+[   97.640678] brcmfmac 0000:01:00.0: PCIe stage7 marker: endpoint 14e4:4441 attach result=1 driver=brcmfmac
+[   97.645842] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 7: endpoint driver bind triggered (matched=1 linkup=0x03e52e11 irq=0x8e000100/00000002/00000000)
+[   97.654051] brcmfmac 0000:01:00.0: CA7 coherent cfg 0x88: 0x00080080 -> 0x00080380
+[   97.655677] p3s-rescue: pcie: stage 7/7 complete
+[   97.657229] brcmfmac 0000:01:00.0: BCM4389 WLBP powerctl: 0x00030200->0x00030200 dar=0x00030200 (pcie2 rev=72)
+[   97.666843] brcmfmac 0000:01:00.0: BCM4389 OTP CIS: vid=[40 33] (len=2) boardtype=0x7c (len=2)
+[   97.667425] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[0] (regidx=8): bankinfo=0x0f00060f size=0x20000
+[   97.667464] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[1] (regidx=9): bankinfo=0x0f00060f size=0x20000
+[   97.667499] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[2] (regidx=10): bankinfo=0x0f00060f size=0x20000
+[   97.667533] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[3] (regidx=11): bankinfo=0x0f00060f size=0x20000
+[   97.667567] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[4] (regidx=12): bankinfo=0x0f00060f size=0x20000
+[   97.667601] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[5] (regidx=13): bankinfo=0x0f00060f size=0x20000
+[   97.667635] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[6] (regidx=14): bankinfo=0x0f00060f size=0x20000
+[   97.667669] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[7] (regidx=15): bankinfo=0x0f00060f size=0x20000
+[   97.667703] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[8] (regidx=16): bankinfo=0x0f00060f size=0x20000
+[   97.667737] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[9] (regidx=17): bankinfo=0x0f00060f size=0x20000
+[   97.667771] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[10] (regidx=18): bankinfo=0x0f00060f size=0x20000
+[   97.667805] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[11] (regidx=19): bankinfo=0x0f00060f size=0x20000
+[   97.667839] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[12] (regidx=20): bankinfo=0x0f00060f size=0x20000
+[   97.667873] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[13] (regidx=21): bankinfo=0x0f00060f size=0x20000
+[   97.667907] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[14] (regidx=22): bankinfo=0x0f00060f size=0x20000
+[   97.667941] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[15] (regidx=23): bankinfo=0x0f00060f size=0x20000
+[   97.667974] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[16] (regidx=24): bankinfo=0x0f00060f size=0x20000
+[   97.668008] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[17] (regidx=25): bankinfo=0x0f00060f size=0x20000
+[   97.668042] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[18] (regidx=26): bankinfo=0x0f00060f size=0x20000
+[   97.668076] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[19] (regidx=27): bankinfo=0x0f00060f size=0x20000
+[   97.668110] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[20] (regidx=28): bankinfo=0x0f00060f size=0x20000
+[   97.668112] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem rev=9 coreinfo=0x00000115 nrb=8 nb=21 memsize=0x2a0000
+[   97.668117] brcmfmac 0000:01:00.0: FW=brcm/brcmfmac4389-pcie.bin rambase=0x200000 ramsize=0x2a0000 bar1_size=0x400000 fw_size=1528114 nvram_len=13956
+[   97.897486] brcmfmac 0000:01:00.0: rstvec @0: 0xba3ef000 -> write 0xbc4ef213 -> readback 0xbc4ef213
+[   97.914238] p3s-rescue: pcie: activation complete (stage=7/7, stage=7 vpcie=1 clks=1 irq=1 host_attempted=1 host_init=1 bus_scanned=1 link_up=1 elbi_linkup=0x038a9911, pci=[0000:00:00.0(0x144d:0xa598) 0000:01:00.0(0x14e4:0x4441)])
+[   98.254135] brcmfmac 0000:01:00.0: FW up: sharedram_addr=0x0047acb8 (written=0xf25f0da0)
+[   98.261251] brcmfmac 0000:01:00.0: BCM4389 shared flags=0x70010107 flags2=0x40943041 dma_idx_sz=4 max_rxbufpost=1535 hscb_sz=0 host_cap=0x00801507 (ipc v7)
+[   98.268524] brcmfmac: Exynos2100 PCIE_GEN2 S2MPU DMA grants enabled
+[   98.274347] brcmfmac 0000:01:00.0: BCM4389 using platform legacy INTx
+[   98.274769] brcmfmac 0000:01:00.0: BCM4389 DMA addrs: scratch=0x00000008a1b9c000 idxbuf=0x00000008a90d3000 h2dctl=0x00000008a1ba4000 h2drx=0x00000000ac488000 d2hctl=0x00000008a1ba5000
+[   98.281216] brcmfmac 0000:01:00.0: msgbuf first rxbuf dma=0x00000008aa550040 len=2048
+[   98.282654] brcmfmac 0000:01:00.0: msgbuf attached: ioctbuf=0x00000008a90d5000 max_rxbufpost=512 rxbufpost=512 eventbuf=8 ioctlresp=8
+[   98.335475] brcmfmac: brcmf_c_process_txcap_blob: no txcap_blob available (err=-2)
+[   98.339409] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4389/3 wl0: Jul 25 2024 01:41:47 version 20.80.87.4 (wlan=r1074309 c1 release) FWID 01-3fe70789
+[   98.522402] exynos-pmu: exynos2100 CPU idle handshake armed
+[  100.541452] CPUidle PSCI: CPU3 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  100.541452] CPUidle PSCI: CPU1 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  100.541452] CPUidle PSCI: CPU0 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  100.541473] CPUidle PSCI: CPU7 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  100.541481] CPUidle PSCI: CPU5 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  100.546010] CPUidle PSCI: CPU2 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  100.556310] CPUidle PSCI: CPU4 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  100.556670] CPUidle PSCI: CPU6 state 1 (0x10000): PSCI CPU_SUSPEND firmware returned 0, errno -95
+[  107.229547] p3s-dpkms p3s-dpkms: decon2: sink not connected, -107

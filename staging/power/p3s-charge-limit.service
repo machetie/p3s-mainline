@@ -1,0 +1,14 @@
+# Not enabled by installing it. See README.md.
+[Unit]
+Description=Keep the battery between the configured charge limits
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/p3s-charge-limit run
+ExecStopPost=/usr/local/sbin/p3s-charge-limit full
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+repo https://github.com/papadopouloskyriakos/unboundsrv commit 2a2161de98509c598eff0aab61029253b2a9fd70
+efbdc5b923bb6daee7ea2838da6fd91f705929900458bcc7af28fab7b320950a  0001-p3s-usb3-superspeed-and-dp-altmode-entry.patch
+a6c1bb594fb78b904da1eafcedcf028a4a81592ed42a845e7aff30c97ccb18ab  0002-exynos2100-acpm-thermal-and-cpufreq.patch
+1841047336e1890f4abc2dd083b7e16a842c97c90c8d1d760bb3aafbad357423  0003-exynos2100-hardware-watchdog.patch
+009ed858e6a247ca36f45f3c35a19db7211ac772dda351ae5a33075ac8fad486  0004-exynos2100-s2mps23-rtc-and-uwb-spi.patch

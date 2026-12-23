@@ -1,0 +1,143 @@
+#!/bin/sh
+# Started by p3s-plasma-run inside the session. In "both" mode it swaps the shell
+# (mobile <-> desktop) and arranges outputs when the monitor is plugged or removed.
+# In one-card modes reached through auto/single it restarts the unit instead.
+# Also the thermal kill switch: any zone above 85 C ends the trial.
+# Env: P3S_MODE, P3S_WANT (from the launcher); P3S_DOCK_SHELL=desktop|mobile,
+# P3S_PANEL=blank|disable, P3S_SCALE_PHONE, P3S_PLASMA_UNIT, P3S_RETURN_UNIT.
+set -u
+BL=/sys/class/backlight/s6e3had-backlight/bl_power
+UNIT=${P3S_PLASMA_UNIT:-plasma-p3s}
+RETURN=${P3S_RETURN_UNIT:-denial-p3s}
+log() { echo "p3s-plasma-dock: $*"; }
+
+dp_state() {
+  for f in /sys/class/drm/card*-DP-1/status; do
+    [ "$(cat "$f" 2>/dev/null)" = connected ] && { echo desk; return; }
+  done
+  echo phone
+}
+too_hot() {
+  for z in /sys/class/thermal/thermal_zone*/temp; do
+    t=$(cat "$z" 2>/dev/null) || continue
+    [ "$t" -gt 85000 ] 2>/dev/null && { log "THERMAL $z=$t"; return 0; }
+  done
+  return 1
+}
+check_heat() {
+  too_hot || return 0
+  log "above 85 C: returning to $RETURN"
+  # one call only: Conflicts= stops this unit, which kills this script
+  systemctl --no-block start "$RETURN"
+  exit 1
+}
+
+# wait for the shell, then take the session variables startplasma added
+pid=
+i=0
+while [ -z "$pid" ]; do
+  check_heat
+  sleep 2
+  pid=$(pidof -s plasmashell) || pid=
+  i=$((i + 1))
+  [ "$i" -lt 60 ] || { log "no plasmashell after 2 min"; break; }
+done
+if [ -n "$pid" ]; then
+  for v in WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_MENU_PREFIX \
+    KDE_FULL_SESSION KDE_SESSION_VERSION XDG_CONFIG_DIRS XDG_DATA_DIRS PLASMA_PLATFORM \
+    QT_QPA_PLATFORMTHEME QT_QUICK_CONTROLS_STYLE QT_QUICK_CONTROLS_MOBILE PLASMA_INTEGRATION_USE_PORTAL; do
+    val=$(tr '\0' '\n' <"/proc/$pid/environ" | sed -n "s/^$v=//p")
+    [ -n "$val" ] && export "$v=$val"
+  done
+fi
+# for checks over ssh:  . /run/p3s-plasma.env
+(
+  umask 077
+  for v in HOME XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY; do
+    eval "printf \"export %s='%s'\\n\" $v \"\${$v:-}\""
+  done >/run/p3s-plasma.env
+)
+
+start_shell() { # desktop|mobile
+  if [ "$1" = desktop ]; then
+    # KScreenOSDProvider.qml and envmanager/config.h (plasma-mobile): convergence
+    # mode restores decorations and window placement for a docked screen
+    kwriteconfig6 --file plasmamobilerc --group General --key convergenceModeEnabled true
+  else
+    kwriteconfig6 --file plasmamobilerc --group General --key convergenceModeEnabled false
+  fi
+  QT_QPA_PLATFORM=offscreen plasma-mobile-envmanager --apply-settings || log "envmanager failed"
+  qdbus6 org.kde.KWin /KWin reconfigure || log "kwin reconfigure failed"
+  # plasmashell --replace/--shell-plugin: plasma-workspace shell/main.cpp
+  if [ "$1" = desktop ]; then
+    env -u PLASMA_PLATFORM -u QT_QUICK_CONTROLS_MOBILE PLASMA_DEFAULT_SHELL=org.kde.plasma.desktop \
+      plasmashell --replace --shell-plugin org.kde.plasma.desktop &
+  else
+    env PLASMA_PLATFORM=phone:handset QT_QUICK_CONTROLS_MOBILE=true PLASMA_DEFAULT_SHELL=org.kde.plasma.mobileshell \
+      plasmashell --replace --shell-plugin org.kde.plasma.mobileshell &
+  fi
+}
+
+# kscreen-doctor syntax: libkscreen src/doctor/main.cpp. One call per setting, so a
+# missing output or refused value does not drop the others.
+kd() { timeout 15 kscreen-doctor "$@" >/dev/null 2>&1 || log "kscreen-doctor $* failed"; }
+arrange() { # phone|desk
+  s=${P3S_SCALE_PHONE:-3}
+  if [ "$P3S_MODE" != desk ]; then
+    kd output.Unknown-1.enable
+    kd "output.Unknown-1.scale.$s"
+  fi
+  if [ "$1" = desk ] && [ "$P3S_MODE" != phone ]; then
+    kd output.DP-1.enable
+    kd output.DP-1.scale.1
+    kd output.DP-1.priority.1
+    if [ "$P3S_MODE" = both ]; then
+      kd output.Unknown-1.position.0,0
+      # logical coordinates: the panel is 1440 / scale wide
+      kd "output.DP-1.position.$(awk -v s="$s" 'BEGIN { printf "%d", 1440 / s }'),0"
+      if [ "${P3S_PANEL:-blank}" = disable ]; then
+        kd output.Unknown-1.disable
+      fi
+      [ -w "$BL" ] && echo 4 >"$BL"
+    fi
+  elif [ "$P3S_MODE" != desk ]; then
+    kd output.Unknown-1.priority.1
+    kd output.Unknown-1.position.0,0
+    [ -w "$BL" ] && echo 0 >"$BL"
+  fi
+}
+
+shell=mobile
+apply() { # phone|desk
+  arrange "$1"
+  s=mobile
+  [ "$1" = desk ] && s=${P3S_DOCK_SHELL:-desktop}
+  if [ "$s" != "$shell" ]; then
+    log "switching shell to $s"
+    start_shell "$s"
+    shell=$s
+  fi
+}
+
+sleep 5
+if [ "$P3S_MODE" = desk ]; then now=desk; elif [ "$P3S_MODE" = phone ]; then now=phone; else now=$(dp_state); fi
+apply "$now"
+log "running, mode $P3S_MODE, state $now"
+
+n=0
+while sleep 3; do
+  check_heat
+  s=$(dp_state)
+  if [ "$s" != "$now" ]; then n=$((n + 1)); else n=0; fi
+  [ "$n" -ge 2 ] || continue
+  n=0
+  log "monitor state $now -> $s"
+  now=$s
+  if [ "$P3S_MODE" = both ]; then
+    sleep 2
+    apply "$now"
+  elif [ "$P3S_WANT" = single ] || { [ "$P3S_WANT" = auto ] && [ "$s" = desk ]; }; then
+    log "one-card session: restarting $UNIT"
+    systemctl --no-block restart "$UNIT"
+  fi
+done

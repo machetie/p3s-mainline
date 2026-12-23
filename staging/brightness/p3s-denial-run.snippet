@@ -1,0 +1,5 @@
+# Replaces the `case "$mode" in ...` line of p3s-denial-run. Works before and
+# after the kernel change (Unknown-1 or DSI-1).
+panel=Unknown-1
+for c in /sys/class/drm/card*-DSI-1; do [ -e "$c" ] && panel=DSI-1; done
+case "$mode" in phone) conn=$panel profile=mobile ;; desk) conn=DP-1 profile=desktop ;; *) exit 2 ;; esac

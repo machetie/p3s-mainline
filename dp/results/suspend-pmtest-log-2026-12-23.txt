@@ -1,0 +1,13 @@
+=== Wed Dec 23 04:19:22 UTC 2026 start; c2=N
+wifi unload rc=0
+--- pm_test freezer
+rc=0
+/sys/power/suspend_stats/fail:0 /sys/power/suspend_stats/failed_freeze:0 /sys/power/suspend_stats/failed_prepare:0 /sys/power/suspend_stats/failed_resume:0 /sys/power/suspend_stats/failed_resume_early:0 /sys/power/suspend_stats/failed_resume_noirq:0 /sys/power/suspend_stats/failed_suspend:0 /sys/power/suspend_stats/failed_suspend_late:0 /sys/power/suspend_stats/failed_suspend_noirq:0 /sys/power/suspend_stats/last_failed_errno:0 /sys/power/suspend_stats/success:1 
+--- pm_test devices
+rc=0
+/sys/power/suspend_stats/fail:0 /sys/power/suspend_stats/failed_freeze:0 /sys/power/suspend_stats/failed_prepare:0 /sys/power/suspend_stats/failed_resume:0 /sys/power/suspend_stats/failed_resume_early:0 /sys/power/suspend_stats/failed_resume_noirq:0 /sys/power/suspend_stats/failed_suspend:0 /sys/power/suspend_stats/failed_suspend_late:0 /sys/power/suspend_stats/failed_suspend_noirq:0 /sys/power/suspend_stats/last_failed_errno:0 /sys/power/suspend_stats/success:2 
+[  144.706439] exynos-ufshc 13100000.ufs: last_hibern8_exit_tstamp at 0 us, hibern8_exit_cnt=0
+[  144.814747] exynos-ufshc 13100000.ufs: No record of auto_hibern8_err
+[  144.858852] exynos-ufshc 13100000.ufs: ufshcd_uic_hibern8_exit: hibern8 exit failed. ret = 5
+[  144.867266] exynos-ufshc 13100000.ufs: __ufshcd_wl_resume: hibern8 exit failed 5
+--- pm_test platform

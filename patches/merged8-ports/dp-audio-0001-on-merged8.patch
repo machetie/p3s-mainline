@@ -1,0 +1,59 @@
+From 8dbe2c4592751b8c78ec5ba207cdaf22531cb228 Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Wed, 23 Dec 2026 04:18:02 +0000
+Subject: [PATCH] arm64: dts: exynos2100-p3s: add PDMA0 for DisplayPort audio
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ arch/arm64/boot/dts/exynos/exynos2100-p3s.dts | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+index 6e6c2b3ee..bde635dc5 100644
+--- a/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
++++ b/arch/arm64/boot/dts/exynos/exynos2100-p3s.dts
+@@ -1120,3 +1120,41 @@ display@19f00000 {
+ 		power-domain-names = "dpub", "dpuf0", "dpuf1";
+ 	};
+ };
++
++/ {
++	/*
++	 * PDMA0's gate is in CMU_BUS1, which has no driver here: assumed left
++	 * on (or gated by hardware) by the boot firmware.
++	 */
++	clk_pdma_apb: clock-pdma-apb {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <26000000>;
++		clock-output-names = "pdma-apb";
++	};
++};
++
++/*
++ * DisplayPort audio (p3s_dpaudio.ko). Not a simple-bus on purpose: PDMA0 gets
++ * no device, and is not touched, until the module populates this node. Request
++ * 28 is the DP SST1 audio FIFO (vendor exynos2100-audio.dtsi, dp_dma0).
++ */
++&soc {
++	dp-audio@1a510000 {
++		compatible = "p3s,dp-audio";
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges = <0x1a510000 0x1a510000 0x1000>;
++		dmas = <&pdma0 28>;
++		dma-names = "tx";
++
++		pdma0: dma-controller@1a510000 {
++			compatible = "arm,pl330", "arm,primecell";
++			reg = <0x1a510000 0x1000>;
++			interrupts = <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&clk_pdma_apb>;
++			clock-names = "apb_pclk";
++			#dma-cells = <1>;
++		};
++	};
++};
+-- 
+2.47.3
+

@@ -1,0 +1,2154 @@
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 26.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5ff13d5a9, max_idle_ns: 440795202370 ns
+[    0.000000] sched_clock: 56 bits at 26MHz, resolution 38ns, wraps every 4398046511088ns
+[    0.000314] Console: colour dummy device 80x25
+[    0.000326] printk: legacy console [tty0] enabled
+[    0.008506] Calibrating delay loop (skipped), value calculated using timer frequency.. 52.00 BogoMIPS (lpj=104000)
+[    0.008535] pid_max: default: 32768 minimum: 301
+[    0.008826] landlock: Up and running.
+[    0.009060] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.009118] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.009473] VFS: Finished mounting rootfs on nullfs
+[    0.011478] rcu: Hierarchical SRCU implementation.
+[    0.011495] rcu: 	Max phase no-delay instances is 1000.
+[    0.011874] EFI services will not be available.
+[    0.012292] smp: Bringing up secondary CPUs ...
+[    0.012976] Detected VIPT I-cache on CPU1
+[    0.013030] GICv3: CPU1: found redistributor 100 region 0:0x0000000010260000
+[    0.013070] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.013789] Detected VIPT I-cache on CPU2
+[    0.013834] GICv3: CPU2: found redistributor 200 region 0:0x0000000010280000
+[    0.013871] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.014593] Detected VIPT I-cache on CPU3
+[    0.014640] GICv3: CPU3: found redistributor 300 region 0:0x00000000102a0000
+[    0.014677] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.015718] CPU features: detected: Spectre-v4
+[    0.015725] CPU features: detected: Spectre-BHB
+[    0.015729] CPU features: detected: Broken broadcast TLBI completion
+[    0.015731] CPU features: detected: SSBS not fully self-synchronizing
+[    0.015734] Detected PIPT I-cache on CPU4
+[    0.015737] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU4: 0x000000f14a1a4b
+[    0.015751] CPU features: Unsupported CPU feature variation detected.
+[    0.015773] GICv3: CPU4: found redistributor 400 region 0:0x00000000102c0000
+[    0.015797] CPU4: Booted secondary processor 0x0000000400 [0x411fd410]
+[    0.016554] Detected PIPT I-cache on CPU5
+[    0.016562] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU5: 0x000000239ebc53
+[    0.016600] GICv3: CPU5: found redistributor 500 region 0:0x00000000102e0000
+[    0.016626] CPU5: Booted secondary processor 0x0000000500 [0x411fd410]
+[    0.017402] Detected PIPT I-cache on CPU6
+[    0.017409] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU6: 0x000000ee6b2a63
+[    0.017447] GICv3: CPU6: found redistributor 600 region 0:0x0000000010300000
+[    0.017472] CPU6: Booted secondary processor 0x0000000600 [0x411fd410]
+[    0.018507] Detected PIPT I-cache on CPU7
+[    0.018514] CPU features: SANITY CHECK: Unexpected variation in SYS_CNTFRQ_EL0. Boot CPU: 0x00000000000000, CPU7: 0x000000150bc700
+[    0.018554] GICv3: CPU7: found redistributor 700 region 0:0x0000000010320000
+[    0.018579] CPU7: Booted secondary processor 0x0000000700 [0x411fd440]
+[    0.018656] smp: Brought up 1 node, 8 CPUs
+[    0.018900] SMP: Total of 8 processors activated.
+[    0.018912] CPU: All CPU(s) started at EL1
+[    0.018924] CPU features: detected: 32-bit EL0 Support
+[    0.018936] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.018952] CPU features: detected: Common not Private translations
+[    0.018965] CPU features: detected: CRC32 instructions
+[    0.018981] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.018994] CPU features: detected: LSE atomic instructions
+[    0.019007] CPU features: detected: Privileged Access Never
+[    0.019020] CPU features: detected: RAS Extension Support
+[    0.019034] CPU features: detected: XNX
+[    0.019046] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.019125] alternatives: applying system-wide alternatives
+[    0.021561] CPU features: detected: Hardware dirty bit management on CPU4-7
+[    0.022098] Memory: 11225752K/12422144K available (10752K kernel code, 882K rwdata, 3260K rodata, 6080K init, 477K bss, 1191572K reserved, 0K cma-reserved)
+[    0.022666] devtmpfs: initialized
+[    0.025892] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.025957] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.025995] 27344 pages in range for non-PLT usage
+[    0.025997] 518864 pages in range for PLT usage
+[    0.026437] DMI: not present or invalid.
+[    0.026803] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.027171] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.027267] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.027300] ramoops: using module parameters
+[    0.027528] pstore: Using crash dump compression: deflate
+[    0.027536] printk: legacy console [ramoops-1] enabled
+[    0.027951] pstore: Registered ramoops as persistent store backend
+[    0.027959] ramoops: using 0x40000@0x8f000000, ecc: 0
+[    0.028125] thermal_sys: Registered thermal governor 'step_wise'
+[    0.028157] cpuidle: using governor ladder
+[    0.028208] ASID allocator initialised with 65536 entries
+[    0.030083] /soc@0/interrupt-controller@10200000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@10200000
+[    0.041442] exynos-pd 15861880.power-domain: TZPC init for power-domain@15861880: initial_on=1 res.a0=0x0 res.a1=0x0
+[    0.044743] iommu: Default domain type: Translated
+[    0.044755] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.045620] SCSI subsystem initialized
+[    0.045663] usbcore: registered new interface driver usbfs
+[    0.045685] usbcore: registered new interface driver hub
+[    0.045704] usbcore: registered new device driver usb
+[    0.045773] pps_core: LinuxPPS API ver. 1 registered
+[    0.045780] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.045792] PTP clock support registered
+[    0.045931] Advanced Linux Sound Architecture Driver Initialized.
+[    0.046205] Bluetooth: Core ver 2.22
+[    0.046221] NET: Registered PF_BLUETOOTH protocol family
+[    0.046229] Bluetooth: HCI device and connection manager initialized
+[    0.046239] Bluetooth: HCI socket layer initialized
+[    0.046247] Bluetooth: L2CAP socket layer initialized
+[    0.046257] Bluetooth: SCO socket layer initialized
+[    0.046414] vgaarb: loaded
+[    0.046535] clocksource: Switched to clocksource arch_sys_counter
+[    0.051420] NET: Registered PF_INET protocol family
+[    0.051706] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.057794] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.057837] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.057851] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.058048] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.058520] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.058602] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.058806] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.059254] PCI: CLS 0 bytes, default 64
+[    0.063029] Initialise system trusted keyrings
+[    0.063108] workingset: timestamp_bits=46 (anon: 41) max_order=22 bucket_order=0 (anon: 0)
+[    0.063333] fuse: init (API version 7.46)
+[    0.063527] NET: Registered PF_ALG protocol family
+[    0.063542] Key type asymmetric registered
+[    0.063549] Asymmetric key parser 'x509' registered
+[    0.063556] Asymmetric key parser 'pkcs8' registered
+[    0.063578] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    0.063588] io scheduler mq-deadline registered
+[    0.063596] io scheduler kyber registered
+[    0.067516] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 controller bound (stage 0: inert, post-SSH opt-in)
+[    0.087095] 10840000.serial: ttySAC1 MMIO:0x0000000010840000 (irq = 85, base_baud = 0) is a S3C6400/10
+[    0.087290] serial serial0: tty port ttySAC1 registered
+[    0.087765] panfrost 18500000.gpu: Exynos2100 Mali-G78 bound (stage 0: inert, post-SSH opt-in)
+[    0.093508] loop: module loaded
+[    0.093965] usbcore: registered new interface driver usb-storage
+[    0.094231] i2c_dev: i2c /dev entries driver
+[    0.277992] s6sy761 3-0048: fw=28.20.01.00 para=28.20.01.02 img=28.20.01.26 tx=18 rx=40
+[    0.278034] s6sy761 3-0048: axes configured: X 0..4095, Y 0..4095 (MT X 0..4095, MT Y 0..4095)
+[    0.278124] input: s6sy761 as /devices/platform/soc@0/105d00c0.usi/105d0000.i2c/i2c-3/3-0048/input/input0
+[    0.278999] s6sy761 3-0048: probed devid=0x3792 max=4096x4096 event_size=16 irq=90
+[    0.283442] Bluetooth: HCI UART driver ver 2.3
+[    0.283457] Bluetooth: HCI UART protocol H4 registered
+[    0.283503] Bluetooth: HCI UART protocol Broadcom registered
+[    0.283647] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[    0.283728] hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[    0.283777] usbcore: registered new interface driver usbhid
+[    0.283788] usbhid: USB HID core driver
+[    0.284002] usbcore: registered new interface driver snd-usb-audio
+[    0.284220] NET: Registered PF_INET6 protocol family
+[    0.284592] Segment Routing with IPv6
+[    0.284617] In-situ OAM (IOAM) with IPv6
+[    0.284649] NET: Registered PF_PACKET protocol family
+[    0.284746] Bluetooth: RFCOMM TTY layer initialized
+[    0.284757] Bluetooth: RFCOMM socket layer initialized
+[    0.284768] Bluetooth: RFCOMM ver 1.11
+[    0.284777] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    0.284786] Bluetooth: BNEP socket layer initialized
+[    0.284792] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    0.284801] Bluetooth: HIDP socket layer initialized
+[    0.288634] Loading compiled-in X.509 certificates
+[    0.299906] /soc@0/power-domain@15862480 has as child subdomain: /soc@0/power-domain@15862000.
+[    0.300037] /soc@0/power-domain@15862000 has as child subdomain: /soc@0/power-domain@15862080.
+[    0.300148] /soc@0/power-domain@15862000 has as child subdomain: /soc@0/power-domain@15862100.
+[    0.300375] exynos-dsim-backlight 19ec0000.backlight: Exynos DSIM0 DCS 0x51 + 0x28/0x29 backlight ready (dbv 8..2047, default 1023, enable=1, off_mode=3, wake_swreset=1, wake_diag_retry=1, bl_sync=1)
+[    0.300715] simple-framebuffer chosen:framebuffer: DECON0 TE trigger unmasked (GLOBAL_CON=0x00000133 TRIG=0x00003070 -> 0x00003061)
+[    0.300924] [drm] Initialized simpledrm 1.0.0 for chosen:framebuffer on minor 1
+[    0.317807] Console: switching to colour frame buffer device 90x100
+[    0.330411] simple-framebuffer chosen:framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.331828] exynos-acpm-protocol firmware:power-management: chan[0] id=0 poll=1 mlen=16 qlen=15
+[    0.331890] exynos-acpm-protocol firmware:power-management: chan[1] id=1 poll=1 mlen=16 qlen=3
+[    0.331937] exynos-acpm-protocol firmware:power-management: chan[2] id=2 poll=1 mlen=16 qlen=5
+[    0.331983] exynos-acpm-protocol firmware:power-management: chan[3] id=3 poll=0 mlen=16 qlen=1
+[    0.332029] exynos-acpm-protocol firmware:power-management: chan[4] id=4 poll=1 mlen=16 qlen=3
+[    0.332074] exynos-acpm-protocol firmware:power-management: chan[5] id=5 poll=0 mlen=16 qlen=1
+[    0.332120] exynos-acpm-protocol firmware:power-management: chan[6] id=6 poll=0 mlen=16 qlen=1
+[    0.332166] exynos-acpm-protocol firmware:power-management: chan[7] id=7 poll=1 mlen=16 qlen=2
+[    0.332211] exynos-acpm-protocol firmware:power-management: chan[8] id=8 poll=1 mlen=2 qlen=1
+[    0.332256] exynos-acpm-protocol firmware:power-management: chan[9] id=9 poll=1 mlen=16 qlen=10
+[    0.332301] exynos-acpm-protocol firmware:power-management: chan[10] id=10 poll=1 mlen=2 qlen=1
+[    0.332347] exynos-acpm-protocol firmware:power-management: chan[11] id=11 poll=1 mlen=16 qlen=3
+[    0.332394] exynos-acpm-protocol firmware:power-management: chan[12] id=12 poll=1 mlen=16 qlen=3
+[    0.332440] exynos-acpm-protocol firmware:power-management: chan[13] id=13 poll=1 mlen=16 qlen=3
+[    0.332486] exynos-acpm-protocol firmware:power-management: chan[14] id=14 poll=1 mlen=8 qlen=2
+[    0.334487] exynos-acpm-tmu firmware:power-management:thermal-sensor: registered 4 ACPM thermal zone(s) on channel 9
+[    0.335395] s2mps2x-acpm-regulator firmware:power-management:pmic-sub: sub PMIC WTSR (0x18)=0xd2 ret=0
+[    0.340273] s2mps2x-acpm-regulator firmware:power-management:pmic-main: reset_reason: PMU RST_STAT=0x40000000(0) INFORM2=0x4e000000(0) INFORM3=0x25b7ce71(0) PMIC PWRONSRC=0x01(0) OFFSRC1=0x00(0/clr:0) OFFSRC2=0x00(0/clr:0) 0x1B=0xd2(0)
+[    0.340605] s2mps2x-acpm-regulator firmware:power-management:pmic-main: registered sys-off handlers: prepare prio=0 power_off prio=192 (pmic_id=0x19 rev=9 wfi_chan=4)
+[    0.341666] input: pmic-keys: KEY_POWER as /devices/platform/firmware:power-management/firmware:power-management:pmic-main/firmware:power-management:pmic-main:s2mps23-keys/input/input1
+[    0.342824] s2mps23-acpm-keys firmware:power-management:pmic-main:s2mps23-keys: S2MPS23 power key ready (pmic_id=0x19, code=116)
+[    0.343797] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: RTC WTSR_SMPL (0x01)=0xe3 (en_bits=0xc0)
+[    0.346915] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: registered as rtc0
+[    0.350787] s2mps23-acpm-rtc firmware:power-management:pmic-main:s2mps23-rtc: setting system clock to 2026-12-22T19:35:25 UTC (1797968125)
+[    0.398625] cs35l41 4-0040: Subsystem ID: samsung-p3s
+[    0.403630] cs35l41 4-0040: Cirrus Logic CS35L41 (35a40), Revision: A0
+[    0.449454] cs35l41 4-0041: Subsystem ID: samsung-p3s
+[    0.454435] cs35l41 4-0041: Cirrus Logic CS35L41 (35a40), Revision: A0
+[    0.454797] exynos5_usb3drd_phy 10c00000.phy: supply pll not found, using dummy regulator
+[    0.455013] exynos5_usb3drd_phy 10c00000.phy: supply vdda-usbdp not found, using dummy regulator
+[    0.455087] exynos5_usb3drd_phy 10c00000.phy: supply vddh-usbdp not found, using dummy regulator
+[    0.536021] max77705-typec 1-0066: probe: cc=sink pin=2 rp=3 vconn=0 dfp=1 psrdy=1 vbus=1 chgtyp=1
+[    0.539052] wake enabled for irq 93 (gpa1-6)
+[    0.539095] max77705-typec 1-0066: MAX77705 USB-C hw 1a fw 65, irq 93, vbus regulator, orient_sw yes
+[    0.556635] tsl2510 2-0029: AMS TSL2510 ALS detected (id=0x5c rev=0x11 aux=0x00)
+[    0.557238] input: gpio-keys as /devices/platform/gpio-keys/input/input2
+[    0.557681] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.558479] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.558812] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.558892] clk: Disabling unused clocks
+[    0.559057] PM: genpd: Disabling unused power domains
+[    0.559104] ALSA device list:
+[    0.562264]   No soundcards found.
+[    0.571523] Freeing unused kernel memory: 6080K
+[    0.574754] Run /init as init process
+[    0.577881]   with arguments:
+[    0.584372]     /init
+[    0.584640] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.587524]   with environment:
+[    0.593851] cfg80211: failed to load regulatory.db
+[    0.597027]     HOME=/
+[    0.603002]     TERM=linux
+[    0.603410] Bluetooth: hci0: BCM: chip id 170
+[    0.605752]     panic_on_oops=1
+[    0.623717] Bluetooth: hci0: BCM: features 0x0f
+[    0.631981] p3s-rescue: init start: 7.3.0-p3s-rescue+ cpus=8
+[    0.633595] Bluetooth: hci0: BCM4389C1
+[    0.644097] Bluetooth: hci0: BCM (003.002.009) build 0000
+[    0.652740] Bluetooth: hci0: BCM: firmware Patch file not found, tried:
+[    0.652751] Bluetooth: hci0: BCM: 'brcm/BCM.samsung,p3s.hcd'
+[    0.652755] Bluetooth: hci0: BCM: 'brcm/BCM.hcd'
+[    0.669716] Bluetooth: hci0: Opcode 0x140c failed: -16
+[    0.691396] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[    0.694309] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 1
+[    0.695483] p3s-rescue: gadget branch=configfs udc=none state=absent
+[    0.697326] xhci-hcd xhci-hcd.2.auto: hcc params 0x0228ffed hci version 0x110 quirks 0x0000808000000010
+[    0.705533] xhci-hcd xhci-hcd.2.auto: irq 98, io mem 0x10e00000
+[    0.705631] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[    0.713459] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 2
+[    0.716323] xhci-hcd xhci-hcd.2.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[    0.716703] hub 1-0:1.0: USB hub found
+[    0.716719] hub 1-0:1.0: 1 port detected
+[    0.716871] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.717073] hub 2-0:1.0: USB hub found
+[    0.717085] hub 2-0:1.0: 1 port detected
+[    0.741710] printk: legacy console [ttyGS0] enabled
+[    0.751479] p3s-rescue: gadget stage=1:acm-linked ttyGS0 console registered
+[    0.760627] p3s-rescue: gadget stage=1:ncm-linked
+[    0.769565] p3s-rescue: gadget stage=1:rndis-linked
+[    0.978548] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    1.196409] hub 1-1:1.0: USB hub found
+[    1.206541] hub 1-1:1.0: 4 ports detected
+[    1.614548] usb 1-1.4: new full-speed USB device number 3 using xhci-hcd
+[    1.902660] input: ILITEK ILITEK-TP as /devices/platform/soc@0/10e00000.usb/xhci-hcd.2.auto/usb1/1-1/1-1.4/1-1.4:1.0/0003:222A:0001.0001/input/input3
+[    1.916877] input: ILITEK ILITEK-TP Mouse as /devices/platform/soc@0/10e00000.usb/xhci-hcd.2.auto/usb1/1-1/1-1.4/1-1.4:1.0/0003:222A:0001.0001/input/input5
+[    1.922577] hid-multitouch 0003:222A:0001.0001: input: USB HID v1.10 Mouse [ILITEK ILITEK-TP] on usb-xhci-hcd.2.auto-1.4/input0
+[    3.558558] max77705-typec 1-0066: altmode: USB devices present, DisplayPort entry skipped
+[    5.316282] p3s-rescue: gadget stage=2:udc-absent no UDC in /sys/class/udc
+[    5.330728] p3s-rescue: USB stage 2: no UDC present - NOTHING enumerated
+[    5.373674] boot menu: gpio-keys: /dev/input/event1 /dev/input/event2 
+[    5.384577] boot menu: gpio-keys: /dev/input/event1 /dev/input/event2 
+
+
+[    5.402801] p3s boot menu (timeout 5s)
+[    5.404878] p3s boot menu (timeout 5s)
+[    5.412987] ---------------------------------------
+[    5.415291] ---------------------------------------
+[    5.419849]  default / timeout         : boot Debian rootfs (userdata p3s-root)
+[    5.422106]  default / timeout         : boot Debian rootfs (userdata p3s-root)
+[    5.426621]  vol-up / power / 'rootfs' : boot Debian rootfs
+[    5.428834]  vol-up / power / 'rootfs' : boot Debian rootfs
+[    5.433233]  vol-down or 'rescue'      : rescue mode (stay in initramfs)
+[    5.435426]  vol-down or 'rescue'      : rescue mode (stay in initramfs)
+[    5.439782]  'telnet'                  : rescue + USB telnet (DEBUG)
+[    5.441948]  'telnet'                  : rescue + USB telnet (DEBUG)
+[    5.446299] ---------------------------------------
+[    5.448462] ---------------------------------------
+[    5.622558] random: crng init done
+[   10.490569] rescue-menu: timeout; default rootfs mode (boot userdata p3s-root)
+[   10.503275] p3s-rescue: boot menu: rootfs mode selected (default); will try switch_root after UFS probe
+[   10.515001] p3s-rescue: telnetd disabled (opt in via serial 'telnet' or rescue-telnet arm)
+[   10.523531] p3s-rescue: gadget unavailable (stage=2); loading UFS modules anyway so rootfs can boot
+[   10.544716] exynos-ufshc 13100000.ufs: scheduling non-blocking async UFS probe
+[   10.544730] workqueue: work func exynos_ufs_async_probe_work [ufs_exynos] enqueued on deprecated workqueue. Use system_{percpu|dfl}_wq instead.
+[   10.545268] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[   10.545282] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: unable to find vcc-max-microamp
+[   10.545290] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+[   10.545297] exynos-ufshc 13100000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[   10.545561] p3s-rescue: UFS modules loaded post-dropbear (async probe; USB/SSH already up)
+[   10.545607] exynos-ufshc 13100000.ufs: UFS DMA mask 32
+[   10.550549] scsi host0: ufshcd
+[   10.656278] p3s-rescue: pcie: automatic post-USB-SSH activation skipped (RESCUE_PCIE_AUTO=0; run p3s-pcie-init post-SSH)
+[   10.677310] p3s-rescue: gpu: automatic post-USB-SSH activation skipped (RESCUE_GPU_AUTO=0; run p3s-gpu-init post-SSH)
+[   10.682868] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x9540 val 0x1 failed 0 retries
+[   10.687190] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x321 val 0x15 failed 0 retries
+[   10.689761] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x321 val 0x15 failed 0 retries
+[   10.689781] exynos-ufshc 13100000.ufs: dme-set: attr-id 0x9540 val 0x0 failed 0 retries
+[   10.691326] exynos-ufshc 13100000.ufs: Power mode changed to : FAST series_B G_3 L_2
+[   10.691958] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.693054] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.712774] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.713719] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.714717] sd 0:0:0:0: [sda] 62473216 4096-byte logical blocks: (256 GB/238 GiB)
+[   10.714770] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.715742] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.715848] sd 0:0:0:1: [sdb] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[   10.715931] sd 0:0:0:1: [sdb] Write Protect is on
+[   10.715941] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 90
+[   10.716059] sd 0:0:0:1: [sdb] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[   10.716121] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[   10.716129] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[   10.716736] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.716830] sd 0:0:0:2: [sdc] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[   10.716917] sd 0:0:0:2: [sdc] Write Protect is on
+[   10.716927] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 90
+[   10.717046] sd 0:0:0:2: [sdc] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[   10.717109] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[   10.717118] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[   10.717771] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUEG8UHDC-B0E1  0010 PQ: 0 ANSI: 6
+[   10.717844] sd 0:0:0:3: [sdd] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[   10.717928] sd 0:0:0:3: [sdd] Write Protect is on
+[   10.717938] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 90
+[   10.718059] sd 0:0:0:3: [sdd] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[   10.718121] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[   10.718130] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[   10.718856] sd 0:0:0:4: [sde] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[   10.723523] sd 0:0:0:0: [sda] Write Protect is off
+[   10.725764] sd 0:0:0:4: [sde] Write Protect is on
+[   10.730797] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[   10.735336] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 90
+[   10.738024] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   10.740308] sd 0:0:0:4: [sde] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[   10.742884] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[   10.747512] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[   10.750124] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[   10.752486] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[   10.765921] sd 0:0:0:1: [sdb] Attached SCSI disk
+[   10.767408] sd 0:0:0:2: [sdc] Attached SCSI disk
+[   10.769409]  sdd: sdd1
+[   10.769677] sd 0:0:0:3: [sdd] Attached SCSI disk
+[   10.991025] p3s-rescue: switch_root: waiting up to 20s for userdata (p3s-root)...
+[   11.003971] Alternate GPT is invalid, using primary GPT.
+[   11.006765]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34
+[   11.010971] sd 0:0:0:4: [sde] Attached SCSI disk
+[   11.017460] sd 0:0:0:0: [sda] Attached SCSI disk
+[   12.054849] p3s-rescue: switch_root: found /dev/sda34 with label 'p3s-root' at 1s
+[   12.362372] p3s-rescue: switch_root: e2fsck -p rc=0: p3s-root: clean, 113034/14737408 files, 2408926/58933248 blocks
+[   12.408880] EXT4-fs (sda34): mounted filesystem 643552d9-bc0e-41b6-bcdc-2ea39183aa9b ro with ordered data mode. Quota mode: disabled.
+[   12.417221] p3s-rescue: switch_root: valid init found on /dev/sda34; preparing switch_root
+[   12.443558] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b r/w.
+[   12.451438] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gadget-init into rootfs
+[   12.466813] p3s-rescue: switch_root: syncing 10-gadget.link into rootfs
+[   12.477115] p3s-rescue: switch_root: syncing /usr/sbin/p3s-pcie-init into rootfs
+[   12.487222] p3s-rescue: switch_root: syncing /usr/lib/p3s-pcie.sh into rootfs
+[   12.497516] p3s-rescue: switch_root: syncing /usr/sbin/p3s-touch-probe into rootfs
+[   12.507434] p3s-rescue: switch_root: syncing /usr/sbin/p3s-touch-selftest into rootfs
+[   12.517331] p3s-rescue: switch_root: syncing /usr/sbin/p3s-touch-accept into rootfs
+[   12.527187] p3s-rescue: switch_root: syncing /usr/sbin/p3s-wlan-accept into rootfs
+[   12.536909] p3s-rescue: switch_root: syncing /usr/sbin/p3s-wlan-try into rootfs
+[   12.548779] p3s-rescue: switch_root: syncing kernel modules (7.3.0-p3s-rescue+) into /newroot/usr/lib/modules
+[   12.600076] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gpu-init into rootfs
+[   12.609793] p3s-rescue: switch_root: syncing /usr/lib/p3s-gpu.sh into rootfs
+[   12.619542] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gpu-accept into rootfs
+[   12.629308] p3s-rescue: switch_root: stopping rescue daemons before handing console/USB to rootfs...
+[   13.055900] p3s-rescue: switch_root: moving /dev /proc /sys /run to /newroot...
+[   13.211908] systemd[1]: systemd 262.3-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[   13.226628] systemd[1]: Detected architecture arm64.
+[   13.238399] systemd[1]: Hostname set to <p3s>.
+[   13.366949] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[   13.575286] systemd[1]: Queued start job for default target Graphical Interface.
+[   13.624368] systemd[1]: Created slice Slice /system/dirmngr.
+[   13.637966] systemd[1]: Created slice Slice /system/getty.
+[   13.651210] systemd[1]: Created slice Slice /system/gpg-agent.
+[   13.657334] systemd[1]: Created slice Slice /system/gpg-agent-browser.
+[   13.663439] systemd[1]: Created slice Slice /system/gpg-agent-extra.
+[   13.669504] systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+[   13.675575] systemd[1]: Created slice Slice /system/keyboxd.
+[   13.681630] systemd[1]: Created slice Slice /system/modprobe.
+[   13.687742] systemd[1]: Created slice Slice /system/serial-getty.
+[   13.693787] systemd[1]: Created slice Slice /system/wpa_supplicant.
+[   13.699746] systemd[1]: Created slice User and Session Slice.
+[   13.705326] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[   13.710973] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[   13.716807] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[   13.724965] systemd[1]: Expecting device /dev/ttyGS0...
+[   13.730394] systemd[1]: Expecting device /sys/subsystem/net/devices/wlan0...
+[   13.735848] systemd[1]: Reached target Local dm-clone Devices.
+[   13.741306] systemd[1]: Reached target Image Downloads.
+[   13.746740] systemd[1]: Reached target Local Integrity Protected Volumes.
+[   13.752252] systemd[1]: Reached target Path Units.
+[   13.757705] systemd[1]: Reached target Remote File Systems.
+[   13.763225] systemd[1]: Reached target Slice Units.
+[   13.768740] systemd[1]: Reached target Swaps.
+[   13.774202] systemd[1]: Reached target Local Verity Protected Volumes.
+[   13.779975] systemd[1]: Listening on Device-mapper event daemon FIFOs.
+[   13.786993] systemd[1]: Listening on Query the User Interactively for a Password.
+[   13.794426] systemd[1]: Listening on Process Core Dump Socket.
+[   13.801287] systemd[1]: Listening on Credential Encryption/Decryption.
+[   13.808151] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[   13.815197] systemd[1]: Listening on Factory Reset Management.
+[   13.821170] systemd[1]: Listening on Hostname Service Socket.
+[   13.827147] systemd[1]: Listening on Journal Socket (/dev/log).
+[   13.833127] systemd[1]: Listening on Journal Sockets.
+[   13.840398] systemd[1]: Listening on Console Output Muting Service Socket.
+[   13.846429] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[   13.852475] systemd[1]: Listening on Network Management Varlink Socket.
+[   13.858432] systemd[1]: Listening on Network Management Netlink Socket.
+[   13.864253] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[   13.869838] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   13.876727] systemd[1]: Listening on Disk Repartitioning Service Socket.
+[   13.882809] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+[   13.888872] systemd[1]: Listening on Resolve Service Varlink Socket.
+[   13.896136] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[   13.903514] systemd[1]: Listening on Simple File System Backed Storage Provider.
+[   13.910708] systemd[1]: Listening on System Install Tool.
+[   13.918355] systemd[1]: Listening on System Updates.
+[   13.924455] systemd[1]: Listening on udev Kernel Socket.
+[   13.930641] systemd[1]: Listening on udev Varlink Socket.
+[   13.936816] systemd[1]: Listening on User Database Manager Socket.
+[   13.942974] systemd[1]: Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[   13.950682] systemd[1]: Mounting POSIX Message Queue File System...
+[   13.958256] systemd[1]: Mounting Kernel Debug File System...
+[   13.964421] systemd[1]: Kernel Trace File System skipped, unmet condition check ConditionPathExists=/sys/kernel/tracing
+[   13.970688] systemd[1]: tmp.mount: x-systemd.graceful-option=usrquota specified, but option is not available, suppressing.
+[   14.011627] systemd[1]: Mounting Temporary Directory /tmp...
+[   14.027110] systemd[1]: Starting Create List of Static Device Nodes...
+[   14.033273] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[   14.039257] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   14.045242] systemd[1]: Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[   14.052660] systemd[1]: Mounting FUSE Control File System...
+[   14.058891] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   14.071615] systemd[1]: Starting Journal Service...
+[   14.080084] systemd[1]: Starting Load Kernel Modules...
+[   14.087461] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+[   14.093558] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   14.099521] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[   14.106956] systemd[1]: Starting Remount Root and Kernel File Systems...
+[   14.113178] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   14.119207] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[   14.119869] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: cl0: firmware reports 1066000 kHz, 19 steps 400000-2210000 kHz
+[   14.120493] s3c2410-wdt 10050000.watchdog: watchdog inactive, reset disabled, irq disabled
+[   14.125240] systemd[1]: Reached target Local Encrypted Volumes.
+[   14.128777] systemd-journald[331]: Collecting audit messages is disabled.
+[   14.131284] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: cl1: firmware reports 1040000 kHz, 17 steps 533000-2080000 kHz
+[   14.149403] exynos2100-acpm-cpufreq exynos2100-acpm-cpufreq: cl2: firmware reports 1040000 kHz, 17 steps 533000-2080000 kHz
+[   14.156061] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 1066000 kHz, changing to: 1100000 kHz
+[   14.157216] cpufreq: cpufreq_policy_online: CPU4: Running at unlisted initial frequency: 1040000 kHz, changing to: 1100000 kHz
+[   14.165479] cpufreq: cpufreq_policy_online: CPU7: Running at unlisted initial frequency: 1040000 kHz, changing to: 1100000 kHz
+[   14.168991] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   14.173973] systemd[1]: Starting Load udev Rules from Credentials...
+[   14.179441] systemd[1]: Starting Coldplug All udev Devices...
+[   14.187411] systemd[1]: Started Journal Service.
+[   14.406712] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b.
+[   14.452486] systemd-journald[331]: Received client request to flush runtime journal.
+[   14.455490] systemd-journald[331]: File /var/log/journal/3684c890f308409fb4129c22726ec716/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+[   15.045054] exynos-dsim-backlight 19ec0000.backlight: DECON0 HW_TRIG_EN cleared (TRIG=0x00003070); restoring BIT(0)
+[   15.726177] p3s-rescue: gadget branch=configfs udc=none state=absent
+[   15.744677] p3s-rescue: gadget stage=1:acm-linked ttyGS0 console registered
+[   15.757284] p3s-rescue: gadget stage=1:ncm-linked
+[   15.768486] p3s-rescue: gadget stage=1:rndis-linked
+[   20.372568] p3s-rescue: gadget stage=2:udc-absent no UDC in /sys/class/udc
+[  103.953803] panfrost 18500000.gpu: clock rate = 130000000
+[  103.954842] panfrost 18500000.gpu: bus_clock rate = 130000000
+[  103.956501] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 1: resources ready (iomem/clk/supply)
+[  103.962436] p3s-rescue: gpu: stage 1/4 complete
+[  103.966563] panfrost 18500000.gpu: mali-g78 id 0x9202 major 0x0 minor 0x1 status 0x0
+[  103.967647] panfrost 18500000.gpu: features: 00000000,000019f7, issues: 00000000,80000400
+[  103.969653] panfrost 18500000.gpu: Features: L2:0x07120206 Shader:0x00000000 Tiler:0x00000809 Mem:0x301 MMU:0x00002830 AS:0xff JS:0x7
+[  103.971686] panfrost 18500000.gpu: shader_present=0xee0cee l2_present=0x1
+[  103.978586] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 2: GPU reset, ID 0x9202 rev 0x10, coherency=0
+[  103.982852] p3s-rescue: gpu: stage 2/4 complete
+[  103.985686] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 3: MMU/JM/perfcnt/GEM initialized
+[  103.990231] p3s-rescue: gpu: stage 3/4 complete
+[  103.992778] [drm] Initialized panfrost 1.6.0 for 18500000.gpu on minor 0
+[  103.993833] panfrost 18500000.gpu: Exynos2100 Mali-G78 stage 4: DRM render node registered
+[  103.998240] p3s-rescue: gpu: stage 4/4 complete
+[  104.007812] p3s-rescue: gpu: activation complete (stage=4/4, stage=4 iomem=1 gpu_id=0x9202 rev=0x10 shader=0xee0cee l2=0x1 coherency=0 drm=1, drm=[card0 card1 renderD128])
+[  104.178950] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 1: vpcie (wlan_power / WL_REG_ON) enabled
+[  104.193939] p3s-rescue: pcie: stage 1/7 complete
+[  104.200438] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 2: HSI1 clocks ungated, active pinctrl selected, PERST asserted (mux=0x00000010 dbi_gate=0x00300000 ctrl_gate=0x00300000 tcxo=0x0000002f gen4=0x00000005 linkup=0x00b2b300)
+[  104.213928] p3s-rescue: pcie: stage 2/7 complete
+[  104.222025] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 PHY syscon: pmu+0x71c 00000001->00000001 sysreg+0x1044 0000005a->0000005a sysreg+0x1050 00001d02->00001d04
+[  104.235652] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 PHY PLL state: 0x000000e7
+[  104.242561] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 DBI check: id=0xa598144d iatu_vp=0x00000000
+[  104.249039] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 3: PHY initialized, DWC core reset, DBI live
+[  104.259571] p3s-rescue: pcie: stage 3/7 complete
+[  104.263177] exynos-pcie 113b0000.pcie: host bridge /soc@0/pcie@113b0000 ranges:
+[  104.264675] exynos-pcie 113b0000.pcie:      MEM 0x0020000000..0x0020feffff -> 0x0020000000
+[  104.267673] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 DBI check: id=0xa598144d iatu_vp=0x00000000
+[  104.270713] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 Root Port LNKCAP ASPM mask: 0x00733c12 -> 0x00733012
+[  104.273736] exynos-pcie 113b0000.pcie: iATU: unroll F, 3 ob, 5 ib, align 4K, limit 4G
+[  104.398555] exynos-pcie 113b0000.pcie: PCIe Gen.1 x1 link up
+[  104.401695] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 4: RC ready and link up (scan deferred; linkup=0x032a3e11 irq=0x8e000000/00000002/00000000)
+[  104.414182] p3s-rescue: pcie: stage 4/7 complete
+[  104.422518] exynos-pcie 113b0000.pcie: PCIe stage5 marker: starting pci_scan_root_bus_bridge
+[  104.428828] exynos-pcie 113b0000.pcie: PCI host bridge to bus 0000:00
+[  104.432677] pci_bus 0000:00: root bus resource [bus 00-ff]
+[  104.436536] pci_bus 0000:00: root bus resource [mem 0x20000000-0x20feffff]
+[  104.440766] pci 0000:00:00.0: [144d:a598] type 01 class 0x060400 PCIe Root Port
+[  104.444637] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[  104.447665] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[  104.450714] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[  104.453763] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff pref]
+[  104.457216] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[  104.461567] pci 0000:01:00.0: [14e4:4441] type 00 class 0x028000 PCIe Endpoint
+[  104.464414] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x0000ffff 64bit]
+[  104.467286] pci 0000:01:00.0: BAR 2 [mem 0x00000000-0x003fffff 64bit]
+[  104.470434] pci 0000:01:00.0: supports D1 D2
+[  104.473017] pci 0000:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[  104.475418] pci 0000:01:00.0: 2.000 Gb/s available PCIe bandwidth, limited by 2.5 GT/s PCIe x1 link at 0000:00:00.0 (capable of 4.000 Gb/s with 5.0 GT/s PCIe x1 link)
+[  104.480348] exynos-pcie 113b0000.pcie: PCIe stage5 marker: pci_scan_root_bus_bridge complete
+[  104.484641] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 5: bus scanned (resource assign/portdrv deferred; linkup=0x03c7d311 irq=0x8e000100/00000002/00000000)
+[  104.494723] p3s-rescue: pcie: stage 5/7 complete
+[  104.499041] exynos-pcie 113b0000.pcie: PCIe stage6a marker: assigning unassigned root bus resources
+[  104.502932] pci 0000:00:00.0: bridge window [mem 0x20000000-0x204fffff]: assigned
+[  104.504903] pci 0000:01:00.0: BAR 2 [mem 0x20000000-0x203fffff 64bit]: assigned
+[  104.506961] pci 0000:01:00.0: BAR 0 [mem 0x20400000-0x2040ffff 64bit]: assigned
+[  104.509016] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[  104.510970] pci 0000:00:00.0:   bridge window [mem 0x20000000-0x204fffff]
+[  104.512927] pci_bus 0000:00: resource 4 [mem 0x20000000-0x20feffff]
+[  104.514910] pci_bus 0000:01: resource 1 [mem 0x20000000-0x204fffff]
+[  104.516877] exynos-pcie 113b0000.pcie: PCIe stage6b marker: configuring PCIe MPS settings
+[  104.520846] exynos-pcie 113b0000.pcie: PCIe stage6c marker: adding PCI devices (portdrv/endpoint)
+[  104.524845] pci 0000:01:00.0: PCIe stage6c marker: endpoint 14e4:4441 probe gated (driver_override=_p3s_defer_)
+[  104.529454] pcieport 0000:00:00.0: PME: Signaling with IRQ 104
+[  104.532500] exynos-pcie 113b0000.pcie: PCIe stage6d marker: enabling bridge runtime PM
+[  104.534596] exynos-pcie 113b0000.pcie: PCIe stage6e marker: host probe complete
+[  104.536646] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 6: resources assigned and devices added (endpoint probe gated; linkup=0x03b2e211 irq=0x8e000100/00000002/00000000)
+[  104.546291] p3s-rescue: pcie: stage 6/7 complete
+[  104.557057] exynos-pcie 113b0000.pcie: PCIe stage7 marker: triggering endpoint driver bind
+[  104.566739] pci 0000:01:00.0: PCIe stage7 marker: attaching driver to PCI endpoint 14e4:4441
+[  104.569553] brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+[  104.690951] brcmfmac 0000:01:00.0: BCM4389 WLBP powerctl: 0x00230300->0x00230200 dar=0x00230000 (pcie2 rev=72)
+[  104.714981] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[0] (regidx=8): bankinfo=0x0f00060f size=0x20000
+[  104.724963] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[1] (regidx=9): bankinfo=0x0f00060f size=0x20000
+[  104.734444] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[2] (regidx=10): bankinfo=0x0f00060f size=0x20000
+[  104.737231] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[3] (regidx=11): bankinfo=0x0f00060f size=0x20000
+[  104.740033] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[4] (regidx=12): bankinfo=0x0f00060f size=0x20000
+[  104.747594] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[5] (regidx=13): bankinfo=0x0f00060f size=0x20000
+[  104.750416] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[6] (regidx=14): bankinfo=0x0f00060f size=0x20000
+[  104.754024] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[7] (regidx=15): bankinfo=0x0f00060f size=0x20000
+[  104.762256] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[8] (regidx=16): bankinfo=0x0f00060f size=0x20000
+[  104.770160] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[9] (regidx=17): bankinfo=0x0f00060f size=0x20000
+[  104.778162] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[10] (regidx=18): bankinfo=0x0f00060f size=0x20000
+[  104.789865] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[11] (regidx=19): bankinfo=0x0f00060f size=0x20000
+[  104.793804] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[12] (regidx=20): bankinfo=0x0f00060f size=0x20000
+[  104.797248] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[13] (regidx=21): bankinfo=0x0f00060f size=0x20000
+[  104.800736] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[14] (regidx=22): bankinfo=0x0f00060f size=0x20000
+[  104.804203] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[15] (regidx=23): bankinfo=0x0f00060f size=0x20000
+[  104.807720] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[16] (regidx=24): bankinfo=0x0f00060f size=0x20000
+[  104.811254] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[17] (regidx=25): bankinfo=0x0f00060f size=0x20000
+[  104.814780] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[18] (regidx=26): bankinfo=0x0f00060f size=0x20000
+[  104.818309] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[19] (regidx=27): bankinfo=0x0f00060f size=0x20000
+[  104.821845] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[20] (regidx=28): bankinfo=0x0f00060f size=0x20000
+[  104.825361] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem rev=9 coreinfo=0x00000115 nrb=8 nb=21 memsize=0x2a0000
+[  104.828986] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4389-pcie for chip BCM4389/3
+[  104.832585] brcmfmac 0000:01:00.0: PCIe stage7 marker: endpoint 14e4:4441 attach result=1 driver=brcmfmac
+[  104.836228] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 7: endpoint driver bind triggered (matched=1 linkup=0x0338f611 irq=0x8e000100/00000002/00000000)
+[  104.845148] brcmfmac 0000:01:00.0: CA7 coherent cfg 0x88: 0x00080080 -> 0x00080380
+[  104.847014] p3s-rescue: pcie: stage 7/7 complete
+[  104.848929] brcmfmac 0000:01:00.0: BCM4389 WLBP powerctl: 0x00230200->0x00230200 dar=0x00230200 (pcie2 rev=72)
+[  104.853316] brcmfmac 0000:01:00.0: BCM4389 OTP CIS: vid=[40 33] (len=2) boardtype=0x7c (len=2)
+[  104.853864] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[0] (regidx=8): bankinfo=0x0f00060f size=0x20000
+[  104.853901] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[1] (regidx=9): bankinfo=0x0f00060f size=0x20000
+[  104.853933] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[2] (regidx=10): bankinfo=0x0f00060f size=0x20000
+[  104.853965] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[3] (regidx=11): bankinfo=0x0f00060f size=0x20000
+[  104.853997] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[4] (regidx=12): bankinfo=0x0f00060f size=0x20000
+[  104.854030] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[5] (regidx=13): bankinfo=0x0f00060f size=0x20000
+[  104.854063] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[6] (regidx=14): bankinfo=0x0f00060f size=0x20000
+[  104.854096] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[7] (regidx=15): bankinfo=0x0f00060f size=0x20000
+[  104.854128] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[8] (regidx=16): bankinfo=0x0f00060f size=0x20000
+[  104.854161] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[9] (regidx=17): bankinfo=0x0f00060f size=0x20000
+[  104.854194] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[10] (regidx=18): bankinfo=0x0f00060f size=0x20000
+[  104.854226] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[11] (regidx=19): bankinfo=0x0f00060f size=0x20000
+[  104.854259] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[12] (regidx=20): bankinfo=0x0f00060f size=0x20000
+[  104.854291] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[13] (regidx=21): bankinfo=0x0f00060f size=0x20000
+[  104.854324] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[14] (regidx=22): bankinfo=0x0f00060f size=0x20000
+[  104.854357] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[15] (regidx=23): bankinfo=0x0f00060f size=0x20000
+[  104.854389] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[16] (regidx=24): bankinfo=0x0f00060f size=0x20000
+[  104.854422] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[17] (regidx=25): bankinfo=0x0f00060f size=0x20000
+[  104.854455] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[18] (regidx=26): bankinfo=0x0f00060f size=0x20000
+[  104.854488] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[19] (regidx=27): bankinfo=0x0f00060f size=0x20000
+[  104.854520] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem bank[20] (regidx=28): bankinfo=0x0f00060f size=0x20000
+[  104.854521] brcmfmac: brcmf_chip_sysmem_ramsize: sysmem rev=9 coreinfo=0x00000115 nrb=8 nb=21 memsize=0x2a0000
+[  104.854524] brcmfmac 0000:01:00.0: FW=brcm/brcmfmac4389-pcie.bin rambase=0x200000 ramsize=0x2a0000 bar1_size=0x400000 fw_size=1528114 nvram_len=13956
+[  105.083411] brcmfmac 0000:01:00.0: rstvec @0: 0xba3ef000 -> write 0xbc4ef213 -> readback 0xbc4ef213
+[  105.089301] p3s-rescue: pcie: activation complete (stage=7/7, stage=7 vpcie=1 clks=1 irq=1 host_attempted=1 host_init=1 bus_scanned=1 link_up=1 elbi_linkup=0x03995911, pci=[0000:00:00.0(0x144d:0xa598) 0000:01:00.0(0x14e4:0x4441)])
+[  105.454892] brcmfmac 0000:01:00.0: FW up: sharedram_addr=0x0039c0a0 (written=0xf25f0da0)
+[  105.459451] brcmfmac 0000:01:00.0: BCM4389 shared flags=0x70010107 flags2=0x40943041 dma_idx_sz=4 max_rxbufpost=1535 hscb_sz=0 host_cap=0x00801507 (ipc v7)
+[  105.464015] brcmfmac: Exynos2100 PCIE_GEN2 S2MPU DMA grants enabled
+[  105.466405] brcmfmac 0000:01:00.0: BCM4389 using platform legacy INTx
+[  105.474563] brcmfmac 0000:01:00.0: BCM4389 DMA addrs: scratch=0x00000008a3782000 idxbuf=0x00000008a736f000 h2dctl=0x00000008aa5c3000 h2drx=0x00000008a84f8000 d2hctl=0x00000008a4abb000
+[  105.494697] brcmfmac 0000:01:00.0: msgbuf first rxbuf dma=0x00000008a8438040 len=2048
+[  105.497587] brcmfmac 0000:01:00.0: msgbuf attached: ioctbuf=0x00000008a3687000 max_rxbufpost=512 rxbufpost=512 eventbuf=8 ioctlresp=8
+[  105.546166] brcmfmac: brcmf_c_process_txcap_blob: no txcap_blob available (err=-2)
+[  105.550953] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4389/3 wl0: Jul 25 2024 01:41:47 version 20.80.87.4 (wlan=r1074309 c1 release) FWID 01-3fe70789
+[  260.720632] usb 1-1: USB disconnect, device number 2
+[  260.720924] usb 1-1.4: USB disconnect, device number 3
+[  260.734311] max77705-typec 1-0066: irq: cc=none pin=0 rp=0 vconn=0 dfp=1 psrdy=1 vbus=0 chgtyp=0
+[  260.735571] xhci-hcd xhci-hcd.2.auto: remove, state 4
+[  260.735640] usb usb2: USB disconnect, device number 1
+[  260.736370] xhci-hcd xhci-hcd.2.auto: USB bus 2 deregistered
+[  260.736573] xhci-hcd xhci-hcd.2.auto: remove, state 1
+[  260.736742] usb usb1: USB disconnect, device number 1
+[  260.814152] xhci-hcd xhci-hcd.2.auto: USB bus 1 deregistered
+[  260.931803] max77705-typec 1-0066: irq: cc=source pin=2 rp=0 vconn=1 dfp=1 psrdy=0 vbus=0 chgtyp=1
+[  261.090179] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  261.090502] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 1
+[  261.090910] xhci-hcd xhci-hcd.2.auto: hcc params 0x0228ffed hci version 0x110 quirks 0x0000808000000010
+[  261.091039] xhci-hcd xhci-hcd.2.auto: irq 98, io mem 0x10e00000
+[  261.091214] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  261.091284] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 2
+[  261.091368] xhci-hcd xhci-hcd.2.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  261.094822] hub 1-0:1.0: USB hub found
+[  261.095819] hub 1-0:1.0: 1 port detected
+[  261.097845] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[  261.101441] hub 2-0:1.0: USB hub found
+[  261.102179] hub 2-0:1.0: 1 port detected
+[  264.481781] max77705-typec 1-0066: irq: cc=none pin=0 rp=0 vconn=0 dfp=1 psrdy=1 vbus=1 chgtyp=0
+[  264.483101] xhci-hcd xhci-hcd.2.auto: remove, state 4
+[  264.483157] usb usb2: USB disconnect, device number 1
+[  264.485805] xhci-hcd xhci-hcd.2.auto: USB bus 2 deregistered
+[  264.485890] xhci-hcd xhci-hcd.2.auto: remove, state 4
+[  264.485979] usb usb1: USB disconnect, device number 1
+[  264.490225] xhci-hcd xhci-hcd.2.auto: USB bus 1 deregistered
+[  276.982199] max77705-typec 1-0066: irq: cc=source pin=2 rp=0 vconn=1 dfp=1 psrdy=0 vbus=0 chgtyp=0
+[  277.093795] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  277.094072] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 1
+[  277.094538] xhci-hcd xhci-hcd.2.auto: hcc params 0x0228ffed hci version 0x110 quirks 0x0000808000000010
+[  277.094904] xhci-hcd xhci-hcd.2.auto: irq 98, io mem 0x10e00000
+[  277.095484] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  277.095760] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 2
+[  277.096099] xhci-hcd xhci-hcd.2.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  277.103613] hub 1-0:1.0: USB hub found
+[  277.104627] hub 1-0:1.0: 1 port detected
+[  277.106603] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[  277.110324] hub 2-0:1.0: USB hub found
+[  277.111298] hub 2-0:1.0: 1 port detected
+[  278.457106] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[  278.632789] hub 1-1:1.0: USB hub found
+[  278.633834] hub 1-1:1.0: 4 ports detected
+[  278.826321] usb 1-1: USB disconnect, device number 2
+[  278.827555] max77705-typec 1-0066: irq: cc=none pin=0 rp=0 vconn=0 dfp=1 psrdy=0 vbus=1 chgtyp=0
+[  278.828726] xhci-hcd xhci-hcd.2.auto: remove, state 4
+[  278.828926] usb usb2: USB disconnect, device number 1
+[  278.857574] xhci-hcd xhci-hcd.2.auto: USB bus 2 deregistered
+[  278.857761] xhci-hcd xhci-hcd.2.auto: remove, state 1
+[  278.857904] usb usb1: USB disconnect, device number 1
+[  278.862484] xhci-hcd xhci-hcd.2.auto: USB bus 1 deregistered
+[  278.948517] max77705-typec 1-0066: irq: cc=sink pin=2 rp=0 vconn=0 dfp=0 psrdy=0 vbus=0 chgtyp=0
+[  279.852509] max77705-typec 1-0066: irq: cc=sink pin=2 rp=1 vconn=0 dfp=1 psrdy=1 vbus=1 chgtyp=0
+[  279.965737] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  279.966047] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 1
+[  279.966600] xhci-hcd xhci-hcd.2.auto: hcc params 0x0228ffed hci version 0x110 quirks 0x0000808000000010
+[  279.967049] xhci-hcd xhci-hcd.2.auto: irq 98, io mem 0x10e00000
+[  279.967618] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  279.967888] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 2
+[  279.968224] xhci-hcd xhci-hcd.2.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  279.975477] hub 1-0:1.0: USB hub found
+[  279.976462] hub 1-0:1.0: 1 port detected
+[  279.978633] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[  279.981860] hub 2-0:1.0: USB hub found
+[  279.982095] hub 2-0:1.0: 1 port detected
+[  281.268966] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[  281.441174] hub 1-1:1.0: USB hub found
+[  281.441518] hub 1-1:1.0: 4 ports detected
+[  281.820953] usb 1-1.4: new full-speed USB device number 3 using xhci-hcd
+[  282.089282] input: ILITEK ILITEK-TP as /devices/platform/soc@0/10e00000.usb/xhci-hcd.2.auto/usb1/1-1/1-1.4/1-1.4:1.0/0003:222A:0001.0002/input/input6
+[  282.092280] input: ILITEK ILITEK-TP Mouse as /devices/platform/soc@0/10e00000.usb/xhci-hcd.2.auto/usb1/1-1/1-1.4/1-1.4:1.0/0003:222A:0001.0002/input/input8
+[  282.095015] hid-multitouch 0003:222A:0001.0002: input: USB HID v1.10 Mouse [ILITEK ILITEK-TP] on usb-xhci-hcd.2.auto-1.4/input0
+[  283.377835] max77705-typec 1-0066: altmode: partner 04e8:a020
+[  284.397793] max77705-typec 1-0066: altmode: DisplayPort mode entered (modes 00000405, pin C)
+[  289.106197] p3s_dp: loading out-of-tree module taints kernel.
+[  289.106840] p3s_dp: loaded, no register touched yet (orient=0 pins=C)
+[  289.111488] p3s-dpkms p3s-dpkms: decon2: 1280x720 buffer at 0x0000000081c00000 (dma_alloc_wc)
+[  289.111919] [drm] Initialized p3s-dpkms 0.1.0 for p3s-dpkms on minor 2
+[  289.111957] p3s-dpkms p3s-dpkms: [drm] decon2 backend, 1280x720 scanout
+[  289.140733] p3s-dpkms p3s-dpkms: decon2: sink connected, orient 2
+[  289.142147] p3s_dp: restore: 0 register writes undone
+[  289.143522] p3s_dp: PMU 72c = 00000001 (ret 0)
+[  289.148706] p3s_dp: PMU 730 = 00000000 (ret 0)
+[  289.150774] p3s_dp: R 10a02004 (cmu_hsi0) ...
+[  289.152892] p3s_dp: R 10a02004 (cmu_hsi0) = 00200000
+[  289.154637] p3s_dp: R 10a02008 (cmu_hsi0) ...
+[  289.156096] p3s_dp: R 10a02008 (cmu_hsi0) = 00200000
+[  289.157566] p3s_dp: R 10a03014 (cmu_hsi0) ...
+[  289.159043] p3s_dp: R 10a03014 (cmu_hsi0) = 003f0002
+[  289.160478] p3s_dp: R 10a03018 (cmu_hsi0) ...
+[  289.161909] p3s_dp: R 10a03018 (cmu_hsi0) = 003f0002
+[  289.163346] p3s_dp: R 10a02038 (cmu_hsi0) ...
+[  289.164764] p3s_dp: R 10a02038 (cmu_hsi0) = 00200000
+[  289.166148] p3s_dp: R 10a0203c (cmu_hsi0) ...
+[  289.167557] p3s_dp: R 10a0203c (cmu_hsi0) = 00100000
+[  289.168962] p3s_dp: R 10a02050 (cmu_hsi0) ...
+[  289.170331] p3s_dp: R 10a02050 (cmu_hsi0) = 00200000
+[  289.171672] p3s_dp: R 10a02054 (cmu_hsi0) ...
+[  289.173046] p3s_dp: R 10a02054 (cmu_hsi0) = 00200000
+[  289.174437] p3s_dp: gpio aux_oe=1 sbu_sel=0 usb_dir=1
+[  289.175768] p3s_dp: api recon: 0
+[  289.177099] p3s_dp: clk phy enabled, 266500000 Hz
+[  289.178430] p3s_dp: clk ctrl_aclk enabled, 266500000 Hz
+[  289.179752] p3s_dp: clk ctrl_pclk enabled, 266500000 Hz
+[  289.181063] p3s_dp: clk scl_pclk enabled, 266500000 Hz
+[  289.182349] p3s_dp: api clk: 0
+[  289.183629] p3s_dp: W 10a02008: 00200000 -> 00300000
+[  289.184935] p3s_dp: W 10a03018: 003f0002 -> 003f0002
+[  289.186203] p3s_dp: R 10a02008 (gate) ...
+[  289.187452] p3s_dp: R 10a02008 (gate) = 00300000
+[  289.188720] p3s_dp: R 10a03018 (qch) ...
+[  289.189979] p3s_dp: R 10a03018 (qch) = 003f0002
+[  289.191232] p3s_dp: W 10a02004: 00200000 -> 00300000
+[  289.192466] p3s_dp: W 10a03014: 003f0002 -> 003f0002
+[  289.193697] p3s_dp: R 10a02004 (gate) ...
+[  289.194923] p3s_dp: R 10a02004 (gate) = 00300000
+[  289.196134] p3s_dp: R 10a03014 (qch) ...
+[  289.197347] p3s_dp: R 10a03014 (qch) = 003f0002
+[  289.198530] p3s_dp: api gates: 0
+[  289.199707] p3s_dp: R 10ab0000 (dp) ...
+[  289.200917] p3s_dp: R 10ab0000 (dp) = 01040110
+[  289.204576] p3s_dp: R 10ab0004 (dp) ...
+[  289.208624] p3s_dp: R 10ab0004 (dp) = 00000000
+[  289.209788] p3s_dp: R 10ab0008 (dp) ...
+[  289.210922] p3s_dp: R 10ab0008 (dp) = 00001500
+[  289.212037] p3s_dp: R 10ab000c (dp) ...
+[  289.213143] p3s_dp: R 10ab000c (dp) = 00000000
+[  289.214215] p3s_dp: R 10ab0010 (dp) ...
+[  289.215291] p3s_dp: R 10ab0010 (dp) = 00000002
+[  289.216363] p3s_dp: R 10ab0014 (dp) ...
+[  289.217461] p3s_dp: R 10ab0014 (dp) = 00000000
+[  289.218529] p3s_dp: R 10ab0018 (dp) ...
+[  289.219563] p3s_dp: R 10ab0018 (dp) = 00000000
+[  289.220606] p3s_dp: R 10ab001c (dp) ...
+[  289.221647] p3s_dp: R 10ab001c (dp) = 00000000
+[  289.222689] p3s_dp: R 10ab0020 (dp) ...
+[  289.223699] p3s_dp: R 10ab0020 (dp) = 00000000
+[  289.224699] p3s_dp: R 10ab0024 (dp) ...
+[  289.225704] p3s_dp: R 10ab0024 (dp) = 00000002
+[  289.226696] p3s_dp: R 10ab0028 (dp) ...
+[  289.227681] p3s_dp: R 10ab0028 (dp) = 1a5e0000
+[  289.228667] p3s_dp: R 10ab002c (dp) ...
+[  289.229624] p3s_dp: R 10ab002c (dp) = 00000000
+[  289.230574] p3s_dp: R 10ab1000 (dp) ...
+[  289.231514] p3s_dp: R 10ab1000 (dp) = 00000300
+[  289.232425] p3s_dp: R 10ab1010 (dp) ...
+[  289.233340] p3s_dp: R 10ab1010 (dp) = 00000000
+[  289.234266] p3s_dp: R 10ab1014 (dp) ...
+[  289.235147] p3s_dp: R 10ab1014 (dp) = 0000007f
+[  289.236014] p3s_dp: R 10ab1018 (dp) ...
+[  289.236880] p3s_dp: R 10ab1018 (dp) = 00000000
+[  289.237755] p3s_dp: api link: 0
+[  289.238617] p3s_dp: PMU 730 = 00000000 (ret 0)
+[  289.240696] p3s_dp: PMU 730 = 00000001 (ret 0)
+[  289.241523] p3s_dp: api iso: 0
+[  289.242357] p3s_dp: R 10c00048 (secpmactl) ...
+[  289.243178] p3s_dp: R 10c00048 (secpmactl) = 00000110
+[  289.243980] p3s_dp: W 10c00048: 00000110 -> 0000011f
+[  289.256695] p3s_dp: W 10c00048: 0000011f -> 0000010f
+[  289.257468] p3s_dp: W 10c00048: 0000010f -> 0000010e
+[  289.265096] p3s_dp: R 10c00048 (secpmactl) ...
+[  289.265839] p3s_dp: R 10c00048 (secpmactl) = 0000010e
+[  289.266575] p3s_dp: api apb: 0
+[  289.267304] p3s_dp: R 10ae0020 (pma) ...
+[  289.268017] p3s_dp: R 10ae0020 (pma) = 00000002
+[  289.268728] p3s_dp: R 10ae0028 (pma) ...
+[  289.269416] p3s_dp: R 10ae0028 (pma) = 0000003d
+[  289.270084] p3s_dp: R 10ae02e0 (pma) ...
+[  289.270736] p3s_dp: R 10ae02e0 (pma) = 00000030
+[  289.271372] p3s_dp: R 10ae02e4 (pma) ...
+[  289.271997] p3s_dp: R 10ae02e4 (pma) = 0000000f
+[  289.272617] p3s_dp: R 10ae02f4 (pma) ...
+[  289.274329] p3s_dp: R 10ae02f4 (pma) = 00000000
+[  289.276084] p3s_dp: R 10ae0700 (pma) ...
+[  289.277543] p3s_dp: R 10ae0700 (pma) = 00000037
+[  289.278508] p3s_dp: R 10ae104c (pma) ...
+[  289.279417] p3s_dp: R 10ae104c (pma) = 00000001
+[  289.280292] p3s_dp: R 10ae204c (pma) ...
+[  289.281569] p3s_dp: R 10ae204c (pma) = 00000001
+[  289.282105] p3s_dp: api canary: 0
+[  289.282625] p3s_dp: W 10ab0008: 00001500 -> 00001500
+[  289.283140] p3s_dp: W 10ab0004: 00000000 -> 00000001
+[  289.283652] p3s_dp: W 10ab0018: 00000000 -> 00000003
+[  289.284156] p3s_dp: W 10ab0014: 00000000 -> 00000001
+[  289.284656] p3s_dp: W 10ab1000: 00000300 -> 00003300
+[  289.285163] p3s_dp: api aux: 0
+[  289.285678] p3s_dp: W 10ae02f4: 00000000 -> 00000000
+[  289.286195] p3s_dp: W 10ae02f4: 00000000 -> 00000000
+[  289.286709] p3s_dp: W 10ae0624: 00000000 -> 000000f0
+[  289.287222] p3s_dp: W 10ae0020: 00000002 -> 00000006
+[  289.287733] p3s_dp: W 10ae0028: 0000003d -> 0000007d
+[  289.288244] p3s_dp: W 10ae0178: 00000008 -> 00000002
+[  289.288763] p3s_dp: W 10ae0650: 00000000 -> 00000010
+[  289.289278] p3s_dp: W 10ae02c4: 00000000 -> 00000010
+[  289.289784] p3s_dp: W 10ae02b0: 00000000 -> 00000002
+[  289.290290] p3s_dp: W 10ae02b4: 00000000 -> 00000002
+[  289.290799] p3s_dp: W 10ae02b8: 00000000 -> 00000002
+[  289.291304] p3s_dp: W 10ae02bc: 00000000 -> 00000002
+[  289.291803] p3s_dp: W 10ae0414: 00000000 -> 00000001
+[  289.292294] p3s_dp: W 10ae0144: 00000020 -> 00000060
+[  289.292784] p3s_dp: W 10ae02e0: 00000030 -> 0000003f
+[  289.293265] p3s_dp: W 10ae02e4: 0000000f -> 0000000f
+[  289.293743] p3s_dp: W 10ae104c: 00000001 -> 000000a1
+[  289.294217] p3s_dp: W 10ae204c: 00000001 -> 000000a1
+[  289.294683] p3s_dp: W 10c00048: 0000010e -> 00000100
+[  289.295155] p3s_dp: W 10ae02f4: 00000000 -> 00000002
+[  289.295613] p3s_dp: W 10ae02f4: 00000002 -> 00000003
+[  289.296686] p3s_dp: phy: PLL_LOCK_CONTROL=00000010 CMN01C0=000000d6
+[  289.297172] p3s_dp: api phy: 0
+[  289.297668] p3s_dp: gpio: sbu_sel=0 aux_oe=0 (switch on), usb_dir reads 1
+[  289.298154] p3s_dp: api gpio: 0
+[  289.298638] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.299131] p3s_dp: W 10ab1014: 0000007f -> 0000017f
+[  289.299627] p3s_dp: W 10ab1000: 00003300 -> 00003302
+[  289.300120] p3s_dp: W 10ab1010: 00000000 -> 90000000
+[  289.300616] p3s_dp: W 10ab1010: 90000000 -> 90000000
+[  289.301124] p3s_dp: W 10ab1010: 90000000 -> 9000000f
+[  289.301617] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.302101] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.304697] p3s_dp: DPCD read: ret 0 (sbu_sel=0 pn_inv=1)
+[  289.305194] p3s_dp: DPCD 000: 11 0a 84 01 01 00 01 81 02 00 06 00 00 00 00 00
+[  289.305694] p3s_dp: DPCD rev 1.1, max rate 0x0a (2.70 Gbps/lane), max lanes 4 enhanced-framing
+[  289.306710] p3s_dp: api dpcd: 0
+[  289.307236] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.307767] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.308307] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.308856] p3s_dp: W 10ab1010: 9000000f -> 4000000f
+[  289.309398] p3s_dp: W 10ab1010: 4000000f -> 4000500f
+[  289.309940] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.310478] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.312685] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.313229] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.313763] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.314295] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.314829] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.315367] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.315906] p3s_dp: W 10ab1010: 4000500f -> 40005000
+[  289.316436] p3s_dp: W 10ab1030: ffffffff -> ffffff00
+[  289.316980] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.317518] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.320685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.321217] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.321756] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.322293] p3s_dp: W 10ab1010: 40005000 -> 50005000
+[  289.322829] p3s_dp: W 10ab1010: 50005000 -> 50005000
+[  289.323362] p3s_dp: W 10ab1010: 50005000 -> 5000500f
+[  289.323881] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.324394] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.328692] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.329212] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.329726] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.330231] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.330734] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.331232] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.331731] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.332227] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.336692] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.337202] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.337705] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.338197] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.338698] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.339183] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.339670] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.340159] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.344689] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.345231] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.345710] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.346186] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.346657] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.347120] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.347584] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.348045] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.352690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.353236] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.353696] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.354161] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.354620] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.355072] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.355520] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.355971] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.360704] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.361243] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.361693] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.362142] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.362583] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.363021] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.363459] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.363892] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.368701] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.369240] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.369684] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.370122] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.370562] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.370991] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.371427] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.371861] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.376689] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.377261] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.377743] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.378218] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.378694] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.379167] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.379638] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.380107] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.384690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.385281] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.385791] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.386288] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.386778] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.387250] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.387715] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.388180] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.392692] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.393248] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.393743] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.394236] p3s_dp: W 10ab1010: 5000500f -> 4000500f
+[  289.394729] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.395217] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.395701] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.396681] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.397180] p3s_dp EDID: 00000000: <bytes removed>
+[  289.397666] p3s_dp EDID: 00000010: <bytes removed>
+[  289.398154] p3s_dp EDID: 00000020: <bytes removed>
+[  289.398643] p3s_dp EDID: 00000030: <bytes removed>
+[  289.399141] p3s_dp EDID: 00000040: <bytes removed>
+[  289.399649] p3s_dp EDID: 00000050: <bytes removed>
+[  289.400157] p3s_dp EDID: 00000060: <bytes removed>
+[  289.400693] p3s_dp EDID: 00000070: <bytes removed>
+[  289.401253] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.401764] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.402276] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.402786] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.403299] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.403808] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.404313] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.408680] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.409212] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.409730] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.410242] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.410753] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.411265] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.411773] p3s_dp: W 10ab1010: 4000500f -> 40005000
+[  289.412279] p3s_dp: W 10ab1030: ffffffff -> ffffff80
+[  289.412796] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.413310] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.416691] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.417276] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.417791] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.418302] p3s_dp: W 10ab1010: 40005000 -> 50005000
+[  289.418819] p3s_dp: W 10ab1010: 50005000 -> 50005000
+[  289.419333] p3s_dp: W 10ab1010: 50005000 -> 5000500f
+[  289.419844] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.420355] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.424690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.425284] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.425829] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.426375] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.426919] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.427462] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.427999] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.428542] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.432693] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.433252] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.433803] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.434348] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.434893] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.435434] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.435970] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.436511] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.440690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.441256] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.441803] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.442352] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.442900] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.443445] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.443980] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.444519] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.448690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.449316] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.449892] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.450475] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.451051] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.451627] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.452200] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.452787] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.456690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.457279] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.457859] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.458437] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.459014] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.459591] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.460156] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.460743] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.464689] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.465333] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.465913] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.466494] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.467073] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.467645] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.468215] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.468807] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.472689] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.473358] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.473976] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.474594] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.475211] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.475824] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.476433] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.477063] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.480689] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.481310] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.481924] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.482544] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.483160] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.483772] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.484382] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.485011] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.488690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.489371] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.489987] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.490584] p3s_dp: W 10ab1010: 5000500f -> 4000500f
+[  289.491168] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.491741] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.492306] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.496678] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.497242] p3s_dp EDID: 00000000: <bytes removed>
+[  289.497805] p3s_dp EDID: 00000010: <bytes removed>
+[  289.498368] p3s_dp EDID: 00000020: <bytes removed>
+[  289.498923] p3s_dp EDID: 00000030: <bytes removed>
+[  289.499487] p3s_dp EDID: 00000040: <bytes removed>
+[  289.500059] p3s_dp EDID: 00000050: <bytes removed>
+[  289.500633] p3s_dp EDID: 00000060: <bytes removed>
+[  289.501214] p3s_dp EDID: 00000070: <bytes removed>
+[  289.501788] p3s_dp: EDID ok, 2 block(s)
+[  289.517828] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.518313] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.518730] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.519136] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.519535] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.519928] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.520323] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.528699] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.529147] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.529629] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.530074] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.530515] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.530954] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.531394] p3s_dp: W 10ab1010: 4000500f -> 40005000
+[  289.531827] p3s_dp: W 10ab1030: ffffffff -> ffffff00
+[  289.532267] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.532739] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.538071] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.538497] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.538897] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.539290] p3s_dp: W 10ab1010: 40005000 -> 50005000
+[  289.539680] p3s_dp: W 10ab1010: 50005000 -> 50005000
+[  289.540068] p3s_dp: W 10ab1010: 50005000 -> 5000500f
+[  289.540455] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.544699] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.548700] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.549308] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.549846] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.550377] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.550903] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.551423] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.551942] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.552469] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.556688] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.557249] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.557747] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.558244] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.558740] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.559236] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.559731] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.560229] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.564687] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.565188] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.565693] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.566155] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.566611] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.567062] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.567511] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.567963] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.572682] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.573185] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.573623] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.574058] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.574491] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.574922] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.575351] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.575785] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.580683] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.581127] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.581558] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.581986] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.582411] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.582831] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.583247] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.583669] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.584690] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.585168] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.585579] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.585990] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.586405] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.586813] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.587222] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.587630] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.588686] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.589112] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.589526] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.589931] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.590338] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.590742] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.591145] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.591554] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.592688] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.593113] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.593522] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.593936] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.594343] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.594751] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.595160] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.595567] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.596687] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.597113] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.597516] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.597911] p3s_dp: W 10ab1010: 5000500f -> 4000500f
+[  289.598290] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.598662] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.599027] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.600676] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.601057] p3s_dp EDID: 00000000: <bytes removed>
+[  289.601442] p3s_dp EDID: 00000010: <bytes removed>
+[  289.601821] p3s_dp EDID: 00000020: <bytes removed>
+[  289.602205] p3s_dp EDID: 00000030: <bytes removed>
+[  289.602589] p3s_dp EDID: 00000040: <bytes removed>
+[  289.602982] p3s_dp EDID: 00000050: <bytes removed>
+[  289.603372] p3s_dp EDID: 00000060: <bytes removed>
+[  289.603773] p3s_dp EDID: 00000070: <bytes removed>
+[  289.604178] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.604592] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.605017] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.605442] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.605866] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.606279] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.606703] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.608676] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.609111] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.609527] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.609938] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.610349] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.610763] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.611176] p3s_dp: W 10ab1010: 4000500f -> 40005000
+[  289.611590] p3s_dp: W 10ab1030: ffffffff -> ffffff80
+[  289.612003] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.612421] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.616674] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.617120] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.617547] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.617977] p3s_dp: W 10ab1010: 40005000 -> 50005000
+[  289.618399] p3s_dp: W 10ab1010: 50005000 -> 50005000
+[  289.618822] p3s_dp: W 10ab1010: 50005000 -> 5000500f
+[  289.619239] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.619663] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.620686] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.621130] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.621554] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.621982] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.622407] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.622831] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.623249] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.623666] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.624687] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.625119] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.625541] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.625967] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.626397] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.626824] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.627240] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.627656] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.628685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.629120] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.629543] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.629968] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.630392] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.630812] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.631230] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.631650] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.632685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.633118] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.633538] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.633956] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.634377] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.634791] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.635205] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.635620] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.636685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.637120] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.637545] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.637970] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.638390] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.638811] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.639231] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.639652] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.640684] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.641117] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.641541] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.641964] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.642388] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.642807] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.643219] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.643638] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.644685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.645120] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.645544] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.645967] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.646397] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.646818] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.647233] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.647643] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.648685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.649115] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.649535] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.649955] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.650377] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.650791] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.651204] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.651620] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.652685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.653116] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.653539] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.653948] p3s_dp: W 10ab1010: 5000500f -> 4000500f
+[  289.654344] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.654735] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.655116] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.656673] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.657061] p3s_dp EDID: 00000000: <bytes removed>
+[  289.657443] p3s_dp EDID: 00000010: <bytes removed>
+[  289.657822] p3s_dp EDID: 00000020: <bytes removed>
+[  289.658197] p3s_dp EDID: 00000030: <bytes removed>
+[  289.658579] p3s_dp EDID: 00000040: <bytes removed>
+[  289.658964] p3s_dp EDID: 00000050: <bytes removed>
+[  289.659348] p3s_dp EDID: 00000060: <bytes removed>
+[  289.659731] p3s_dp EDID: 00000070: <bytes removed>
+[  289.660111] p3s_dp: EDID ok, 2 block(s)
+[  289.666652] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.667170] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.667615] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.668027] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.668421] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.668831] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.669306] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.673108] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.673536] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.673941] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.674350] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.674757] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.675164] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.675568] p3s_dp: W 10ab1010: 4000500f -> 40005000
+[  289.675967] p3s_dp: W 10ab1030: ffffffff -> ffffff00
+[  289.676363] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.676790] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.681030] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.681470] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.681900] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.682323] p3s_dp: W 10ab1010: 40005000 -> 50005000
+[  289.682750] p3s_dp: W 10ab1010: 50005000 -> 50005000
+[  289.683169] p3s_dp: W 10ab1010: 50005000 -> 5000500f
+[  289.683585] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.684010] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.685228] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.685665] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.686077] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.686482] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.686885] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.687284] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.687688] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.688090] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.692678] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.693110] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.693522] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.693925] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.694331] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.694728] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.695126] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.695527] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.696682] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.697114] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.697528] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.697945] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.698360] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.698770] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.699181] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.699596] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.700681] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.701095] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.701497] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.701898] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.702298] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.702698] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.703098] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.703498] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.704685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.705104] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.705506] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.705909] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.706310] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.706707] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.707110] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.707516] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.708685] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.709099] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.709502] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.709905] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.710307] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.710705] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.711103] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.711502] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.712683] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.713102] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.713503] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.713907] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.714309] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.714717] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.715116] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.715515] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.716683] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.717102] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.717508] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.717916] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.718320] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.718719] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.719116] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.719515] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.720683] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.721099] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.721489] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.721872] p3s_dp: W 10ab1010: 5000500f -> 4000500f
+[  289.722249] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.722615] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.722975] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.724672] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.725051] p3s_dp EDID: 00000000: <bytes removed>
+[  289.725430] p3s_dp EDID: 00000010: <bytes removed>
+[  289.725803] p3s_dp EDID: 00000020: <bytes removed>
+[  289.726175] p3s_dp EDID: 00000030: <bytes removed>
+[  289.726555] p3s_dp EDID: 00000040: <bytes removed>
+[  289.726938] p3s_dp EDID: 00000050: <bytes removed>
+[  289.727323] p3s_dp EDID: 00000060: <bytes removed>
+[  289.727718] p3s_dp EDID: 00000070: <bytes removed>
+[  289.728119] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.728528] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.728951] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.729371] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.729783] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.730196] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.730610] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.732673] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.733105] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.733514] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.733924] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.734333] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.734742] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.735154] p3s_dp: W 10ab1010: 4000500f -> 40005000
+[  289.735566] p3s_dp: W 10ab1030: ffffffff -> ffffff80
+[  289.735977] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.736387] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.740672] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.741109] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.741529] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.741943] p3s_dp: W 10ab1010: 40005000 -> 50005000
+[  289.742359] p3s_dp: W 10ab1010: 50005000 -> 50005000
+[  289.742773] p3s_dp: W 10ab1010: 50005000 -> 5000500f
+[  289.743184] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.743600] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.744683] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.745121] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.745540] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.745960] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.746376] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.746788] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.747196] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.747612] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.748683] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.749112] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.749529] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.749945] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.750361] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.750774] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.751186] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.751597] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.752681] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.753108] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.753523] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.753937] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.754354] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.754768] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.755185] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.755596] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.756681] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.757111] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.757531] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.757948] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.758368] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.758783] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.759194] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.759607] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.760681] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.761114] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.761528] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.761944] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.762359] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.762777] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.763188] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.763602] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.764681] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.765107] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.765520] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.765932] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.766346] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.766753] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.767159] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.767570] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.768680] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.769102] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.769513] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.769927] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.770345] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.770754] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.771161] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.771573] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.772684] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.773116] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.773526] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.773940] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.774354] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.774763] p3s_dp: W 10ab1010: 5000500f -> 5000500f
+[  289.775171] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.775584] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.776680] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.777106] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.777522] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.777925] p3s_dp: W 10ab1010: 5000500f -> 4000500f
+[  289.778318] p3s_dp: W 10ab1010: 4000500f -> 4000500f
+[  289.778702] p3s_dp: W 10ab100c: 00000000 -> 00000001
+[  289.779077] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.780670] p3s_dp: W 10ab100c: 00000001 -> 00000000
+[  289.781053] p3s_dp EDID: 00000000: <bytes removed>
+[  289.781431] p3s_dp EDID: 00000010: <bytes removed>
+[  289.781809] p3s_dp EDID: 00000020: <bytes removed>
+[  289.782182] p3s_dp EDID: 00000030: <bytes removed>
+[  289.782563] p3s_dp EDID: 00000040: <bytes removed>
+[  289.782945] p3s_dp EDID: 00000050: <bytes removed>
+[  289.783326] p3s_dp EDID: 00000060: <bytes removed>
+[  289.783706] p3s_dp EDID: 00000070: <bytes removed>
+[  289.784085] p3s_dp: EDID ok, 2 block(s)
+[  289.784477] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.784883] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.785281] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.785674] p3s_dp: W 10ab1010: 4000500f -> 8000500f
+[  289.786073] p3s_dp: W 10ab1010: 8000500f -> 8006000f
+[  289.786467] p3s_dp: W 10ab1010: 8006000f -> 80060000
+[  289.786862] p3s_dp: W 10ab1030: ffffffff -> ffffff01
+[  289.787264] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.787665] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.789079] p3s_dp: DPCD W 600: 01 (ret 0)
+[  289.817057] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.817496] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.817910] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.818319] p3s_dp: W 10ab1010: 80060000 -> 90060000
+[  289.818722] p3s_dp: W 10ab1010: 90060000 -> 90000000
+[  289.819121] p3s_dp: W 10ab1010: 90000000 -> 9000000f
+[  289.819522] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.819923] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.822186] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.823494] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.824473] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.825479] p3s_dp: W 10ab1010: 9000000f -> 9000000f
+[  289.826463] p3s_dp: W 10ab1010: 9000000f -> 90000e0f
+[  289.827438] p3s_dp: W 10ab1010: 90000e0f -> 90000e00
+[  289.828414] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.829417] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.832700] p3s_dp: train: sink caps 11 0a 84 01 interval 0, usb_dir 1 -> sw_sel 0
+[  289.833316] p3s_dp: train: rate 0x0a lanes 4 sw_sel 0 enhanced 1 ssc 0
+[  289.833769] p3s_dp: W 10ab0008: 00002a00 -> 00002a10
+[  289.834224] p3s_dp: W 10ab0008: 00001510 -> 00001510
+[  289.834685] p3s_dp: W 10ae02f4: 00000003 -> 00000001
+[  289.835158] p3s_dp: W 10ae02f4: 00000001 -> 00000000
+[  289.835626] p3s_dp: W 10ae0624: 000000f0 -> 000000f0
+[  289.836098] p3s_dp: W 10ae0020: 00000006 -> 00000006
+[  289.836574] p3s_dp: W 10ae0028: 0000007d -> 0000007d
+[  289.837069] p3s_dp: W 10ae0178: 00000002 -> 00000002
+[  289.837556] p3s_dp: W 10ae0650: 00000010 -> 00000010
+[  289.838032] p3s_dp: W 10ae02c4: 00000010 -> 00000010
+[  289.838507] p3s_dp: W 10ae02b0: 00000002 -> 00000002
+[  289.838987] p3s_dp: W 10ae02b4: 00000002 -> 00000002
+[  289.839463] p3s_dp: W 10ae02b8: 00000002 -> 00000002
+[  289.839939] p3s_dp: W 10ae02bc: 00000002 -> 00000002
+[  289.840419] p3s_dp: W 10ae0414: 00000001 -> 00000001
+[  289.840910] p3s_dp: W 10ae0144: 00000060 -> 00000060
+[  289.841391] p3s_dp: W 10ae02e4: 0000000f -> 0000001f
+[  289.841857] p3s_dp: W 10ae02e0: 0000003f -> 0000003f
+[  289.842323] p3s_dp: W 10ae02e4: 0000001f -> 0000001f
+[  289.842790] p3s_dp: W 10ae104c: 000000a1 -> 000000a1
+[  289.843268] p3s_dp: W 10ae204c: 000000a1 -> 000000a1
+[  289.843739] p3s_dp: W 10ae02e0: 0000003f -> 0000001f
+[  289.844212] p3s_dp: W 10ab001c: 00000000 -> 00000001
+[  289.844689] p3s_dp: W 10ab3004: 00003210 -> 00002310
+[  289.845181] p3s_dp: W 10ab0010: 00000002 -> 00000004
+[  289.845659] p3s_dp: W 10ab5000: 00000400 -> 00000420
+[  289.848670] p3s_dp: W 10ae02f4: 00000000 -> 00000002
+[  289.849236] p3s_dp: W 10ae02f4: 00000002 -> 00000003
+[  289.849722] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.850202] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.850675] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.851151] p3s_dp: W 10ab1010: 90000e00 -> 80000e00
+[  289.851626] p3s_dp: W 10ab1010: 80000e00 -> 80010000
+[  289.852101] p3s_dp: W 10ab1010: 80010000 -> 80010001
+[  289.852575] p3s_dp: W 10ab1030: ffffffff -> ffffff0a
+[  289.853062] p3s_dp: W 10ab1030: ffffff0a -> ffff840a
+[  289.853545] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.854027] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.856670] p3s_dp: DPCD W 100: 0a 84 (ret 0)
+[  289.857240] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.857725] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.858204] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.858677] p3s_dp: W 10ab1010: 80010001 -> 80010001
+[  289.859162] p3s_dp: W 10ab1010: 80010001 -> 80010701
+[  289.859652] p3s_dp: W 10ab1010: 80010701 -> 80010701
+[  289.860144] p3s_dp: W 10ab1030: ffffffff -> ffffff00
+[  289.860639] p3s_dp: W 10ab1030: ffffff00 -> ffff0100
+[  289.861147] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.861649] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.864669] p3s_dp: DPCD W 107: 00 01 (ret 0)
+[  289.865265] p3s_dp: train: PLL_LOCK=00000010 CMN00B8=0000001f CMN00B9=0000001f CMN01C0=000000d6
+[  289.866322] p3s_dp: W 10ab0008: 00001510 -> 00001530
+[  289.866872] p3s_dp: W 10ab3008: 00000000 -> 00000000
+[  289.867417] p3s_dp: W 10ab3000: 00000000 -> 00000010
+[  289.867964] p3s_dp: W 10ab3000: 00000010 -> 00000011
+[  289.868508] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.869060] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.869615] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.870171] p3s_dp: W 10ab1010: 80010701 -> 80010701
+[  289.870725] p3s_dp: W 10ab1010: 80010701 -> 80010201
+[  289.871276] p3s_dp: W 10ab1010: 80010201 -> 80010200
+[  289.871826] p3s_dp: W 10ab1030: ffffffff -> ffffff21
+[  289.872355] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.872896] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.876668] p3s_dp: DPCD W 102: 21 (ret 0)
+[  289.877262] p3s_dp: W 10ae0810: 0000000f -> 00000023
+[  289.877781] p3s_dp: W 10ae0814: 00000000 -> 00000010
+[  289.878305] p3s_dp: W 10ae0818: 00000001 -> 00000042
+[  289.878827] p3s_dp: W 10ae081c: 00000003 -> 00000082
+[  289.879343] p3s_dp: W 10ae0820: 00000038 -> 00000000
+[  289.879853] p3s_dp: W 10ae1010: 0000000f -> 00000023
+[  289.880352] p3s_dp: W 10ae1014: 00000000 -> 00000010
+[  289.880859] p3s_dp: W 10ae1018: 00000001 -> 00000042
+[  289.881357] p3s_dp: W 10ae101c: 00000003 -> 00000082
+[  289.881841] p3s_dp: W 10ae1020: 00000038 -> 00000000
+[  289.882324] p3s_dp: W 10ae1810: 0000000f -> 00000023
+[  289.882812] p3s_dp: W 10ae1814: 00000000 -> 00000010
+[  289.883298] p3s_dp: W 10ae1818: 00000001 -> 00000042
+[  289.883772] p3s_dp: W 10ae181c: 00000003 -> 00000082
+[  289.884253] p3s_dp: W 10ae1820: 00000038 -> 00000000
+[  289.884733] p3s_dp: W 10ae2010: 0000000f -> 00000023
+[  289.885202] p3s_dp: W 10ae2014: 00000000 -> 00000010
+[  289.885660] p3s_dp: W 10ae2018: 00000001 -> 00000042
+[  289.886119] p3s_dp: W 10ae201c: 00000003 -> 00000082
+[  289.886577] p3s_dp: W 10ae2020: 00000038 -> 00000000
+[  289.887032] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.887488] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.887937] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.888388] p3s_dp: W 10ab1010: 80010200 -> 80010200
+[  289.888861] p3s_dp: W 10ab1010: 80010200 -> 80010300
+[  289.889324] p3s_dp: W 10ab1010: 80010300 -> 80010303
+[  289.889780] p3s_dp: W 10ab1030: ffffffff -> ffffff00
+[  289.890236] p3s_dp: W 10ab1030: ffffff00 -> ffff0000
+[  289.890695] p3s_dp: W 10ab1030: ffff0000 -> ff000000
+[  289.891152] p3s_dp: W 10ab1030: ff000000 -> 00000000
+[  289.891609] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.892066] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.896661] p3s_dp: DPCD W 103: 00 00 00 00 (ret 0)
+[  289.900663] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.901195] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.901640] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.902075] p3s_dp: W 10ab1010: 80010303 -> 90010303
+[  289.902506] p3s_dp: W 10ab1010: 90010303 -> 90020203
+[  289.902940] p3s_dp: W 10ab1010: 90020203 -> 90020205
+[  289.903371] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.903810] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.908665] p3s_dp: train: CR #0 DPCD 202-207 = 00 00 80 00 11 11
+[  289.909216] p3s_dp: train:   lane0 CR=0 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.909696] p3s_dp: train:   lane1 CR=0 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.910172] p3s_dp: train:   lane2 CR=0 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.910649] p3s_dp: train:   lane3 CR=0 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.911127] p3s_dp: train:   interlane_align=0
+[  289.911609] p3s_dp: W 10ae0810: 00000023 -> 00000027
+[  289.912106] p3s_dp: W 10ae0814: 00000010 -> 00000010
+[  289.912597] p3s_dp: W 10ae0818: 00000042 -> 00000042
+[  289.913094] p3s_dp: W 10ae081c: 00000082 -> 00000082
+[  289.913594] p3s_dp: W 10ae0820: 00000000 -> 00000000
+[  289.914095] p3s_dp: W 10ae1010: 00000023 -> 00000027
+[  289.914588] p3s_dp: W 10ae1014: 00000010 -> 00000010
+[  289.915086] p3s_dp: W 10ae1018: 00000042 -> 00000042
+[  289.915581] p3s_dp: W 10ae101c: 00000082 -> 00000082
+[  289.916074] p3s_dp: W 10ae1020: 00000000 -> 00000000
+[  289.916567] p3s_dp: W 10ae1810: 00000023 -> 00000027
+[  289.917073] p3s_dp: W 10ae1814: 00000010 -> 00000010
+[  289.917574] p3s_dp: W 10ae1818: 00000042 -> 00000042
+[  289.918066] p3s_dp: W 10ae181c: 00000082 -> 00000082
+[  289.918552] p3s_dp: W 10ae1820: 00000000 -> 00000000
+[  289.919038] p3s_dp: W 10ae2010: 00000023 -> 00000027
+[  289.919526] p3s_dp: W 10ae2014: 00000010 -> 00000010
+[  289.920014] p3s_dp: W 10ae2018: 00000042 -> 00000042
+[  289.920497] p3s_dp: W 10ae201c: 00000082 -> 00000082
+[  289.920993] p3s_dp: W 10ae2020: 00000000 -> 00000000
+[  289.921483] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.921960] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.922436] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.922908] p3s_dp: W 10ab1010: 90020205 -> 80020205
+[  289.923384] p3s_dp: W 10ab1010: 80020205 -> 80010305
+[  289.923852] p3s_dp: W 10ab1010: 80010305 -> 80010303
+[  289.924314] p3s_dp: W 10ab1030: ffffffff -> ffffff01
+[  289.924792] p3s_dp: W 10ab1030: ffffff01 -> ffff0101
+[  289.925264] p3s_dp: W 10ab1030: ffff0101 -> ff010101
+[  289.925732] p3s_dp: W 10ab1030: ff010101 -> 01010101
+[  289.926195] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.926661] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.928666] p3s_dp: DPCD W 103: 01 01 01 01 (ret 0)
+[  289.932662] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.933214] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.933698] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.934171] p3s_dp: W 10ab1010: 80010303 -> 90010303
+[  289.934628] p3s_dp: W 10ab1010: 90010303 -> 90020203
+[  289.935071] p3s_dp: W 10ab1010: 90020203 -> 90020205
+[  289.935502] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.935932] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.940665] p3s_dp: train: CR #1 DPCD 202-207 = 11 11 80 00 11 11
+[  289.941207] p3s_dp: train:   lane0 CR=1 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.941688] p3s_dp: train:   lane1 CR=1 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.942161] p3s_dp: train:   lane2 CR=1 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.942631] p3s_dp: train:   lane3 CR=1 EQ=0 LOCK=0  sink wants swing=1 pre=0
+[  289.943101] p3s_dp: train:   interlane_align=0
+[  289.943577] p3s_dp: W 10ab3008: 00000000 -> 00000000
+[  289.944056] p3s_dp: W 10ab3000: 00000011 -> 00000021
+[  289.944533] p3s_dp: W 10ab3000: 00000021 -> 00000021
+[  289.945015] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.945495] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.945969] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.946433] p3s_dp: W 10ab1010: 90020205 -> 80020205
+[  289.946898] p3s_dp: W 10ab1010: 80020205 -> 80010205
+[  289.947365] p3s_dp: W 10ab1010: 80010205 -> 80010200
+[  289.947832] p3s_dp: W 10ab1030: ffffffff -> ffffff22
+[  289.948299] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.948777] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.952664] p3s_dp: DPCD W 102: 22 (ret 0)
+[  289.953159] p3s_dp: W 10ae0810: 00000027 -> 00000027
+[  289.953647] p3s_dp: W 10ae0814: 00000010 -> 00000010
+[  289.954137] p3s_dp: W 10ae0818: 00000042 -> 00000042
+[  289.954620] p3s_dp: W 10ae081c: 00000082 -> 00000082
+[  289.955105] p3s_dp: W 10ae0820: 00000000 -> 00000000
+[  289.955590] p3s_dp: W 10ae1010: 00000027 -> 00000027
+[  289.956073] p3s_dp: W 10ae1014: 00000010 -> 00000010
+[  289.956554] p3s_dp: W 10ae1018: 00000042 -> 00000042
+[  289.957049] p3s_dp: W 10ae101c: 00000082 -> 00000082
+[  289.957542] p3s_dp: W 10ae1020: 00000000 -> 00000000
+[  289.958024] p3s_dp: W 10ae1810: 00000027 -> 00000027
+[  289.958512] p3s_dp: W 10ae1814: 00000010 -> 00000010
+[  289.959001] p3s_dp: W 10ae1818: 00000042 -> 00000042
+[  289.959487] p3s_dp: W 10ae181c: 00000082 -> 00000082
+[  289.959972] p3s_dp: W 10ae1820: 00000000 -> 00000000
+[  289.960455] p3s_dp: W 10ae2010: 00000027 -> 00000027
+[  289.960946] p3s_dp: W 10ae2014: 00000010 -> 00000010
+[  289.961433] p3s_dp: W 10ae2018: 00000042 -> 00000042
+[  289.961922] p3s_dp: W 10ae201c: 00000082 -> 00000082
+[  289.962403] p3s_dp: W 10ae2020: 00000000 -> 00000000
+[  289.962881] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.963362] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.963840] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.964320] p3s_dp: W 10ab1010: 80010200 -> 80010200
+[  289.964812] p3s_dp: W 10ab1010: 80010200 -> 80010300
+[  289.965296] p3s_dp: W 10ab1010: 80010300 -> 80010303
+[  289.965767] p3s_dp: W 10ab1030: ffffffff -> ffffff01
+[  289.966239] p3s_dp: W 10ab1030: ffffff01 -> ffff0101
+[  289.966712] p3s_dp: W 10ab1030: ffff0101 -> ff010101
+[  289.967182] p3s_dp: W 10ab1030: ff010101 -> 01010101
+[  289.967653] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.968128] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.972661] p3s_dp: DPCD W 103: 01 01 01 01 (ret 0)
+[  289.976664] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.977245] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.977761] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.978273] p3s_dp: W 10ab1010: 80010303 -> 90010303
+[  289.978782] p3s_dp: W 10ab1010: 90010303 -> 90020203
+[  289.979295] p3s_dp: W 10ab1010: 90020203 -> 90020205
+[  289.979796] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  289.980294] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  289.984666] p3s_dp: train: EQ #0 DPCD 202-207 = 11 11 80 00 22 22
+[  289.985214] p3s_dp: train:   lane0 CR=1 EQ=0 LOCK=0  sink wants swing=2 pre=0
+[  289.985721] p3s_dp: train:   lane1 CR=1 EQ=0 LOCK=0  sink wants swing=2 pre=0
+[  289.986222] p3s_dp: train:   lane2 CR=1 EQ=0 LOCK=0  sink wants swing=2 pre=0
+[  289.986726] p3s_dp: train:   lane3 CR=1 EQ=0 LOCK=0  sink wants swing=2 pre=0
+[  289.987223] p3s_dp: train:   interlane_align=0
+[  289.987725] p3s_dp: W 10ae0810: 00000027 -> 00000027
+[  289.988239] p3s_dp: W 10ae0814: 00000010 -> 00000010
+[  289.988762] p3s_dp: W 10ae0818: 00000042 -> 00000043
+[  289.989281] p3s_dp: W 10ae081c: 00000082 -> 00000083
+[  289.989799] p3s_dp: W 10ae0820: 00000000 -> 00000030
+[  289.990320] p3s_dp: W 10ae1010: 00000027 -> 00000027
+[  289.990834] p3s_dp: W 10ae1014: 00000010 -> 00000010
+[  289.991353] p3s_dp: W 10ae1018: 00000042 -> 00000043
+[  289.991863] p3s_dp: W 10ae101c: 00000082 -> 00000083
+[  289.992375] p3s_dp: W 10ae1020: 00000000 -> 00000030
+[  289.992899] p3s_dp: W 10ae1810: 00000027 -> 00000027
+[  289.993418] p3s_dp: W 10ae1814: 00000010 -> 00000010
+[  289.993939] p3s_dp: W 10ae1818: 00000042 -> 00000043
+[  289.994455] p3s_dp: W 10ae181c: 00000082 -> 00000083
+[  289.994963] p3s_dp: W 10ae1820: 00000000 -> 00000030
+[  289.995477] p3s_dp: W 10ae2010: 00000027 -> 00000027
+[  289.995990] p3s_dp: W 10ae2014: 00000010 -> 00000010
+[  289.996497] p3s_dp: W 10ae2018: 00000042 -> 00000043
+[  289.997011] p3s_dp: W 10ae201c: 00000082 -> 00000083
+[  289.997521] p3s_dp: W 10ae2020: 00000000 -> 00000030
+[  289.998027] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  289.998533] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  289.999043] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  289.999544] p3s_dp: W 10ab1010: 90020205 -> 80020205
+[  290.000047] p3s_dp: W 10ab1010: 80020205 -> 80010305
+[  290.000552] p3s_dp: W 10ab1010: 80010305 -> 80010303
+[  290.001060] p3s_dp: W 10ab1030: ffffffff -> ffffff02
+[  290.001592] p3s_dp: W 10ab1030: ffffff02 -> ffff0202
+[  290.002068] p3s_dp: W 10ab1030: ffff0202 -> ff020202
+[  290.002539] p3s_dp: W 10ab1030: ff020202 -> 02020202
+[  290.003017] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  290.003492] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  290.004665] p3s_dp: DPCD W 103: 02 02 02 02 (ret 0)
+[  290.008663] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  290.009231] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  290.009750] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  290.010261] p3s_dp: W 10ab1010: 80010303 -> 90010303
+[  290.010774] p3s_dp: W 10ab1010: 90010303 -> 90020203
+[  290.011289] p3s_dp: W 10ab1010: 90020203 -> 90020205
+[  290.011792] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  290.012291] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  290.016664] p3s_dp: train: EQ #1 DPCD 202-207 = 77 77 81 00 22 22
+[  290.017220] p3s_dp: train:   lane0 CR=1 EQ=1 LOCK=1  sink wants swing=2 pre=0
+[  290.017729] p3s_dp: train:   lane1 CR=1 EQ=1 LOCK=1  sink wants swing=2 pre=0
+[  290.018236] p3s_dp: train:   lane2 CR=1 EQ=1 LOCK=1  sink wants swing=2 pre=0
+[  290.018739] p3s_dp: train:   lane3 CR=1 EQ=1 LOCK=1  sink wants swing=2 pre=0
+[  290.019238] p3s_dp: train:   interlane_align=1
+[  290.019742] p3s_dp: W 10ab3008: 00000000 -> 00000000
+[  290.020254] p3s_dp: W 10ab3000: 00000021 -> 00000001
+[  290.020777] p3s_dp: W 10ab3000: 00000001 -> 00000000
+[  290.021284] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  290.021789] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  290.022287] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  290.022781] p3s_dp: W 10ab1010: 90020205 -> 80020205
+[  290.023273] p3s_dp: W 10ab1010: 80020205 -> 80010205
+[  290.023771] p3s_dp: W 10ab1010: 80010205 -> 80010200
+[  290.024268] p3s_dp: W 10ab1030: ffffffff -> ffffff00
+[  290.024772] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  290.025281] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  290.028662] p3s_dp: DPCD W 102: 00 (ret 0)
+[  290.029241] p3s_dp: train: RESULT OK rate 0x0a lanes 4 sw_sel 0 status 77 77 81
+[  290.029775] p3s_dp: api link up: 0
+[  290.030305] p3s_dp: decon: DMA WILL READ 81c00000-81f83fff (1280x720, stride 1280 px)
+[  290.030863] p3s_dp: R 19f00100 (DECON0 owner ch0-7) ...
+[  290.031424] p3s_dp: R 19f00100 (DECON0 owner ch0-7) = 77777707
+[  290.031984] p3s_dp: R 19f00108 (DECON0 owner win0-7) ...
+[  290.032553] p3s_dp: R 19f00108 (DECON0 owner win0-7) = 77777077
+[  290.033132] p3s_dp: R 19f0010c (DECON0 owner win8-15) ...
+[  290.033720] p3s_dp: R 19f0010c (DECON0 owner win8-15) = 77777777
+[  290.034301] p3s_dp: R 19f30000 (DECON0 wincon) ...
+[  290.034885] p3s_dp: R 19f30000 (DECON0 wincon) = 00000000
+[  290.035474] p3s_dp: R 19f31000 (DECON0 wincon) ...
+[  290.036068] p3s_dp: R 19f31000 (DECON0 wincon) = 00000000
+[  290.036666] p3s_dp: R 19f32000 (DECON0 wincon) ...
+[  290.037265] p3s_dp: R 19f32000 (DECON0 wincon) = 00000011
+[  290.037859] p3s_dp: R 19f33000 (DECON0 wincon) ...
+[  290.038451] p3s_dp: R 19f33000 (DECON0 wincon) = 00000000
+[  290.039048] p3s_dp: R 19f34000 (DECON0 wincon) ...
+[  290.039645] p3s_dp: R 19f34000 (DECON0 wincon) = 00000000
+[  290.040243] p3s_dp: R 19f35000 (DECON0 wincon) ...
+[  290.040844] p3s_dp: R 19f35000 (DECON0 wincon) = 00000000
+[  290.041445] p3s_dp: R 19f36000 (DECON0 wincon) ...
+[  290.042053] p3s_dp: R 19f36000 (DECON0 wincon) = 00000000
+[  290.042649] p3s_dp: R 19f37000 (DECON0 wincon) ...
+[  290.043249] p3s_dp: R 19f37000 (DECON0 wincon) = 00000000
+[  290.043856] p3s_dp: R 19f38000 (DECON0 wincon) ...
+[  290.044449] p3s_dp: R 19f38000 (DECON0 wincon) = 00000000
+[  290.045049] p3s_dp: R 19f39000 (DECON0 wincon) ...
+[  290.045672] p3s_dp: R 19f39000 (DECON0 wincon) = 00000000
+[  290.046243] p3s_dp: R 19f3a000 (DECON0 wincon) ...
+[  290.046806] p3s_dp: R 19f3a000 (DECON0 wincon) = 00000000
+[  290.047369] p3s_dp: R 19f3b000 (DECON0 wincon) ...
+[  290.047930] p3s_dp: R 19f3b000 (DECON0 wincon) = 00000000
+[  290.048494] p3s_dp: R 19f3c000 (DECON0 wincon) ...
+[  290.049063] p3s_dp: R 19f3c000 (DECON0 wincon) = 00000000
+[  290.049651] p3s_dp: R 19f3d000 (DECON0 wincon) ...
+[  290.050181] p3s_dp: R 19f3d000 (DECON0 wincon) = 00000000
+[  290.050711] p3s_dp: R 19f3e000 (DECON0 wincon) ...
+[  290.051247] p3s_dp: R 19f3e000 (DECON0 wincon) = 00000000
+[  290.051767] p3s_dp: R 19f3f000 (DECON0 wincon) ...
+[  290.052292] p3s_dp: R 19f3f000 (DECON0 wincon) = 00000000
+[  290.052815] p3s_dp: R 19f02020 (DECON2 global_con before) ...
+[  290.053347] p3s_dp: R 19f02020 (DECON2 global_con before) = 00000020
+[  290.053869] p3s_dp: R 19f2c000 (DPIF_SEL2) ...
+[  290.054396] p3s_dp: R 19f2c000 (DPIF_SEL2) = 00000004
+[  290.054925] p3s_dp: W 19f2c000: 00000004 -> 00000002
+[  290.055462] p3s_dp: W 10ab5400: 00000010 -> 00000010
+[  290.055998] p3s_dp: W 10ab5450: 00001000 -> 00001000
+[  290.056536] p3s_dp: W 10ab5400: 00000010 -> 00000010
+[  290.057091] p3s_dp: W 10ab5418: 00000000 -> 00000465
+[  290.057676] p3s_dp: W 10ab5414: 00000000 -> 00000898
+[  290.058196] p3s_dp: W 10ab5430: 00000000 -> 00000438
+[  290.058719] p3s_dp: W 10ab5428: 00000000 -> 00000004
+[  290.059239] p3s_dp: W 10ab542c: 00000000 -> 00000024
+[  290.059754] p3s_dp: W 10ab5424: 00000000 -> 00000780
+[  290.060275] p3s_dp: W 10ab541c: 00000000 -> 00000058
+[  290.060800] p3s_dp: W 10ab5420: 00000000 -> 00000094
+[  290.061321] p3s_dp: W 10ab5044: 00000000 -> 00009105
+[  290.061839] p3s_dp: W 10ab5048: 00000000 -> 00041eb0
+[  290.062361] p3s_dp: W 10ab5000: 00000420 -> 00000c20
+[  290.062876] p3s_dp: W 10ab504c: 00000000 -> 00024414
+[  290.063388] p3s_dp: W 10ab5050: 00008000 -> 00041eb0
+[  290.063896] p3s_dp: bist: TU int 13 frac 200000000 thr 9
+[  290.064414] p3s_dp: W 10ab5104: 00000000 -> 00000001
+[  290.064945] p3s_dp: W 10ab508c: 00000001 -> 00000001
+[  290.065481] p3s_dp: W 10ab509c: 00000001 -> 00000001
+[  290.066006] p3s_dp: W 10ab5080: 00000000 -> 0000000d
+[  290.066530] p3s_dp: W 10ab5084: 00000000 -> 0bebc200
+[  290.067057] p3s_dp: W 10ab5088: 00000000 -> 00000009
+[  290.067585] p3s_dp: W 10ab5090: 00000000 -> 0000000d
+[  290.068101] p3s_dp: W 10ab5094: 00000000 -> 1f449c53
+[  290.068618] p3s_dp: W 10ab5098: 00000000 -> 00000009
+[  290.069145] p3s_dp: W 10ab5408: 00000000 -> 00000001
+[  290.069664] p3s_dp: W 10ab5000: 00000420 -> 00000420
+[  290.070173] p3s_dp: W 10ab2010: 00000000 -> 00000001
+[  290.070686] p3s_dp: W 10ab5404: 00000000 -> 00000001
+[  290.071200] p3s_dp: W 10ab001c: 00000001 -> 00000011
+[  290.071711] p3s_dp: decon: LH_PWR_ON status=1 after 0 us; VIDEO_CONTROL=00000010 BIST_CONTROL=00001000 (bits 9:8 and 3 must be 0)
+[  290.072781] p3s_dp: W 19f02020: 00000020 -> 00000020
+[  290.073331] p3s_dp: W 19f02050: 00000000 -> 80000000
+[  290.073867] p3s_dp: decon: DECON2 stopped
+[  290.074410] p3s_dp: W 19f02020: 00000020 -> 10000020
+[  290.074959] p3s_dp: W 19f02030: 00003070 -> 00003070
+[  290.075508] p3s_dp: W 19f0203c: 00000070 -> 00000070
+[  290.076064] p3s_dp: W 19f02200: 00000000 -> 00000008
+[  290.076611] p3s_dp: W 19f02210: 00000000 -> 00000111
+[  290.077162] p3s_dp: W 19f02220: 00000000 -> 04380780
+[  290.077707] p3s_dp: W 19f02290: 00000000 -> 04380780
+[  290.078243] p3s_dp: W 19f0229c: 00000000 -> 00000005
+[  290.078779] p3s_dp: W 19f02300: 00000000 -> 00000001
+[  290.079309] p3s_dp: W 19f02340: 00000004 -> 00000004
+[  290.079852] p3s_dp: W 19f02400: 00000111 -> 00000111
+[  290.080390] p3s_dp: W 19f02404: 00000000 -> 00000044
+[  290.080936] p3s_dp: W 19f02410: 10000000 -> 10000000
+[  290.081480] p3s_dp: W 19f02414: 10000000 -> 10000000
+[  290.082011] p3s_dp: W 19f02418: 10000000 -> 13000001
+[  290.082531] p3s_dp: W 19f0241c: 10000000 -> 10000000
+[  290.083051] p3s_dp: W 19f02420: 10000000 -> 10000000
+[  290.083571] p3s_dp: W 19f02424: 10000000 -> 10000000
+[  290.084069] p3s_dp: W 19f02428: 10000000 -> 10000000
+[  290.084562] p3s_dp: W 19f0242c: 10000000 -> 13000001
+[  290.085056] p3s_dp: W 19f02430: 10000000 -> 10000000
+[  290.085531] p3s_dp: W 19f02434: 10000000 -> 10000000
+[  290.085993] p3s_dp: W 19f02438: 10000000 -> 10000000
+[  290.086450] p3s_dp: W 19f0243c: 10000000 -> 10000000
+[  290.086903] p3s_dp: W 19f02440: 10000000 -> 10000000
+[  290.087347] p3s_dp: W 19f02444: 10000000 -> 10000000
+[  290.087793] p3s_dp: W 19f02448: 10000000 -> 10000000
+[  290.088230] p3s_dp: W 19f0244c: 10000000 -> 10000000
+[  290.088673] p3s_dp: W 19f02450: 00000000 -> 00130010
+[  290.089109] p3s_dp: W 19f02470: 00000000 -> 00130000
+[  290.089538] p3s_dp: W 19f024b0: 10100000 -> 10100000
+[  290.089972] p3s_dp: W 19f024b4: 00000000 -> 00000013
+[  290.090406] p3s_dp: W 19f024d0: 10101010 -> 101f1010
+[  290.090839] p3s_dp: W 19f024d4: 00001010 -> 00001010
+[  290.091271] p3s_dp: W 19f024f0: 10000000 -> 10000000
+[  290.091699] p3s_dp: W 19f024f4: 00000101 -> 00000110
+[  290.092132] p3s_dp: W 19f024f8: 10000000 -> 10000000
+[  290.092566] p3s_dp: W 19f024fc: 00000100 -> 00000100
+[  290.093008] p3s_dp: W 19f02500: 10000000 -> 10000000
+[  290.093446] p3s_dp: W 19f02504: 00000100 -> 00000100
+[  290.093871] p3s_dp: W 19f02510: 10000000 -> 10000000
+[  290.094296] p3s_dp: W 19f02520: 00000000 -> 00010001
+[  290.094728] p3s_dp: W 19f02524: 00000000 -> 00000010
+[  290.095161] p3s_dp: W 19f02640: 00000000 -> 00000033
+[  290.095590] p3s_dp: W 19f02650: 00000000 -> 001993f0
+[  290.096016] p3s_dp: W 19f02020: 00000020 -> 00000020
+[  290.096443] p3s_dp: W 19f02030: 00003070 -> 00003070
+[  290.096881] p3s_dp: W 19f02224: 00000000 -> 00ff0000
+[  290.097317] p3s_dp: W 19f02228: 00000000 -> 00000000
+[  290.097742] p3s_dp: R 19f50000 (DECON2 wincon) ...
+[  290.098173] p3s_dp: R 19f50000 (DECON2 wincon) = 00000000
+[  290.098599] p3s_dp: R 19f51000 (DECON2 wincon) ...
+[  290.099022] p3s_dp: R 19f51000 (DECON2 wincon) = 00000000
+[  290.099447] p3s_dp: R 19f52000 (DECON2 wincon) ...
+[  290.099876] p3s_dp: R 19f52000 (DECON2 wincon) = 00000000
+[  290.100307] p3s_dp: R 19f53000 (DECON2 wincon) ...
+[  290.100747] p3s_dp: R 19f53000 (DECON2 wincon) = 00000000
+[  290.101186] p3s_dp: R 19f54000 (DECON2 wincon) ...
+[  290.101618] p3s_dp: R 19f54000 (DECON2 wincon) = 00000000
+[  290.102042] p3s_dp: R 19f55000 (DECON2 wincon) ...
+[  290.102468] p3s_dp: R 19f55000 (DECON2 wincon) = 00000000
+[  290.102879] p3s_dp: R 19f56000 (DECON2 wincon) ...
+[  290.103293] p3s_dp: R 19f56000 (DECON2 wincon) = 00000000
+[  290.103706] p3s_dp: R 19f57000 (DECON2 wincon) ...
+[  290.104119] p3s_dp: R 19f57000 (DECON2 wincon) = 00000000
+[  290.104534] p3s_dp: R 19f58000 (DECON2 wincon) ...
+[  290.104960] p3s_dp: R 19f58000 (DECON2 wincon) = 00000000
+[  290.105379] p3s_dp: R 19f59000 (DECON2 wincon) ...
+[  290.105797] p3s_dp: R 19f59000 (DECON2 wincon) = 00000000
+[  290.106215] p3s_dp: R 19f5a000 (DECON2 wincon) ...
+[  290.106636] p3s_dp: R 19f5a000 (DECON2 wincon) = 00000000
+[  290.107059] p3s_dp: R 19f5b000 (DECON2 wincon) ...
+[  290.107477] p3s_dp: R 19f5b000 (DECON2 wincon) = 00000000
+[  290.107897] p3s_dp: R 19f5c000 (DECON2 wincon) ...
+[  290.108320] p3s_dp: R 19f5c000 (DECON2 wincon) = 00000000
+[  290.108757] p3s_dp: R 19f5d000 (DECON2 wincon) ...
+[  290.109193] p3s_dp: R 19f5d000 (DECON2 wincon) = 00000000
+[  290.109622] p3s_dp: R 19f5e000 (DECON2 wincon) ...
+[  290.110055] p3s_dp: R 19f5e000 (DECON2 wincon) = 00000000
+[  290.110489] p3s_dp: R 19f5f000 (DECON2 wincon) ...
+[  290.110914] p3s_dp: R 19f5f000 (DECON2 wincon) = 00000000
+[  290.111339] p3s_dp: W 19f02070: 00000000 -> 00003010
+[  290.111756] p3s_dp: W 19f02074: 00000000 -> 01000030
+[  290.112169] p3s_dp: R 19f10004 (window func_con_0) ...
+[  290.112597] p3s_dp: R 19f10004 (window func_con_0) = 00000000
+[  290.113034] p3s_dp: R 19cb2000 (dma enable) ...
+[  290.113475] p3s_dp: R 19cb2000 (dma enable) = 40000000
+[  290.113915] p3s_dp: R 19cd2004 (dpp swrst) ...
+[  290.114356] p3s_dp: R 19cd2004 (dpp swrst) = 00000000
+[  290.114801] p3s_dp: W 19cb2000: 40000000 -> 40000100
+[  290.115247] p3s_dp: W 19cd2004: 00000000 -> 00000001
+[  290.115701] p3s_dp: W 19cb2000: 40000000 -> 40000004
+[  290.116140] p3s_dp: W 19cb2008: 00400000 -> ff400400
+[  290.116572] p3s_dp: W 19cb2010: 00000000 -> 02d00500
+[  290.117022] p3s_dp: W 19cb2014: 00000000 -> 00000000
+[  290.117453] p3s_dp: W 19cb2018: 00000000 -> 02d00500
+[  290.117875] p3s_dp: W 19cb2040: 00000000 -> 81c00000
+[  290.118288] p3s_dp: W 19cb2044: 00000000 -> 81c00000
+[  290.118690] p3s_dp: W 19cb2070: fffffffe -> 00143bb1
+[  290.119089] p3s_dp: W 19cb2100: fffffffe -> 0407e411
+[  290.119479] p3s_dp: W 19cb2110: 00003333 -> 00003333
+[  290.119874] p3s_dp: W 19cb2130: 44444444 -> 44444444
+[  290.120270] p3s_dp: W 19cb2134: 44444444 -> 44444444
+[  290.120675] p3s_dp: W 19cb2184: 00000020 -> 00000020
+[  290.121072] p3s_dp: W 19cb2200: 00000001 -> 00000001
+[  290.121470] p3s_dp: W 19cb2204: 00000001 -> 00000001
+[  290.121865] p3s_dp: W 19cb2400: 00000000 -> 40000000
+[  290.122264] p3s_dp: W 19cb2408: 00000000 -> ff400400
+[  290.122663] p3s_dp: W 19cb2410: 00000000 -> 02d00500
+[  290.123065] p3s_dp: W 19cb2414: 00000000 -> 00000000
+[  290.123465] p3s_dp: W 19cb2418: 00000000 -> 02d00500
+[  290.123863] p3s_dp: W 19cb2440: 00000000 -> 81c00000
+[  290.124258] p3s_dp: W 19cb2444: 00000000 -> 81c00000
+[  290.124663] p3s_dp: W 19cb2470: 00000000 -> 00143bb1
+[  290.125067] p3s_dp: W 19cb2500: 00000000 -> 0407e411
+[  290.125464] p3s_dp: W 19cb2510: 00000000 -> 00003333
+[  290.125864] p3s_dp: W 19cb2530: 00000000 -> 44444444
+[  290.126267] p3s_dp: W 19cb2534: 00000000 -> 44444444
+[  290.126675] p3s_dp: W 19cb2584: 00000000 -> 00000020
+[  290.127084] p3s_dp: W 19cb2600: 00000000 -> 00000001
+[  290.127492] p3s_dp: W 19cd2010: 00000000 -> 00000001
+[  290.127903] p3s_dp: W 19cd2020: 00000000 -> 00000001
+[  290.128313] p3s_dp: W 19cd2034: 00000001 -> 00000001
+[  290.128737] p3s_dp: W 19cd2038: 00000000 -> 00000080
+[  290.129159] p3s_dp: W 19cd203c: 00000000 -> 02d00500
+[  290.129572] p3s_dp: W 19cd2138: 00000000 -> 00000080
+[  290.129992] p3s_dp: W 19cd213c: 00000000 -> 02d00500
+[  290.130412] p3s_dp: W 19f10000: 00000001 -> 00000001
+[  290.130829] p3s_dp: W 19f10004: 00000000 -> 00ff0d02
+[  290.131251] p3s_dp: W 19f10008: 00000000 -> 060b060b
+[  290.131679] p3s_dp: W 19f1000c: 00000000 -> 00b40140
+[  290.132103] p3s_dp: W 19f10010: 00000000 -> 0383063f
+[  290.132526] p3s_dp: W 19f50000: 00000000 -> 00000021
+[  290.132962] p3s_dp: W 19cb2004: 00001ff6 -> 07fb0001
+[  290.133393] p3s_dp: W 19f02050: 00000000 -> 00000001
+[  290.133822] p3s_dp: W 19f02020: 00000020 -> 00000023
+[  290.134247] p3s_dp: W 19f02050: 00000000 -> 80000000
+[  290.240990] p3s_dp: R 19f02020 (DECON2 global_con) ...
+[  290.242373] p3s_dp: R 19f02020 (DECON2 global_con) = 00000013
+[  290.243725] p3s_dp: R 19f02050 (DECON2 shd_req) ...
+[  290.245896] p3s_dp: R 19f02050 (DECON2 shd_req) = 00000000
+[  290.247248] p3s_dp: decon: DECON2 RUN=1
+[  290.248268] p3s_dp: R 19f02004 (DECON2 frame count) ...
+[  290.249341] p3s_dp: R 19f02004 (DECON2 frame count) = 00000007
+[  290.250385] p3s_dp: R 19f022b0 (DECON2 outfifo level) ...
+[  290.251433] p3s_dp: R 19f022b0 (DECON2 outfifo level) = 00000c04
+[  290.252482] p3s_dp: R 19f02070 (DECON2 int pend) ...
+[  290.253574] p3s_dp: R 19f02070 (DECON2 int pend) = 00000000
+[  290.254637] p3s_dp: R 19f02074 (DECON2 int pend extra) ...
+[  290.255690] p3s_dp: R 19f02074 (DECON2 int pend extra) = 00000000
+[  290.256775] p3s_dp: R 19f02200 (DECON2 data path) ...
+[  290.257839] p3s_dp: R 19f02200 (DECON2 data path) = 00000008
+[  290.258898] p3s_dp: R 10ab5020 (sst1 int mon) ...
+[  290.259965] p3s_dp: R 10ab5020 (sst1 int mon) = 00000000
+[  290.261102] p3s_dp: R 10ab5024 (sst1 int0) ...
+[  290.262671] p3s_dp: R 10ab5024 (sst1 int0) = 00000080
+[  290.264232] p3s_dp: decon: sst1 int0: vsync
+[  290.266259] p3s_dp: W 10ab5024: 00000080 -> 00000080
+[  290.266744] p3s_dp: R 10ab5028 (sst1 int1) ...
+[  290.267218] p3s_dp: R 10ab5028 (sst1 int1) = 00000000
+[  290.267683] p3s_dp: R 10ab5054 (sst1 mvid mon) ...
+[  290.268158] p3s_dp: R 10ab5054 (sst1 mvid mon) = 00000000
+[  290.268624] p3s_dp: R 19f50000 (DECON2 wincon) ...
+[  290.269114] p3s_dp: R 19f50000 (DECON2 wincon) = 00000021
+[  290.269598] p3s_dp: R 19cb2008 (dma in_ctrl_0) ...
+[  290.270096] p3s_dp: R 19cb2008 (dma in_ctrl_0) = ff400400
+[  290.270592] p3s_dp: R 19cb2010 (dma src_size) ...
+[  290.271086] p3s_dp: R 19cb2010 (dma src_size) = 02d00500
+[  290.271575] p3s_dp: R 19cb2410 (dma+0x400 src_size) ...
+[  290.272068] p3s_dp: R 19cb2410 (dma+0x400 src_size) = 02d00500
+[  290.272555] p3s_dp: R 19cb2040 (dma base) ...
+[  290.273059] p3s_dp: R 19cb2040 (dma base) = 81c00000
+[  290.273564] p3s_dp: R 19cb2440 (dma+0x400 base) ...
+[  290.274073] p3s_dp: R 19cb2440 (dma+0x400 base) = 81c00000
+[  290.274580] p3s_dp: R 19cd203c (dpp img_size) ...
+[  290.275088] p3s_dp: R 19cd203c (dpp img_size) = 02d00500
+[  290.275601] p3s_dp: R 19cb2004 (dma irq) ...
+[  290.276116] p3s_dp: R 19cb2004 (dma irq) = 00010001
+[  290.276625] p3s_dp: decon: dma irq: frame done
+[  290.277139] p3s_dp: W 19cb2004: 00010001 -> 00010001
+[  290.277663] p3s_dp: R 19cb2740 (dma cfg err) ...
+[  290.278185] p3s_dp: R 19cb2740 (dma cfg err) = 00000000
+[  290.278709] p3s_dp: W 10ab1008: 00000000 -> 00000001
+[  290.279234] p3s_dp: W 10ab1014: 0000017f -> 0000017f
+[  290.279754] p3s_dp: W 10ab1000: 00003302 -> 00003302
+[  290.280271] p3s_dp: W 10ab1010: 80010200 -> 90010200
+[  290.280799] p3s_dp: W 10ab1010: 90010200 -> 90020000
+[  290.281319] p3s_dp: W 10ab1010: 90020000 -> 90020005
+[  290.281821] p3s_dp: W 10ab100c: 00000000 -> 00000000
+[  290.282325] p3s_dp: W 10ab1004: 00000000 -> 00000001
+[  290.284662] p3s_dp: decon: sink DPCD 200-205 = 41 00 77 77 01 01 (stream in sync: 1)
+[  290.285343] p3s_dp: decon: running, 148500 kHz, kms buffer
+[  290.285890] p3s_dp: api scanout start: 0
+[  305.715837] p3s_dp: W 19f02020: 00000013 -> 00000010
+[  305.716422] p3s_dp: W 19f02050: 00000000 -> 80000000
+[  305.720177] p3s_dp: decon: DECON2 stopped
+[  305.721348] p3s_dp: W 10ab5404: 00000001 -> 00000000
+[  305.748492] p3s_dp: W 10ab2010: 00000001 -> 00000000
+[  305.749710] p3s_dp: W 10ab001c: 00000031 -> 00000021
+[  305.750905] p3s_dp: decon: stream stopped
+[  305.752101] p3s_dp: W 19cb2004: 00110001 -> 00001ff6
+[  305.756393] p3s_dp: W 19f50000: 00000021 -> 00000000
+[  305.757327] p3s_dp: W 19f10010: 0383063f -> 00000000
+[  305.758237] p3s_dp: W 19f1000c: 00b40140 -> 00000000
+[  305.759144] p3s_dp: W 19f10008: 060b060b -> 00000000
+[  305.760049] p3s_dp: W 19f10004: 00ff0d02 -> 00000000
+[  305.761297] p3s_dp: W 19f10000: 00000001 -> 00000001
+[  305.762142] p3s_dp: W 19cd213c: 02d00500 -> 00000000
+[  305.762981] p3s_dp: W 19cd2138: 00000080 -> 00000000
+[  305.763821] p3s_dp: W 19cd203c: 02d00500 -> 00000000
+[  305.765385] p3s_dp: W 19cd2038: 00000080 -> 00000000
+[  305.766179] p3s_dp: W 19cd2034: 00000001 -> 00000001
+[  305.766967] p3s_dp: W 19cd2020: 00000001 -> 00000000
+[  305.767749] p3s_dp: W 19cd2010: 00000001 -> 00000000
+[  305.768891] p3s_dp: W 19cb2600: 00000001 -> 00000000
+[  305.769626] p3s_dp: W 19cb2584: 00000020 -> 00000000
+[  305.770365] p3s_dp: W 19cb2534: 44444444 -> 00000000
+[  305.771102] p3s_dp: W 19cb2530: 44444444 -> 00000000
+[  305.771834] p3s_dp: W 19cb2510: 00003333 -> 00000000
+[  305.772579] p3s_dp: W 19cb2500: 0407e411 -> 00000000
+[  305.773325] p3s_dp: W 19cb2470: 00143bb1 -> 00000000
+[  305.774064] p3s_dp: W 19cb2444: 81c00000 -> 00000000
+[  305.774806] p3s_dp: W 19cb2440: 81c00000 -> 00000000
+[  305.775547] p3s_dp: W 19cb2418: 02d00500 -> 00000000
+[  305.776626] p3s_dp: W 19cb2414: 00000000 -> 00000000
+[  305.777327] p3s_dp: W 19cb2410: 02d00500 -> 00000000
+[  305.778022] p3s_dp: W 19cb2408: ff400400 -> 00000000
+[  305.778710] p3s_dp: W 19cb2400: 40000000 -> 00000000
+[  305.779391] p3s_dp: W 19cb2204: 00000001 -> 00000001
+[  305.780070] p3s_dp: W 19cb2200: 00000001 -> 00000001
+[  305.781094] p3s_dp: W 19cb2184: 00000020 -> 00000020
+[  305.781745] p3s_dp: W 19cb2134: 44444444 -> 44444444
+[  305.782393] p3s_dp: W 19cb2130: 44444444 -> 44444444
+[  305.783037] p3s_dp: W 19cb2110: 00003333 -> 00003333
+[  305.783681] p3s_dp: W 19cb2100: 0407e411 -> fffffffe
+[  305.784666] p3s_dp: W 19cb2070: 00143bb1 -> fffffffe
+[  305.785290] p3s_dp: W 19cb2044: 81c00000 -> 00000000
+[  305.785905] p3s_dp: W 19cb2040: 81c00000 -> 00000000
+[  305.786514] p3s_dp: W 19cb2018: 02d00500 -> 00000000
+[  305.787118] p3s_dp: W 19cb2014: 00000000 -> 00000000
+[  305.787716] p3s_dp: W 19cb2010: 02d00500 -> 00000000
+[  305.788314] p3s_dp: W 19cb2008: ff400400 -> 00400000
+[  305.788907] p3s_dp: W 19cb2000: 40000000 -> 40000000
+[  305.789495] p3s_dp: W 19f02228: 00000000 -> 00000000
+[  305.790077] p3s_dp: W 19f02224: 00ff0000 -> 00000000
+[  305.790654] p3s_dp: W 19f02020: 00000020 -> 00000020
+[  305.791227] p3s_dp: W 19f02650: 00000000 -> 00000000
+[  305.791794] p3s_dp: W 19f02640: 00000000 -> 00000000
+[  305.793103] p3s_dp: W 19f02524: 00000000 -> 00000000
+[  305.793648] p3s_dp: W 19f02520: 00000000 -> 00000000
+[  305.794182] p3s_dp: W 19f02510: 10000000 -> 10000000
+[  305.794709] p3s_dp: W 19f02504: 00000100 -> 00000100
+[  305.795230] p3s_dp: W 19f02500: 10000000 -> 10000000
+[  305.795748] p3s_dp: W 19f024fc: 00000100 -> 00000100
+[  305.797106] p3s_dp: W 19f024f8: 10000000 -> 10000000
+[  305.797607] p3s_dp: W 19f024f4: 00000101 -> 00000101
+[  305.798097] p3s_dp: W 19f024f0: 10000000 -> 10000000
+[  305.798579] p3s_dp: W 19f024d4: 00001010 -> 00001010
+[  305.799058] p3s_dp: W 19f024d0: 10101010 -> 10101010
+[  305.799534] p3s_dp: W 19f024b4: 00000000 -> 00000000
+[  305.800010] p3s_dp: W 19f024b0: 10100000 -> 10100000
+[  305.801126] p3s_dp: W 19f02470: 00000000 -> 00000000
+[  305.801588] p3s_dp: W 19f02450: 00000000 -> 00000000
+[  305.802042] p3s_dp: W 19f0244c: 10000000 -> 10000000
+[  305.802488] p3s_dp: W 19f02448: 10000000 -> 10000000
+[  305.802927] p3s_dp: W 19f02444: 10000000 -> 10000000
+[  305.803364] p3s_dp: W 19f02440: 10000000 -> 10000000
+[  305.803796] p3s_dp: W 19f0243c: 10000000 -> 10000000
+[  305.804626] p3s_dp: W 19f02438: 10000000 -> 10000000
+[  305.805052] p3s_dp: W 19f02434: 10000000 -> 10000000
+[  305.805461] p3s_dp: W 19f02430: 10000000 -> 10000000
+[  305.805868] p3s_dp: W 19f0242c: 10000000 -> 10000000
+[  305.806271] p3s_dp: W 19f02428: 10000000 -> 10000000
+[  305.806674] p3s_dp: W 19f02424: 10000000 -> 10000000
+[  305.807068] p3s_dp: W 19f02420: 10000000 -> 10000000
+[  305.807457] p3s_dp: W 19f0241c: 10000000 -> 10000000
+[  305.807843] p3s_dp: W 19f02418: 10000000 -> 10000000
+[  305.808233] p3s_dp: W 19f02414: 10000000 -> 10000000
+[  305.808618] p3s_dp: W 19f02410: 10000000 -> 10000000
+[  305.808991] p3s_dp: W 19f02404: 00000000 -> 00000000
+[  305.809358] p3s_dp: W 19f02400: 00000111 -> 00000111
+[  305.809725] p3s_dp: W 19f02340: 00000004 -> 00000004
+[  305.810088] p3s_dp: W 19f02300: 00000001 -> 00000000
+[  305.810453] p3s_dp: W 19f0229c: 00000005 -> 00000000
+[  305.810813] p3s_dp: W 19f02290: 04380780 -> 00000000
+[  305.811172] p3s_dp: W 19f02220: 04380780 -> 00000000
+[  305.811532] p3s_dp: W 19f02210: 00000111 -> 00000000
+[  305.811891] p3s_dp: W 19f02200: 00000008 -> 00000000
+[  305.812255] p3s_dp: W 19f0203c: 00000070 -> 00000070
+[  305.812618] p3s_dp: W 19f02030: 00003070 -> 00003070
+[  305.812968] p3s_dp: W 10ab001c: 00000001 -> 00000001
+[  305.813310] p3s_dp: W 10ab5404: 00000000 -> 00000000
+[  305.813646] p3s_dp: W 10ab2010: 00000000 -> 00000000
+[  305.813975] p3s_dp: W 10ab5000: 00000420 -> 00000420
+[  305.814303] p3s_dp: W 10ab5408: 00000001 -> 00000000
+[  305.814627] p3s_dp: W 10ab5098: 00000009 -> 00000000
+[  305.814946] p3s_dp: W 10ab5094: 1f449c53 -> 00000000
+[  305.815267] p3s_dp: W 10ab5090: 0000000d -> 00000000
+[  305.815586] p3s_dp: W 10ab5088: 00000009 -> 00000000
+[  305.815901] p3s_dp: W 10ab5084: 0bebc200 -> 00000000
+[  305.816219] p3s_dp: W 10ab5080: 0000000d -> 00000000
+[  305.816534] p3s_dp: W 10ab509c: 00000001 -> 00000001
+[  305.816843] p3s_dp: W 10ab508c: 00000001 -> 00000001
+[  305.817151] p3s_dp: W 10ab5104: 00000001 -> 00000000
+[  305.817458] p3s_dp: W 10ab5050: 00041eb0 -> 00008000
+[  305.817764] p3s_dp: W 10ab504c: 00024414 -> 00000000
+[  305.818070] p3s_dp: W 10ab5000: 00000420 -> 00000420
+[  305.818377] p3s_dp: W 10ab5048: 00041eb0 -> 00000000
+[  305.818683] p3s_dp: W 10ab5044: 00009105 -> 00000000
+[  305.818988] p3s_dp: W 10ab5420: 00000094 -> 00000000
+[  305.819294] p3s_dp: W 10ab541c: 00000058 -> 00000000
+[  305.819600] p3s_dp: W 10ab5424: 00000780 -> 00000000
+[  305.819907] p3s_dp: W 10ab542c: 00000024 -> 00000000
+[  305.820221] p3s_dp: W 10ab5428: 00000004 -> 00000000
+[  305.820532] p3s_dp: W 10ab5430: 00000438 -> 00000000
+[  305.820839] p3s_dp: W 10ab5414: 00000898 -> 00000000
+[  305.821145] p3s_dp: W 10ab5418: 00000465 -> 00000000
+[  305.821451] p3s_dp: W 10ab5400: 00000010 -> 00000010
+[  305.821756] p3s_dp: W 10ab5450: 00001000 -> 00001000
+[  305.822061] p3s_dp: W 10ab5400: 00000010 -> 00000010
+[  305.822368] p3s_dp: W 19f2c000: 00000002 -> 00000004
+[  305.822672] p3s_dp: restore: 121 register writes undone
+[  305.822984] p3s_dp: api scanout stop: 0
+Connection to 192.0.2.187 closed by remote host.
