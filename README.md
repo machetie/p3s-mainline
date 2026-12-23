@@ -51,4 +51,4 @@ come from.
 
 ## Licence
 
-See [LICENSE](LICENSE). Kernel modules and patches are GPL-2.0-only.
+See [LICENSE](LICENSE). Kernel modules and patches are GPL-2.0-only; documentation and notes are CC-BY-4.0.

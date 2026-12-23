@@ -15,4 +15,7 @@ Third-party material keeps its own licence and copyright, for example:
 - staging/desktop/config.kdl: based on the niri default configuration
   (see the niri project for its licence).
 
-No licence is granted here yet for the documentation and notes.
+Documentation and notes (README.md, HARDWARE.md, plans/, research/,
+orchestration/, the *.md files elsewhere, and the saved logs under dp/results/)
+are licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0).
+The licence text is in LICENSES/CC-BY-4.0.
