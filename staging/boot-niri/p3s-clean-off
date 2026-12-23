@@ -1,0 +1,18 @@
+#!/bin/sh
+# Runs during a clean power-off only (p3s-clean-off.service). Clears the boot
+# guards, so switching off within two minutes of a start does not give a
+# console boot or skip deep idle next time. A hang, crash, watchdog reset or
+# reboot never gets here and leaves them. Neither does an overheating
+# shutdown clear them: the kernel runs that as an ordinary power-off, but
+# logs it first. panel-kms.trying is left alone on purpose.
+D=${P3S_STATE:-/var/lib/p3s}
+log=$(dmesg) || { echo "p3s-clean-off: no kernel log, guards kept"; exit 0; }
+if printf '%s\n' "$log" | grep -qE 'HARDWARE PROTECTION|critical temperature reached'; then
+	echo "p3s-clean-off: thermal shutdown, guards kept"
+	exit 0
+fi
+for m in niri-boot idle; do
+	[ -e "$D/$m.trying" ] && rm -f "$D/$m.trying" && echo "p3s-clean-off: cleared $m.trying"
+done
+sync
+exit 0

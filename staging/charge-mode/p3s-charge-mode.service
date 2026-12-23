@@ -1,0 +1,13 @@
+[Unit]
+Description=p3s charging mode (battery screen after a cable start)
+Before=p3s-niri-pre.service
+After=systemd-user-sessions.service p3s-gpu-init.service
+Conflicts=getty@tty1.service
+ConditionPathExists=!/etc/p3s-no-charge-mode
+
+[Service]
+Type=oneshot
+TimeoutStartSec=infinity
+ExecStart=/usr/local/bin/p3s-charge-mode
+StandardOutput=journal
+StandardError=journal

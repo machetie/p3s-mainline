@@ -1,0 +1,15 @@
+# /etc/systemd/system/p3s-clean-off.service
+# Pulled in by poweroff.target only; after the sessions stop, before unmounting.
+[Unit]
+Description=p3s: clear the boot guards on a clean power-off
+DefaultDependencies=no
+After=denial-p3s.service niri-p3s.service p3s-niri-pre.service p3s-idle.service p3s-charge-mode.service
+Before=umount.target systemd-poweroff.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=10
+ExecStart=/usr/local/bin/p3s-clean-off
+
+[Install]
+WantedBy=poweroff.target
