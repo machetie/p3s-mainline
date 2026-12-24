@@ -1,0 +1,97 @@
+#!/bin/sh
+# Runs before niri at boot (p3s-niri-pre.service, required by niri-p3s.service).
+# Not part of the niri unit itself: every command of that unit opens a login
+# session on tty1, and a second one makes niri's own session fail.
+# Exit 0: start niri. Exit 1: skip it this boot (the console getty stays).
+M=/var/lib/p3s/niri-boot.trying
+# Boot animation: bring the text console back (it leaves a session's VT alone).
+splash_text() {
+	p=$(cat /run/p3s-splash.pid 2>/dev/null) && [ "$p" -gt 1 ] 2>/dev/null &&
+		[ "$(cat "/proc/$p/comm" 2>/dev/null)" = p3s-splash ] && kill -USR1 "$p" 2>/dev/null
+	return 0
+}
+skip() { splash_text; echo "p3s-niri: $1"; systemd-run --quiet --on-active=5 systemctl start getty@tty1.service; exit 1; }
+[ -e /etc/p3s-no-niri ] && skip "/etc/p3s-no-niri exists, not starting"
+if [ -e "$M" ]; then
+	# The last boot started niri and never lived long enough to clear the
+	# marker (hang, watchdog reset, thermal shutdown). Give a console boot.
+	rm -f "$M"
+	skip "previous start did not survive, console this boot"
+fi
+mkdir -p /var/lib/p3s && : >"$M" && sync
+# Still up in two minutes: the start survived, clear the marker.
+systemd-run --quiet --on-active=120 /usr/bin/rm -f "$M"
+# Let the frame interrupt stop soon after the last flip (default 5 s keeps it on at idle).
+[ -w /sys/module/drm/parameters/vblankoffdelay ] && echo 100 >/sys/module/drm/parameters/vblankoffdelay
+# Panel KMS, opt-in: with /etc/p3s/panel-kms present, p3s_dpkms takes the phone
+# panel over from simpledrm (panel=1). Any failure ends on the old path:
+# - insmod fails before the takeover: simpledrm is still there, load as before;
+# - it fails after the takeover (no display driver left): reboot;
+# - a hang or a reboot within two minutes leaves $T, and the next boot that gets
+#   here renames the switch to panel-kms.failed.
+# Re-enable after a fix:  mv /etc/p3s/panel-kms.failed /etc/p3s/panel-kms
+F=/etc/p3s/panel-kms
+T=/var/lib/p3s/panel-kms.trying
+N=/root/dp/panel-kms
+D=/root/dp/current
+drm_loaded() { lsmod | grep -q "^$1 "; }
+dsi() { for c in /sys/class/drm/card*-DSI-1; do [ -e "$c" ] && return 0; done; return 1; }
+kms_dsi() {
+	for c in /sys/class/drm/card*-DSI-1; do
+		[ "$(basename "$(readlink -f "${c%-DSI-1}/device/driver")")" = p3s-dpkms ] && return 0
+	done
+	return 1
+}
+panel_kms() {
+	(cd "$N" && sha256sum -c --quiet SHA256SUMS) || { echo "p3s-niri: $N: checksum failed"; return 1; }
+	if drm_loaded p3s_dpkms; then kms_dsi; return; fi
+	# the gate wants simpledrm up and the panel awake (TE running)
+	for i in 1 2 3 4 5 6 7 8 9 10; do
+		dsi && [ -e /sys/class/backlight/s6e3had-backlight ] && break
+		sleep 1
+	done
+	echo 0 >/sys/class/backlight/s6e3had-backlight/bl_power
+	: >"$T" && sync || return 1
+	P=$N/params
+	[ -f "$P" ] || P=$D/params
+	drm_loaded p3s_dp || insmod "$N/p3s_dp.ko" async_probe sbu_sel=0 vid_late=1 $(cat "$P" 2>/dev/null) || return 1
+	# params-dpkms may override, e.g. fbdev=0
+	insmod "$N/p3s_dpkms.ko" async_probe panel=1 backend=decon2 fbdev=1 $(cat "$N/params-dpkms" 2>/dev/null) && kms_dsi
+}
+if [ -e "$F" ] && [ -e "$T" ]; then
+	echo "p3s-niri: panel KMS did not survive last time, switched off"
+	mv -f "$F" "$F.failed"
+	rm -f "$T"
+	sync
+fi
+if [ -e "$F" ]; then
+	if panel_kms; then
+		systemd-run --quiet --on-active=120 /usr/bin/rm -f "$T"
+		exit 0
+	fi
+	if ! dsi; then
+		echo "p3s-niri: panel KMS failed after the takeover, rebooting to the old path"
+		# $T stays and switches panel KMS off; not a failed niri start
+		rm -f "$M"
+		sync
+		splash_text
+		systemctl --no-block reboot
+		exit 1
+	fi
+	echo "p3s-niri: panel KMS did not load, using simpledrm"
+	rm -f "$T"
+	# the old modules below, not a new p3s_dpkms left loaded
+	drm_loaded p3s_dpkms && rmmod p3s_dpkms
+fi
+# External display modules for the running kernel: best effort.
+# async_probe: without it insmod also waits for every asynchronous probe in the
+# system (cs40l25 loading its firmware over I2C: about 0.7 s of boot).
+if [ -f "$D/p3s_dp.ko" ] && [ -f "$D/p3s_dpkms.ko" ]; then
+	lsmod | grep -q '^p3s_dp ' || insmod "$D/p3s_dp.ko" async_probe sbu_sel=0 vid_late=1 $(cat "$D/params" 2>/dev/null) ||
+		echo "p3s-niri: p3s_dp did not load, phone screen only"
+	if lsmod | grep -q '^p3s_dp '; then
+		lsmod | grep -q '^p3s_dpkms ' || insmod "$D/p3s_dpkms.ko" async_probe backend=decon2 ||
+			echo "p3s-niri: p3s_dpkms did not load, phone screen only"
+	fi
+fi
+exit 0

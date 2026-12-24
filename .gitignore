@@ -19,6 +19,7 @@ authorized_keys
 /out/
 /build/
 /src/
+/staging/boot-splash/build/
 build.log
 *.o
 *.ko

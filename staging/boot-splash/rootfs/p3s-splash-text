@@ -1,0 +1,5 @@
+#!/bin/sh
+# Bring the text console back if the boot animation is still running.
+p=$(cat /run/p3s-splash.pid 2>/dev/null) && [ "$p" -gt 1 ] 2>/dev/null &&
+	[ "$(cat "/proc/$p/comm" 2>/dev/null)" = p3s-splash ] && kill -USR1 "$p" 2>/dev/null
+exit 0

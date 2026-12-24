@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+"""Battery screen for a cable-start boot after a power-off (p3s).
+
+Holds before the desktop session: power key continues, unplugging powers off.
+Every error restores the screen and exits 0, so the normal boot goes on.
+"""
+
+import argparse
+import fcntl
+import os
+import re
+import select
+import signal
+import struct
+import subprocess
+import sys
+import time
+import traceback
+
+EV_KEY, EV_ABS, KEY_POWER = 1, 3, 116
+EVENT = struct.Struct("llHHi")          # struct input_event
+EVIOCGRAB = 0x40044590
+KDSETMODE, KD_TEXT, KD_GRAPHICS = 0x4B3A, 0, 1
+
+HINT = "Unplug: off / Power: start"
+
+
+def log(msg):
+    print("p3s-charge-mode: " + msg, flush=True)
+
+
+class Stop(Exception):
+    """SIGTERM or SIGINT."""
+
+
+def _on_signal(signum, frame):
+    raise Stop(signal.Signals(signum).name)
+
+
+def install_signals():
+    signal.signal(signal.SIGTERM, _on_signal)
+    signal.signal(signal.SIGINT, _on_signal)
+
+
+def ignore_signals():
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+
+
+def run_command(argv):
+    return subprocess.run(argv, check=True, capture_output=True, text=True,
+                          errors="replace", timeout=30).stdout
+
+
+def read_events(fd):
+    """Return [(type, code, value)]. EOF and device errors raise OSError."""
+    try:
+        data = os.read(fd, EVENT.size * 64)
+    except BlockingIOError:
+        return []
+    if not data:
+        raise OSError("input device closed")
+    whole = len(data) - len(data) % EVENT.size
+    return [e[2:] for e in EVENT.iter_unpack(data[:whole])]
+
+
+def wait_for_sigterm():
+    while True:
+        signal.pause()      # left by the Stop that the signal handler raises
+
+
+class Config:
+    """Every path and every piece of hardware, so tests can replace them."""
+
+    def __init__(self, root="/"):
+        def p(path):
+            return os.path.join(root, path)
+
+        self.backlight = p("sys/class/backlight/s6e3had-backlight")
+        self.fb_sys = p("sys/class/graphics/fb0")
+        self.fb_dev = p("dev/fb0")
+        self.tty = p("dev/tty1")
+        self.input_sys = p("sys/class/input")
+        self.input_dev = p("dev/input")
+        self.charger = p("sys/class/power_supply/max77705-charger")
+        self.battery = p("sys/class/power_supply/max170xx_battery")
+        self.done_marker = p("run/p3s-charge-mode.done")
+        self.idle_marker = p("var/lib/p3s/idle.trying")
+        self.splash_pid = p("run/p3s-splash.pid")
+        self.proc = p("proc")
+        self.kill = os.kill
+        self.sleep = time.sleep
+
+        self.power_name = "pmic-keys"
+        self.touch_name = "s6sy761"
+        self.screen_seconds = 10
+        self.unplug_checks = 5
+
+        self.clock = time.monotonic
+        self.select = lambda fds, timeout: select.select(fds, [], [], timeout)[0]
+        self.open_device = lambda path: os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+        self.close = os.close
+        self.ioctl = fcntl.ioctl
+        self.read_events = read_events
+        self.run = run_command
+        self.wait_for_sigterm = wait_for_sigterm
+        self.install_signals = install_signals
+        self.ignore_signals = ignore_signals
+        # The one test for "the cable is out". Nothing else reads `online`.
+        self.unplugged = self._charger_offline
+
+    def _charger_offline(self):
+        return read(os.path.join(self.charger, "online")) == "0"
+
+
+def read(path):
+    with open(path) as f:
+        return f.read().strip()
+
+
+def write(path, value):
+    with open(path, "w") as f:
+        f.write(str(value))
+
+
+# --- boot animation --------------------------------------------------------
+
+def stop_splash(cfg):
+    """SIGTERM p3s-splash so it does not draw over our screen. Never fails."""
+    def alive(pid):
+        with open(os.path.join(cfg.proc, str(pid), "stat")) as f:
+            stat = f.read()
+        name = stat[stat.index("(") + 1:stat.rindex(")")]
+        return name == "p3s-splash" and stat[stat.rindex(")") + 2] != "Z"
+
+    try:
+        pid = int(read(cfg.splash_pid))
+        if pid <= 1 or not alive(pid):      # stale: the pid is someone else's
+            return
+        cfg.kill(pid, signal.SIGTERM)
+        for _ in range(25):                 # it exits at once; 0.5 s at most
+            if not alive(pid):
+                return
+            cfg.sleep(0.02)
+        log("p3s-splash did not exit")
+    except (OSError, ValueError):
+        return                              # no pid file, or it is gone
+
+
+# --- boot reason -----------------------------------------------------------
+
+def parse_reset_reason(text):
+    """(RST_STAT, PWRONSRC, OFFSRC1) from the last reset_reason line, or None."""
+    lines = [l for l in text.splitlines() if "reset_reason:" in l]
+    if not lines:
+        return None
+    values = []
+    for name in ("RST_STAT", "PWRONSRC", "OFFSRC1"):
+        match = re.search(r"\b%s=0x([0-9a-fA-F]+)" % name, lines[-1])
+        if not match:
+            return None
+        values.append(int(match.group(1), 16))
+    return tuple(values)
+
+
+def kernel_log(cfg):
+    for argv in (["dmesg"], ["journalctl", "-k", "-b", "0", "--no-pager"]):
+        try:
+            text = cfg.run(argv)
+        except (OSError, subprocess.SubprocessError) as error:
+            log("%s failed: %s" % (argv[0], error))
+            continue
+        if "reset_reason:" in text:
+            return text
+    return ""
+
+
+def decide(cfg):
+    """(enter, why)."""
+    reason = parse_reset_reason(kernel_log(cfg))
+    if reason is None:
+        return False, "no usable reset_reason line"
+    rst_stat, pwronsrc, offsrc1 = reason
+    why = "RST_STAT=0x%08x PWRONSRC=0x%02x OFFSRC1=0x%02x" % reason
+    if not rst_stat & 0x80000000:
+        return False, why + ": warm reboot"
+    if not offsrc1:
+        return False, why + ": no power-off before this boot"
+    if pwronsrc & 0x01:
+        return False, why + ": power key"
+    if not pwronsrc & 0x24:
+        return False, why + ": not a cable start"
+    if cfg.unplugged():
+        return False, why + ": charger offline"
+    return True, why + ": cable start after power-off"
+
+
+# --- drawing ---------------------------------------------------------------
+
+# 5x7 font, one int per row, bit 4 is the left column.
+FONT = {c: [int(row, 2) for row in rows.split()] for c, rows in {
+    "0": "01110 10001 10011 10101 11001 10001 01110",
+    "1": "00100 01100 00100 00100 00100 00100 01110",
+    "2": "01110 10001 00001 00010 00100 01000 11111",
+    "3": "11111 00010 00100 00010 00001 10001 01110",
+    "4": "00010 00110 01010 10010 11111 00010 00010",
+    "5": "11111 10000 11110 00001 00001 10001 01110",
+    "6": "00110 01000 10000 11110 10001 10001 01110",
+    "7": "11111 00001 00010 00100 01000 01000 01000",
+    "8": "01110 10001 10001 01110 10001 10001 01110",
+    "9": "01110 10001 10001 01111 00001 00010 01100",
+    "%": "11000 11001 00010 00100 01000 10011 00011",
+    "/": "00000 00001 00010 00100 01000 10000 00000",
+    ":": "00000 01100 01100 00000 01100 01100 00000",
+    "P": "11110 10001 10001 11110 10000 10000 10000",
+    "U": "10001 10001 10001 10001 10001 10001 01110",
+    "a": "00000 00000 01110 00001 01111 10001 01111",
+    "d": "00001 00001 01101 10011 10001 10001 01111",
+    "e": "00000 00000 01110 10001 11111 10000 01110",
+    "f": "00110 01001 01000 11100 01000 01000 01000",
+    "g": "00000 01111 10001 10001 01111 00001 01110",
+    "l": "01100 00100 00100 00100 00100 00100 01110",
+    "n": "00000 00000 10110 11001 10001 10001 10001",
+    "o": "00000 00000 01110 10001 10001 10001 01110",
+    "p": "00000 00000 11110 10001 11110 10000 10000",
+    "r": "00000 00000 10110 11001 10000 10000 10000",
+    "s": "00000 00000 01110 10000 01110 00001 11110",
+    "t": "01000 01000 11100 01000 01000 01001 00110",
+    "u": "00000 00000 10001 10001 10001 10011 01101",
+    "w": "00000 00000 10001 10001 10101 10101 01010",
+    "⚡": "00011 00110 01100 11111 00110 01100 11000",   # charging mark
+}.items()}
+
+WHITE, GREY = 0xFFFFFF, 0x909090
+GREEN, RED, YELLOW = 0x30C050, 0xD03030, 0xF0C020
+
+
+class Canvas:
+    """XRGB8888 little-endian pixels in a bytearray."""
+
+    def __init__(self, width, height, stride):
+        if width < 1 or height < 1 or stride < width * 4:
+            raise ValueError("bad framebuffer geometry")
+        self.width, self.height, self.stride = width, height, stride
+        self.data = bytearray(stride * height)
+
+    def rect(self, x, y, w, h, color):
+        x0, x1 = max(x, 0), min(x + w, self.width)
+        if x0 >= x1:
+            return
+        row = struct.pack("<I", color) * (x1 - x0)
+        for line in range(max(y, 0), min(y + h, self.height)):
+            start = line * self.stride + x0 * 4
+            self.data[start:start + len(row)] = row
+
+    def text(self, text, cy, scale, color):
+        """Draw text centred horizontally, centred on cy."""
+        x = (self.width - (len(text) * 6 - 1) * scale) // 2
+        y = cy - 7 * scale // 2
+        for char in text:
+            for r, bits in enumerate(FONT.get(char, ())):
+                for c in range(5):
+                    if bits & (16 >> c):
+                        self.rect(x + c * scale, y + r * scale, scale, scale, color)
+            x += 6 * scale
+
+
+def draw_screen(canvas, percent, charging):
+    w, h = canvas.width, canvas.height
+    unit = min(w, h * 9 // 20)          # keeps the layout inside a wide screen
+    canvas.data[:] = bytes(len(canvas.data))
+
+    bw, bh = unit * 42 // 100, h * 36 // 100
+    bx, by = (w - bw) // 2, h * 19 // 100
+    edge = max(unit // 60, 1)
+    canvas.rect((w - bw * 2 // 5) // 2, by - edge * 3, bw * 2 // 5, edge * 3, WHITE)
+    canvas.rect(bx, by, bw, bh, WHITE)
+    canvas.rect(bx + edge, by + edge, bw - 2 * edge, bh - 2 * edge, 0)
+    inner = bh - 4 * edge
+    fill = inner * percent // 100
+    canvas.rect(bx + 2 * edge, by + 2 * edge + inner - fill, bw - 4 * edge, fill,
+                RED if percent <= 15 else GREEN)
+
+    canvas.text("%d%%" % percent, h * 65 // 100, max(unit // 40, 1), WHITE)
+    if charging:
+        canvas.text("⚡", h * 75 // 100, max(unit // 50, 1), YELLOW)
+    canvas.text(HINT, h * 86 // 100,
+                max(unit * 92 // 100 // (len(HINT) * 6), 1), GREY)
+
+
+def open_canvas(cfg):
+    def attr(name):
+        return read(os.path.join(cfg.fb_sys, name))
+
+    if attr("bits_per_pixel") != "32":
+        raise ValueError("framebuffer is not 32 bpp")
+    width, height = (int(v) for v in attr("virtual_size").split(","))
+    return Canvas(width, height, int(attr("stride")))
+
+
+# --- hardware --------------------------------------------------------------
+
+def find_input(cfg, name):
+    for entry in sorted(os.listdir(cfg.input_sys)):
+        if not entry.startswith("event"):
+            continue
+        try:
+            found = read(os.path.join(cfg.input_sys, entry, "device", "name"))
+        except OSError:
+            continue
+        if found == name or found.startswith(name + ":"):
+            return os.path.join(cfg.input_dev, entry)
+    return None
+
+
+class Hardware:
+    """What charge mode changes; restore() undoes exactly that."""
+
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.power = self.touch = self.tty = None
+        self.grabbed = False
+        self.saved = {}
+        self.canvas = None
+
+    def open_power(self):
+        path = find_input(self.cfg, self.cfg.power_name)
+        if path is None:
+            raise OSError("no input device named " + self.cfg.power_name)
+        self.power = self.cfg.open_device(path)
+        self.cfg.ioctl(self.power, EVIOCGRAB, 1)
+        self.grabbed = True
+
+    def open_touch(self):
+        try:
+            path = find_input(self.cfg, self.cfg.touch_name)
+            if path is not None:
+                self.touch = self.cfg.open_device(path)
+        except OSError as error:
+            log("no touch: %s" % error)
+
+    def drop_touch(self):
+        fd, self.touch = self.touch, None
+        if fd is not None:
+            self.cfg.close(fd)
+
+    def _backlight(self, name):
+        return os.path.join(self.cfg.backlight, name)
+
+    def take_screen(self):
+        self.canvas = open_canvas(self.cfg)
+        maximum = int(read(self._backlight("max_brightness")))
+        self.dim = max(maximum // 10, 1)
+        for name in ("brightness", "bl_power"):
+            self.saved[name] = int(read(self._backlight(name)))
+        self.tty = os.open(self.cfg.tty, os.O_RDWR | os.O_NOCTTY)
+        self.cfg.ioctl(self.tty, KDSETMODE, KD_GRAPHICS)
+
+    def _flush(self):
+        with open(self.cfg.fb_dev, "r+b") as fb:
+            fb.write(self.canvas.data)
+
+    def show(self, percent, charging):
+        draw_screen(self.canvas, percent, charging)
+        self._flush()
+        write(self._backlight("brightness"), self.dim)
+        write(self._backlight("bl_power"), 0)
+
+    def blank(self):
+        self.canvas.data[:] = bytes(len(self.canvas.data))
+        self._flush()
+        write(self._backlight("bl_power"), 4)
+
+    def restore(self):
+        """Safe to call twice; one failing step does not stop the others."""
+        def step(what, action):
+            try:
+                action()
+            except Exception:
+                log("restore of %s failed" % what)
+                traceback.print_exc()
+
+        for name, value in self.saved.items():
+            step(name, lambda: write(self._backlight(name), value))
+        self.saved = {}
+        if self.tty is not None:
+            fd, self.tty = self.tty, None
+            step("tty mode", lambda: self.cfg.ioctl(fd, KDSETMODE, KD_TEXT))
+            step("tty", lambda: os.close(fd))
+        if self.power is not None:
+            fd, self.power = self.power, None
+            if self.grabbed:
+                self.grabbed = False
+                step("grab", lambda: self.cfg.ioctl(fd, EVIOCGRAB, 0))
+            step("power key", lambda: self.cfg.close(fd))
+        step("touch", self.drop_touch)
+
+
+# --- event loop ------------------------------------------------------------
+
+def battery(cfg):
+    percent = int(read(os.path.join(cfg.battery, "capacity")))
+    status = read(os.path.join(cfg.battery, "status"))
+    return min(max(percent, 0), 100), status in ("Charging", "Full")
+
+
+def hold(cfg, hw, demo=None):
+    """Run the battery screen. Returns "power", "unplugged" or "timeout"."""
+    start = cfg.clock()
+    shown = battery(cfg)
+    hw.show(*shown)
+    lit, blank_at = True, start + cfg.screen_seconds
+    next_check, misses, pressed = start, 0, False
+
+    while True:
+        now = cfg.clock()
+        if demo is not None and now >= start + demo:
+            return "timeout"
+        if now >= next_check:
+            next_check = now + 1
+            if demo is None:
+                misses = misses + 1 if cfg.unplugged() else 0
+                if misses >= cfg.unplug_checks:
+                    return "unplugged"
+            if lit and battery(cfg) != shown:
+                shown = battery(cfg)
+                hw.show(*shown)
+        if lit and now >= blank_at:
+            hw.blank()
+            lit = False
+
+        fds = [fd for fd in (hw.power, hw.touch) if fd is not None]
+        ready = cfg.select(fds, min(max(next_check - now, 0), 1))
+        if hw.power in ready:
+            for kind, code, value in cfg.read_events(hw.power):
+                if kind != EV_KEY or code != KEY_POWER:
+                    continue
+                if value == 1:
+                    pressed = True
+                elif value == 0 and pressed:
+                    return "power"
+        if hw.touch is not None and hw.touch in ready:
+            try:
+                events = cfg.read_events(hw.touch)
+            except OSError as error:
+                log("touch lost: %s" % error)
+                hw.drop_touch()
+                continue
+            if any(kind in (EV_KEY, EV_ABS) for kind, _, _ in events):
+                if not lit:
+                    shown = battery(cfg)
+                    hw.show(*shown)
+                    lit = True
+                blank_at = cfg.clock() + cfg.screen_seconds
+
+
+def power_off(cfg):
+    """The cable is out. Returns only if the power-off could not be started."""
+    log("unplugged, powering off")
+    try:
+        os.remove(cfg.idle_marker)      # this boot ended cleanly
+    except FileNotFoundError:
+        pass
+    except OSError as error:
+        log("could not remove %s: %s" % (cfg.idle_marker, error))
+    try:
+        cfg.run(["sync"])
+    except (OSError, subprocess.SubprocessError) as error:
+        log("sync failed: %s" % error)
+    cfg.run(["systemctl", "--no-block", "poweroff"])
+    cfg.wait_for_sigterm()      # so the desktop does not start meanwhile
+
+
+def charge_mode(cfg, demo=None):
+    if demo is None:
+        try:
+            open(cfg.done_marker, "x").close()
+        except FileExistsError:
+            log("already ran this boot")
+            return
+        enter, why = decide(cfg)
+        log(why)
+        if not enter:
+            return
+
+    hw = Hardware(cfg)
+    try:
+        hw.open_power()
+        hw.open_touch()
+        stop_splash(cfg)
+        hw.take_screen()
+        result = hold(cfg, hw, demo)
+    finally:
+        cfg.ignore_signals()    # a second signal must not cut restore short
+        hw.restore()
+        cfg.install_signals()
+    log("leaving: " + result)
+    if result == "unplugged":
+        power_off(cfg)
+
+
+def main(argv=None, cfg=None):
+    """Always returns 0: whatever goes wrong, the boot continues."""
+    try:
+        cfg = cfg or Config()
+        parser = argparse.ArgumentParser(description="p3s charging mode")
+        mode = parser.add_mutually_exclusive_group()
+        mode.add_argument("--check", action="store_true",
+                          help="print the decision, touch nothing")
+        mode.add_argument("--demo", type=float, metavar="SECONDS",
+                          help="show the screen, never power off")
+        args = parser.parse_args(argv)
+        if args.check:
+            enter, why = decide(cfg)
+            log("%s (%s)" % ("would hold" if enter else "would not hold", why))
+        else:
+            cfg.install_signals()
+            charge_mode(cfg, args.demo)
+    except Stop as stop:
+        log("stopped by %s" % stop)
+    except SystemExit:
+        pass                    # argparse has printed its message
+    except BaseException:
+        traceback.print_exc()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
