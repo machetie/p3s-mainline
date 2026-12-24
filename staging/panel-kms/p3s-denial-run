@@ -10,6 +10,16 @@ dp_connected() {
   done
   return 1
 }
+# False when nothing is plugged in, or a computer has set up the USB gadget.
+# Without a Type-C class (older kernels) the answer is yes: wait as before.
+monitor_possible() {
+  [ -e /sys/class/typec/port0 ] || return 0
+  [ -e /sys/class/typec/port0-partner ] || return 1
+  for f in /sys/class/udc/*/state; do
+    [ "$(cat "$f" 2>/dev/null)" = configured ] && return 1
+  done
+  return 0
+}
 BL=/sys/class/backlight/s6e3had-backlight/bl_power
 # Panel KMS (p3s_dpkms panel=1): one card drives the phone and the monitor, so
 # there is one session, mobile profile, and Denial handles plug and unplug.
@@ -26,7 +36,7 @@ if [ -n "$onecard" ]; then
   [ -n "$render" ] || { echo "p3s-denial: no panfrost" >&2; exit 1; }
   mkdir -p /run/udev/rules.d
   # identity matrix for the monitor's touch panel, which may come at any time
-  echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ATTRS{idProduct}=="0001", ENV{LIBINPUT_CALIBRATION_MATRIX}="1 0 0 0 1 0"' >/run/udev/rules.d/99-zz-p3s-denial.rules
+  echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ATTRS{idProduct}=="0001", ENV{LIBINPUT_CALIBRATION_MATRIX}="1 0 0 0 1 0", ENV{WL_OUTPUT}="DP-1"' >/run/udev/rules.d/99-zz-p3s-denial.rules
   udevadm control --reload; udevadm trigger --subsystem-match=input --action=change; udevadm settle
   # the compositor owns DPMS; only make sure nothing left the panel blanked
   [ -w "$BL" ] && echo 0 >"$BL" || true
@@ -40,10 +50,12 @@ fi
 mode=${1:-}
 if [ "$mode" = auto ]; then
   mode=phone
-  # the monitor needs a few seconds after the modules load
-  for i in 1 2 3 4 5 6; do
+  # The monitor needs up to 10 s after the modules load. Wait only when there
+  # can be one; if this guess is wrong, p3s-denial-dock switches the session.
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
     if dp_connected; then mode=desk; break; fi
-    sleep 2
+    monitor_possible || break
+    sleep 1
   done
 fi
 # the panel is DSI-1 from kernel merged6 on, Unknown-1 before
@@ -65,7 +77,7 @@ fi
 mkdir -p /run/udev/rules.d
 if [ "$mode" = desk ]; then
   # identity matrix for the monitor's touch panel (sorts after any niri rule)
-  echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ATTRS{idProduct}=="0001", ENV{LIBINPUT_CALIBRATION_MATRIX}="1 0 0 0 1 0"' >/run/udev/rules.d/99-zz-p3s-denial.rules
+  echo 'SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="222a", ATTRS{idProduct}=="0001", ENV{LIBINPUT_CALIBRATION_MATRIX}="1 0 0 0 1 0", ENV{WL_OUTPUT}="DP-1"' >/run/udev/rules.d/99-zz-p3s-denial.rules
   # the monitor's hub can go silent after output restarts: re-enumerate it
   for d in /sys/bus/usb/devices/*; do
     [ "$(cat "$d/idVendor" 2>/dev/null)" = 222a ] || continue

@@ -1,0 +1,14 @@
+# The kernel boots with a quiet console (each line costs about 6 ms on the
+# framebuffer). Full console logging again once the desktop is up, so that
+# ramoops keeps the last messages before a hang.
+[Unit]
+Description=p3s: full kernel console logging after boot
+After=denial-p3s.service niri-p3s.service graphical.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/dmesg -n 8
+
+[Install]
+WantedBy=graphical.target

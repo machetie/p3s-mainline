@@ -1,0 +1,30 @@
+--- a/staging/panel-kms/p3s-niri-pre	2026-12-25 09:46:46.816070930 +1100
++++ b/staging/panel-kms/p3s-niri-pre	2026-12-25 09:46:46.819526707 +1100
+@@ -48,9 +48,9 @@
+ 	: >"$T" && sync || return 1
+ 	P=$N/params
+ 	[ -f "$P" ] || P=$D/params
+-	drm_loaded p3s_dp || insmod "$N/p3s_dp.ko" sbu_sel=0 vid_late=1 $(cat "$P" 2>/dev/null) || return 1
++	drm_loaded p3s_dp || insmod "$N/p3s_dp.ko" async_probe sbu_sel=0 vid_late=1 $(cat "$P" 2>/dev/null) || return 1
+ 	# params-dpkms may override, e.g. fbdev=0
+-	insmod "$N/p3s_dpkms.ko" panel=1 backend=decon2 fbdev=1 $(cat "$N/params-dpkms" 2>/dev/null) && kms_dsi
++	insmod "$N/p3s_dpkms.ko" async_probe panel=1 backend=decon2 fbdev=1 $(cat "$N/params-dpkms" 2>/dev/null) && kms_dsi
+ }
+ if [ -e "$F" ] && [ -e "$T" ]; then
+ 	echo "p3s-niri: panel KMS did not survive last time, switched off"
+@@ -77,11 +77,13 @@
+ 	drm_loaded p3s_dpkms && rmmod p3s_dpkms
+ fi
+ # External display modules for the running kernel: best effort.
++# async_probe: without it insmod also waits for every asynchronous probe in the
++# system (cs40l25 loading its firmware over I2C: about 0.7 s of boot).
+ if [ -f "$D/p3s_dp.ko" ] && [ -f "$D/p3s_dpkms.ko" ]; then
+-	lsmod | grep -q '^p3s_dp ' || insmod "$D/p3s_dp.ko" sbu_sel=0 vid_late=1 $(cat "$D/params" 2>/dev/null) ||
++	lsmod | grep -q '^p3s_dp ' || insmod "$D/p3s_dp.ko" async_probe sbu_sel=0 vid_late=1 $(cat "$D/params" 2>/dev/null) ||
+ 		echo "p3s-niri: p3s_dp did not load, phone screen only"
+ 	if lsmod | grep -q '^p3s_dp '; then
+-		lsmod | grep -q '^p3s_dpkms ' || insmod "$D/p3s_dpkms.ko" backend=decon2 ||
++		lsmod | grep -q '^p3s_dpkms ' || insmod "$D/p3s_dpkms.ko" async_probe backend=decon2 ||
+ 			echo "p3s-niri: p3s_dpkms did not load, phone screen only"
+ 	fi
+ fi
