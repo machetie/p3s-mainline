@@ -1,0 +1,250 @@
+=== step1 05:22:18 up 1195.11
+deadman armed 20 min
+pstore now: 0 entries
+rmmod old dpkms rc=0
+p3s_dp                 69632  0
+insmod s7 rc=0
+0 p3s-dpkmsdrmfb
+/sys/class/drm/card2-DP-1 disconnected
+/sys/class/drm/card2-DSI-1 connected
+1440,3200
+ 112:       1360          0          0          0          0          0          0          0  GICv3         288 Level  
+ 113:          0          0          0          0          0          0          0          0  GICv3         282 Level  
+=== step1-verify 05:26:23
+consoleblank=0 fb0blank=4
+19f00020=00000133 19f00030=00003061 19f00050=00000004
+42 disconnected DP-1;44 connected DSI-1;
+frame irq/s: 60
+not-latched total: 60
+=== step2 blank 05:26:25
+blank rc=0
+asleep: bl_power=4 fb0blank=1 19f00020=00000133 19f00030=00003061 19f00038=147d147d
+frame irq/s while blank: 0
+unblank rc=0
+awake: bl_power=0 brightness=800 19f00020=00000133 19f00030=00003061 19f00038=15001500
+frame irq/s after wake: 60
+--- dmesg since 1223.216449
+[ 1442.425015] p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1442.448782] p3s-dpkms 19f00000.display: panel: splash latched
+[ 1442.612500] p3s-dpkms 19f00000.display: panel: asleep
+[ 1447.972449] p3s-dpkms 19f00000.display: panel: awake
+=== step3 20 cycles 05:26:48
+1:00003061/00003061/irq31 2:00003061/00003061/irq31 3:00003061/00003061/irq31 4:00003061/00003061/irq31 5:00003061/00003061/irq30 6:00003061/00003061/irq30 7:00003061/00003061/irq31 8:00003061/00003061/irq31 9:00003061/00003061/irq31 10:00003061/00003061/irq31 11:00003061/00003061/irq31 12:00003061/00003061/irq31 13:00003061/00003061/irq30 14:00003061/00003061/irq30 15:00003061/00003061/irq31 16:00003061/00003061/irq31 17:00003061/00003061/irq31 18:00003061/00003061/irq30 19:00003061/00003061/irq30 20:00003061/00003061/irq30 
+cycles with low frame rate after wake: 0
+  "parking": 20
+  "splash latched": 20
+  "asleep": 20
+  "awake": 20
+  "not latched": 0
+  "no TE": 0
+  "flip_done": 0
+  "imeout": 0
+  "rror": 0
+  "WARNING": 0
+temp 28700 batt 49
+=== step4 flips while backlight toggles 05:29:24
+bl off: 19f00030=00003061
+bl on: 19f00030=00003061
+modetest freq lines: 15
+60.62Hz 60.07Hz 60.11Hz 60.08Hz 60.10Hz 22.38Hz 15.52Hz 60.03Hz 60.01Hz 60.03Hz 60.03Hz 60.03Hz 60.04Hz 60.06Hz 60.06Hz 
+
+opened device `p3s external DisplayPort` on driver `p3s-dpkms` (version 0.1.0 at 0)
+setting mode 1440x3200-60.00Hz on connectors 44, crtc 37
+  "not latched": 12
+  "no TE": 0
+  "flip_done": 0
+  "imeout": 0
+  "rror": 0
+  "WARNING": 0
+  "asleep": 1
+  "awake": 1
+[ 1627.472183] panel_watchdog: 1 callbacks suppressed
+[ 1632.552103] panel_watchdog: 35 callbacks suppressed
+[ 1641.315285] p3s-dpkms 19f00000.display: panel: parking, latched base 0xa7100000 in_ctrl_0 0xff200400
+[ 1641.368759] p3s-dpkms 19f00000.display: panel: splash latched
+[ 1641.548645] p3s-dpkms 19f00000.display: panel: asleep
+[ 1641.760161] p3s-dpkms 19f00000.display: panel: awake
+=== step5 brightness sweep 05:29:44
+1->8 50->50 200->200 400->400 800->800 1200->1200 1600->1600 2047->2047 1000->1000 800->800 
+19f00030=00003061
+=== step8 GBM probe 05:30:08
+base-all.log base-gbm.log base-probe.log build.log gbmprobe gbmprobe.c guard.sh kmscube kmscube-build.log mesa meson.log niri.log pacman.log stage1.log stage2.log stage3.log stage4.log stage4b.log temps.log 
+/usr/local/bin/mesa-g78-env
+gbm backend: drm
+GL_RENDERER: Mali-G78 MC14 (Panfrost)
+GL_VERSION: OpenGL ES 3.1 Mesa 26.3.2 (git-959338a325)
+inside=0,255,0 outside=255,0,0 glerr=0x0
+scanout bo 1440x3200: ok stride=5760 modifier=0x0
+PASS
+rc=0
+CmaTotal:         196608 kB CmaFree:          165660 kB 
+refcnt dpkms=0
+             command  tgid dev master a   uid      magic                                            
+=== step6 reload round 1 05:30:20
+before: 19f00020=00000133 19f00030=00003061
+rmmod rc=0 ; after rmmod: 19f00020=00000133 19f00030=00003061 fb:  cards: 0
+4 s later: 19f00030=00003061 19f00038=3a343a34
+insmod rc=0 ; after insmod: 19f00020=00000113 19f00030=00003061
+frame irq/s: 61 fb: 0 p3s-dpkmsdrmfb  conns: card1-DP-1 card1-DSI-1 
+[ 1677.428821] Console: switching to colour dummy device 80x25
+[ 1677.430606] p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1677.448111] p3s-dpkms 19f00000.display: panel: splash latched
+[ 1677.616266] p3s-dpkms 19f00000.display: panel: asleep
+[ 1677.804079] p3s-dpkms 19f00000.display: panel: awake
+[ 1677.804623] p3s-dpkms 19f00000.display: panel: unloaded, blue bar at the top; insmod again to get the panel back
+[ 1681.982097] p3s-dpkms 19f00000.display: panel: reload, power domains still held
+[ 1682.084192] p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1682.088873] p3s-dpkms 19f00000.display: decon2: 1920x1080 buffer at 0x00000000a4500000 (dma_alloc_wc)
+[ 1682.200014] p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1682.200049] p3s-dpkms 19f00000.display: panel: removing simpledrm, a failure from here on needs a reboot
+[ 1682.200855] [drm] Initialized p3s-dpkms 0.1.0 for 19f00000.display on minor 1
+[ 1682.200994] p3s-dpkms 19f00000.display: decon2: sink not connected, -107
+[ 1682.224411] Console: switching to colour frame buffer device 90x100
+[ 1682.243268] p3s-dpkms 19f00000.display: [drm] fb0: p3s-dpkmsdrmfb frame buffer device
+[ 1682.243327] p3s-dpkms 19f00000.display: [drm] panel and decon2 backend, 1920x1080 scanout, DMA GEM
+=== step6 reload round 2 05:30:29
+before: 19f00020=00000133 19f00030=00003061
+rmmod rc=0 ; after rmmod: 19f00020=00000113 19f00030=00003061 fb:  cards: 0
+4 s later: 19f00030=00003061 19f00038=3c413c41
+insmod rc=0 ; after insmod: 19f00020=00000133 19f00030=00003061
+frame irq/s: 61 fb: 0 p3s-dpkmsdrmfb  conns: card1-DP-1 card1-DSI-1 
+[ 1686.461489] Console: switching to colour dummy device 80x25
+[ 1686.462732] p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1686.472622] p3s-dpkms 19f00000.display: panel: splash latched
+[ 1686.652675] p3s-dpkms 19f00000.display: panel: asleep
+[ 1686.840057] p3s-dpkms 19f00000.display: panel: awake
+[ 1686.840605] p3s-dpkms 19f00000.display: panel: unloaded, blue bar at the top; insmod again to get the panel back
+[ 1691.006822] p3s-dpkms 19f00000.display: panel: reload, power domains still held
+[ 1691.108712] p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1691.114478] p3s-dpkms 19f00000.display: decon2: 1920x1080 buffer at 0x00000000a4500000 (dma_alloc_wc)
+[ 1691.224011] p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1691.224045] p3s-dpkms 19f00000.display: panel: removing simpledrm, a failure from here on needs a reboot
+[ 1691.224644] [drm] Initialized p3s-dpkms 0.1.0 for 19f00000.display on minor 1
+[ 1691.224797] p3s-dpkms 19f00000.display: decon2: sink not connected, -107
+[ 1691.245534] Console: switching to colour frame buffer device 90x100
+[ 1691.265764] p3s-dpkms 19f00000.display: [drm] fb0: p3s-dpkmsdrmfb frame buffer device
+[ 1691.265837] p3s-dpkms 19f00000.display: [drm] panel and decon2 backend, 1920x1080 scanout, DMA GEM
+=== step9-manual Denial on the new driver 05:34:02
+start rc=0
+active active inactive 
+Started p3s: Denial session on tty1.
+pam_unix(login:session): session opened for user root(uid=0) by (uid=0)
+p3s-denial: one card, /dev/dri/card1
+--- clients
+             command  tgid dev master a   uid      magic                                  
+      systemd-logind   478   1   y    y     0          0                                  
+             deniald  8610   1   n    y     0          0                                  
+frame irq/s (idle shell): 60  19f00030=00003061
+--- kernel since start
+--- state
+plane[35]: plane-0
+	crtc=crtc-0
+	fb=51
+		allocated by = deniald
+		size=1440x3200
+				size=18595840
+plane[38]: plane-1
+	crtc=(null)
+	fb=0
+crtc[37]: crtc-0
+	active=1
+	self_refresh_active=0
+crtc[40]: crtc-1
+	active=0
+	self_refresh_active=0
+connector[42]: DP-1
+	crtc=(null)
+connector[44]: DSI-1
+	crtc=crtc-0
+=== step9-manual checks 05:34:37
+ INFO deniald::output_topology: DRM connector added connector=DSI-1 crtc=Some(crtc::Handle(37))
+ INFO deniald::output_topology: connected KMS output output="DSI-1" crtc=crtc::Handle(37) width=1440 height=3200 refresh_millihz=60000 vrr_enabled=false
+ WARN deniald::wayland_frontend::startup: DRM syncobj eventfd is unavailable; retaining implicit DMA-BUF synchronization
+ INFO deniald::startup: verified scene EGL device identity node=/dev/dri/renderD128 device=/sys/devices/platform/soc@0/18500000.gpu
+ERROR smithay::backend::egl::ffi: [EGL] 0x3009 (BAD_MATCH) eglCreateContext: dri2_create_context
+ WARN denial_kms::egl_context: could not create GLES 3.2 context; falling back to GLES 3.0 role="compositor" error=Context creation failed as one or more requirements could not be 
+ INFO denial_kms::egl_context: created hardware GLES context role="compositor" version="3.0"
+ INFO denial_kms::kms_state: scene imported output-local scanout directly; retaining direct Flutter pool format=DrmFormat { code: DrmFourcc(XR24), modifier: Linear }
+ INFO denial_kms::kms_state: scene imported output-local scanout directly; retaining direct Flutter pool format=DrmFormat { code: DrmFourcc(XR24), modifier: Linear }
+ INFO denial_kms::kms_state: scene imported output-local scanout directly; retaining direct Flutter pool format=DrmFormat { code: DrmFourcc(XR24), modifier: Linear }
+ INFO denial_kms::kms_state: allocated output pool output=DSI-1 format=DrmFourcc(XR24) scanout=Some(DrmFormat { code: DrmFourcc(XR24), modifier: Linear }) scene=None gamut_correcti
+ INFO denial_kms::kms_state: no overlay plane takes AR24: no overlay buffers output=DSI-1
+ERROR smithay::backend::egl::ffi: [EGL] 0x3009 (BAD_MATCH) eglCreateContext: dri2_create_context
+ WARN denial_kms::egl_context: could not create GLES 3.2 context; falling back to GLES 3.0 role="compositor" error=Context creation failed as one or more requirements could not be 
+ INFO denial_kms::egl_context: created hardware GLES context role="compositor" version="3.0"
+ERROR smithay::backend::egl::ffi: [EGL] 0x3009 (BAD_MATCH) eglCreateContext: dri2_create_context
+ WARN denial_kms::egl_context: could not create GLES 3.2 context; falling back to GLES 3.0 role="screencopy" error=Context creation failed as one or more requirements could not be 
+ INFO denial_kms::egl_context: created hardware GLES context role="screencopy" version="3.0"
+ INFO deniald::wayland_frontend::surface_pipeline: advertising linux-dmabuf v4 with renderer feedback node=DrmNode { dev: 57984, ty: Render }
+ INFO deniald::startup: testing initial atomic scanout state device=/dev/dri/card1 render_device=/dev/dri/renderD128 outputs=1 atlas_width=1440 atlas_height=3200
+ INFO deniald::startup: atomic TEST_ONLY accepted output="DSI-1" crtc=crtc::Handle(37) plane=plane::Handle(35) source=PixelRect { x: 0, y: 0, width: 1440, height: 3200 } framebuffe
+ INFO deniald::output_control: Denial control socket listening path=/run/user/0/denial/control.sock protocol_version=1
+ INFO deniald::flutter_runtime::renderer::texture::handler::scene_composer: DENIAL_NO_VULKAN: the shell and output frames render with GLES
+ERROR smithay::backend::egl::ffi: [EGL] 0x3009 (BAD_MATCH) eglCreateContext: dri2_create_context
+ WARN denial_kms::egl_context: could not create shared GLES 3.2 context; falling back to GLES 3.0 role="Flutter resource" error=eglCreateContext for GLES 3.2 failed: 0x3009
+ INFO denial_kms::egl_context: created hardware shared GLES context role="Flutter resource" version="3.0" no_implicit_flush=true
+ERROR smithay::backend::egl::ffi: [EGL] 0x3009 (BAD_MATCH) eglCreateContext: dri2_create_context
+ WARN denial_kms::egl_context: could not create shared GLES 3.2 context; falling back to GLES 3.0 role="Flutter raster" error=eglCreateContext for GLES 3.2 failed: 0x3009
+ INFO denial_kms::egl_context: created hardware shared GLES context role="Flutter raster" version="3.0" no_implicit_flush=true
+ INFO deniald::flutter_runtime::renderer::texture::handler: creating Flutter physical-output texture targets offscreen_blit=false
+--- cpu
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   8256 root      15  -5   16448  10828   7140 S   1.5   0.1   0:00.54 trigwat+
+    353 root      rt   0       0      0      0 S   1.0   0.0   0:16.61 sugov:0
+    471 dbus      20   0    5648   3780   1924 S   0.5   0.0   0:01.70 dbus-br+
+    505 polkitd   20   0  385232  10492   7956 S   0.5   0.1   0:00.63 polkitd
+   8553 root      20   0    4828   3136   2800 S   0.5   0.0   0:00.04 p3s-den+
+   8895 root      20   0  311812  10616   9080 S   0.5   0.1   0:00.05 denial-+
+--- gpu
+82875000
+ 108:          0          0   3         370 Level     panfrost-gpu
+ 109:         12          0   3         372 Level     panfrost-mmu
+ 110:      22937          0   3         371 Level     panfrost-job
+ 113:      37430          0   3         282 Level     p3s-panel-frame-s
+--- vblank
+temp 28600 batt 48% -774687 uA
+[ 1825.282962] TRIG_CON=00003061 GLOBAL_CON(no idle bit)=00000113
+=== step9 switch on + reboot 05:35:08
+total 8
+drwxr-xr-x  2 root root 4096 Dec 23 05:35 .
+drwxr-xr-x 71 root root 4096 Dec 23 05:35 ..
+-rw-r--r--  1 root root    0 Dec 23 05:35 panel-kms
+=== step9 after reboot 05:36:03 up 39.10
+7.3.0-p3s-rescue+
+active active inactive active active 
+Started p3s: Denial session on tty1.
+p3s_dpkms              45056  5
+p3s_dp                 69632  1 p3s_dpkms
+card2-DP-1 card2-DSI-1 
+0 p3s-dpkmsdrmfb
+/etc/p3s/: . .. panel-kms  /var/lib/p3s/: . .. idle.trying niri-boot.trying panel-kms.trying rootfs-grown 
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+             deniald   677 128   n    y     0          0    
+      systemd-logind   461   2   y    y     0          0    
+             deniald   677   2   n    y     0          0    
+      systemd-logind   461   2   y    y     0          0    
+             deniald   677   2   n    y     0          0    
+frame irq/s: 60 19f00030=00003061
+--- trigwatch this boot
+[   10.530022] TRIG_CON=00003061 GLOBAL_CON(no idle bit)=00000113
+--- kernel
+[    0.366079] exynos-dsim-backlight 19ec0000.backlight: Exynos DSIM0 DCS 0x51 + 0x28/0x29 backlight ready (dbv 8..2047, default 1023, enable=1, off_mode=3, wake_swreset=
+[    0.366934] simple-framebuffer chosen:framebuffer: DECON0 TE trigger unmasked (GLOBAL_CON=0x00000133 TRIG=0x00003070 -> 0x00003061)
+[    0.434645] simple-framebuffer chosen:framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[   10.368102] exynos-dsim-backlight 19ec0000.backlight: DECON0 HW_TRIG_EN cleared (TRIG=0x00003070); restoring BIT(0)
+[   12.486554] p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[   12.518040] p3s-dpkms 19f00000.display: decon2: 1920x1080 buffer at 0x00000000a4500000 (dma_alloc_wc)
+[   12.736940] p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[   12.742726] p3s-dpkms 19f00000.display: panel: removing simpledrm, a failure from here on needs a reboot
+[   12.775892] [drm] Initialized p3s-dpkms 0.1.0 for 19f00000.display on minor 2
+[   12.775976] p3s-dpkms 19f00000.display: decon2: sink not connected, -107
+[   13.030859] p3s-dpkms 19f00000.display: [drm] fb0: p3s-dpkmsdrmfb frame buffer device
+[   13.030877] p3s-dpkms 19f00000.display: [drm] panel and decon2 backend, 1920x1080 scanout, DMA GEM
+Startup finished in 8.414s (kernel) + 6.108s (userspace) = 14.523s 

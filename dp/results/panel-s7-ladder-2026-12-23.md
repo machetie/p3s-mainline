@@ -69,6 +69,43 @@ set the enable bit again when it is found cleared.
 A logger now records every change of the register with kernel timestamps (`p3s-trigwatch.service`, enabled at boot,
 log `/root/slice7/trig-watch.log`). It is a debug aid: remove it when the cause is known.
 
+## Follow-up the same morning (05:40 to 05:50)
+
+- **Fallback check: PASS.** With one digit of `SHA256SUMS` changed and the switch on, the boot logged
+  `checksum failed`, `panel KMS did not load, using simpledrm`, loaded the old modules and started Denial in phone mode.
+  The switch file stayed. File restored.
+- **Trigger experiment on the old stack** (logger running): stopping Denial, `modetest -c`, unloading and reloading the
+  old `p3s_dpkms` all left `TRIG_CON` at `0x3061`. So the old driver's unload alone is not the cause either. The
+  boot-time reset happened again on both further boots (found at 10.3 s each time).
+- **Driver change, "s7b":** `panel_trigger_heal()` in `panel.c` sets the trigger enable bit again when it is found
+  cleared: at takeover, at every CRTC start, and when a flip did not latch within 100 ms. Built on the build host
+  against merged8a and merged9 (the two builds are byte-identical): `out/extmods-panel-s7b/`, `p3s_dpkms.ko`
+  `d08140c3...`, `p3s_dp.ko` unchanged; 0 warnings, checkpatch clean on `panel.c`. Previous source:
+  `dp/p3s_dpkms.before-trigheal/`.
+- **Self-repair test: PASS.** With modetest flipping at 60 Hz, `TRIG_CON` was written to `0x3070` by hand
+  (`/root/slice7/wr.py`). Kernel: `0x... not latched after 100 ms`, then
+  `panel: hardware trigger was off (TRIG_CON 0x00003070), switched on again`. One second at 55 Hz, then 60 Hz again.
+  With nothing flipping the repair waits for the next flip.
+- s7b is now the module in `/root/dp/panel-kms/` (the first build is kept there as `p3s_dpkms.ko.s7`).
+- After a Denial session ends on the new driver, the console takes the plane back, so the "module in use" pin of
+  finding 1 clears by itself there (`refcnt 0`, checked).
+- **My mistake:** one test reboot came at 128 s uptime, before the boot guards had cleared (about 131 s). The next boot
+  was a console boot without Denial and with deep idle skipped. Recovered with `systemctl start denial-p3s` and
+  `systemctl restart p3s-idle`. Rule: no reboot while `/var/lib/p3s/*.trying` exists.
+
+## Idle power, first numbers (battery gauge, 15 to 20 s averages, Wi-Fi SSH open)
+
+| State | Current |
+|---|---|
+| Denial idle, screen on at brightness 800 of 2047 | 0.67 to 0.69 A |
+| Same, panel asleep | 0.48 to 0.50 A (about 1.8 W) |
+| Same, Wi-Fi power saving on | 0.45 A (about 40 mA less) |
+
+The display is about 0.18 A; the rest is the idle floor and is the thing to fix. Seen in a 10 s snapshot: the storage
+(UFS) link is always active (no auto-hibernate, no runtime suspend), the PCIe link to the Wi-Fi chip has no ASPM, the
+USB controller never runtime-suspends, the little CPU cluster sits at 1.9 to 2.2 GHz while idle, and the new driver's
+frame interrupt runs at 60 per second whenever the screen is on. The memory and bus clocks are not scaled at all.
+
 ## What changed on the phone
 
 - `/usr/local/bin/p3s-niri-pre`, `p3s-denial-run`, `p3s-denial-dock` replaced by the `staging/panel-kms/` versions

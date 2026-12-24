@@ -1,0 +1,271 @@
+[ 1195.256472] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading global_con
+[ 1195.256999] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading wincon2
+[ 1195.257309] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading win2_end
+[ 1195.257557] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_size
+[ 1195.257786] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_offset
+[ 1195.258016] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_img_size
+[ 1195.258235] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_base
+[ 1195.258451] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_latched_base
+[ 1195.260089] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading shd_req
+[ 1195.260434] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading int_en
+[ 1195.368062] p3s kernel: p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1195.392044] p3s kernel: p3s-dpkms 19f00000.display: decon2: 1920x1080 buffer at 0x00000000a4500000 (dma_alloc_wc)
+[ 1195.404880] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading global_con
+[ 1195.405884] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading wincon2
+[ 1195.406495] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading win2_end
+[ 1195.407013] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_size
+[ 1195.407526] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_offset
+[ 1195.408050] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_img_size
+[ 1195.409965] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_base
+[ 1195.413386] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_latched_base
+[ 1195.414356] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading shd_req
+[ 1195.414957] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading int_en
+[ 1195.525982] p3s kernel: p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1195.526987] p3s kernel: p3s-dpkms 19f00000.display: panel: removing simpledrm, a failure from here on needs a reboot
+[ 1195.560046] p3s kernel: Console: switching to colour dummy device 80x25
+[ 1195.568026] p3s kernel: [drm] Initialized p3s-dpkms 0.1.0 for 19f00000.display on minor 2
+[ 1195.568127] p3s kernel: p3s-dpkms 19f00000.display: decon2: sink not connected, -107
+[ 1195.688631] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1195.689616] p3s kernel: Console: switching to colour frame buffer device 90x100
+[ 1195.796468] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1195.804290] p3s kernel: p3s-dpkms 19f00000.display: [drm] fb0: p3s-dpkmsdrmfb frame buffer device
+[ 1195.805233] p3s kernel: p3s-dpkms 19f00000.display: [drm] panel and decon2 backend, 1920x1080 scanout, DMA GEM
+[ 1195.968413] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1196.076765] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1196.244349] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1196.412392] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1196.580587] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1196.748660] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1196.916460] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1197.084460] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1200.836334] p3s kernel: panel_watchdog: 18 callbacks suppressed
+[ 1200.836747] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1201.004867] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1201.172484] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1201.340265] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1201.508376] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1201.676495] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1201.844343] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1202.012536] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1202.180668] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1202.348515] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1205.933077] p3s kernel: panel_watchdog: 17 callbacks suppressed
+[ 1205.933275] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1206.100483] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1206.272032] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1206.436153] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1206.604556] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1206.772393] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1206.940396] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1207.108168] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1207.280504] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1207.444217] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1211.028542] p3s kernel: panel_watchdog: 17 callbacks suppressed
+[ 1211.028771] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1211.196467] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1211.364319] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1211.532204] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1211.710208] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1211.887904] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1212.056152] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1212.231907] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1212.400081] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1212.568197] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1216.158904] p3s kernel: panel_watchdog: 17 callbacks suppressed
+[ 1216.159159] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1216.335288] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1216.504981] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1216.673252] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1216.839609] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1217.007609] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1217.177371] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1217.383288] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1217.561208] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1217.727674] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1221.264040] p3s kernel: panel_watchdog: 17 callbacks suppressed
+[ 1221.264287] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1221.479336] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1221.661579] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1221.897535] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1222.119764] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1222.353249] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1222.529772] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1222.747570] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1222.963966] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1223.142380] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa4d00000 not latched after 100 ms, latched 0xfa000000
+[ 1223.348352] p3s kernel: exynos-dsim-backlight 19ec0000.backlight: DECON0 HW_TRIG_EN cleared (TRIG=0x00003070); restoring BIT(0)
+[ 1442.544433] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1442.568982] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1442.780301] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1448.092401] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1465.632507] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1465.648212] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1465.866604] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1469.124280] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1472.772319] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1472.780363] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1472.969296] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1476.236277] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1479.900206] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1479.908156] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1480.099343] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1483.368416] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1487.076059] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1487.092048] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1487.280289] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1490.548349] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1494.208280] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1494.220614] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1494.412269] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1497.680074] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1501.332247] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1501.352329] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1501.528200] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1504.796071] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1508.448065] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1508.468167] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1508.659514] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1511.932351] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1515.596303] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1515.604401] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1515.810797] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1519.076295] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1522.736297] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1522.752399] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1522.919198] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1526.184320] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1529.892270] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1529.908562] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1530.095117] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1533.364294] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1537.067677] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1537.088405] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1537.303459] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1540.580291] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1544.284306] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1544.304411] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1544.490389] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1547.752277] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1551.456363] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1551.476316] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1551.661974] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1554.932288] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1558.584259] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1558.604499] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1558.789938] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1562.052277] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1565.704267] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1565.724300] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1565.901488] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1569.164079] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1572.868269] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1572.888498] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1573.073167] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1576.336090] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1580.040333] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1580.060532] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1580.244903] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1583.504292] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1587.208332] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1587.228545] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1587.412855] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1590.676271] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1594.328213] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1594.352039] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1594.519718] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1597.788346] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1601.440153] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1601.464179] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1601.643550] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1604.912346] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1627.630922] p3s kernel: panel_watchdog: 1 callbacks suppressed
+[ 1627.631173] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa5f00000 not latched after 100 ms, latched 0xa7100000
+[ 1627.739170] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa7100000 not latched after 100 ms, latched 0xa7100000
+[ 1627.852239] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa5f00000 not latched after 100 ms, latched 0xa7100000
+[ 1627.964746] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa7100000 not latched after 100 ms, latched 0xa7100000
+[ 1628.076552] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa5f00000 not latched after 100 ms, latched 0xa7100000
+[ 1628.188591] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa7100000 not latched after 100 ms, latched 0xa7100000
+[ 1628.308844] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa5f00000 not latched after 100 ms, latched 0xa7100000
+[ 1628.420547] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa7100000 not latched after 100 ms, latched 0xa7100000
+[ 1628.532698] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa5f00000 not latched after 100 ms, latched 0xa7100000
+[ 1628.645436] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa7100000 not latched after 100 ms, latched 0xa7100000
+[ 1632.680138] p3s kernel: panel_watchdog: 35 callbacks suppressed
+[ 1632.680735] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa7100000 not latched after 100 ms, latched 0xa7100000
+[ 1632.797362] p3s kernel: p3s-dpkms 19f00000.display: panel: 0xa5f00000 not latched after 100 ms, latched 0xa7100000
+[ 1641.468564] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa7100000 in_ctrl_0 0xff200400
+[ 1641.492166] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1641.684341] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1641.896358] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1677.548316] p3s kernel: Console: switching to colour dummy device 80x25
+[ 1677.548622] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1677.568057] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1677.736397] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1677.924286] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1677.925184] p3s kernel: p3s-dpkms 19f00000.display: panel: unloaded, blue bar at the top; insmod again to get the panel back
+[ 1682.100280] p3s kernel: p3s-dpkms 19f00000.display: panel: reload, power domains still held
+[ 1682.101311] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading global_con
+[ 1682.101912] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading wincon2
+[ 1682.102434] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading win2_end
+[ 1682.102928] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_size
+[ 1682.103426] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_offset
+[ 1682.103916] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_img_size
+[ 1682.104449] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_base
+[ 1682.104924] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_latched_base
+[ 1682.105404] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading shd_req
+[ 1682.105880] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading int_en
+[ 1682.201738] p3s kernel: p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1682.208289] p3s kernel: p3s-dpkms 19f00000.display: decon2: 1920x1080 buffer at 0x00000000a4500000 (dma_alloc_wc)
+[ 1682.216303] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading global_con
+[ 1682.217229] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading wincon2
+[ 1682.217811] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading win2_end
+[ 1682.218314] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_size
+[ 1682.218797] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_offset
+[ 1682.219277] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_img_size
+[ 1682.219751] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_base
+[ 1682.220256] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_latched_base
+[ 1682.220737] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading shd_req
+[ 1682.221216] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading int_en
+[ 1682.320030] p3s kernel: p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1682.320572] p3s kernel: p3s-dpkms 19f00000.display: panel: removing simpledrm, a failure from here on needs a reboot
+[ 1682.321070] p3s kernel: [drm] Initialized p3s-dpkms 0.1.0 for 19f00000.display on minor 1
+[ 1682.321124] p3s kernel: p3s-dpkms 19f00000.display: decon2: sink not connected, -107
+[ 1682.344038] p3s kernel: Console: switching to colour frame buffer device 90x100
+[ 1682.359437] p3s kernel: p3s-dpkms 19f00000.display: [drm] fb0: p3s-dpkmsdrmfb frame buffer device
+[ 1682.360560] p3s kernel: p3s-dpkms 19f00000.display: [drm] panel and decon2 backend, 1920x1080 scanout, DMA GEM
+[ 1686.580165] p3s kernel: Console: switching to colour dummy device 80x25
+[ 1686.580432] p3s kernel: p3s-dpkms 19f00000.display: panel: parking, latched base 0xa4d00000 in_ctrl_0 0xff200400
+[ 1686.592138] p3s kernel: p3s-dpkms 19f00000.display: panel: splash latched
+[ 1686.772071] p3s kernel: p3s-dpkms 19f00000.display: panel: asleep
+[ 1686.960093] p3s kernel: p3s-dpkms 19f00000.display: panel: awake
+[ 1686.962287] p3s kernel: p3s-dpkms 19f00000.display: panel: unloaded, blue bar at the top; insmod again to get the panel back
+[ 1691.123372] p3s kernel: p3s-dpkms 19f00000.display: panel: reload, power domains still held
+[ 1691.124495] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading global_con
+[ 1691.125241] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading wincon2
+[ 1691.125984] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading win2_end
+[ 1691.126702] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_size
+[ 1691.127403] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_offset
+[ 1691.128137] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_img_size
+[ 1691.128840] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_base
+[ 1691.129544] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_latched_base
+[ 1691.130240] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading shd_req
+[ 1691.130960] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading int_en
+[ 1691.228639] p3s kernel: p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1691.232100] p3s kernel: p3s-dpkms 19f00000.display: decon2: 1920x1080 buffer at 0x00000000a4500000 (dma_alloc_wc)
+[ 1691.240342] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading global_con
+[ 1691.242856] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading wincon2
+[ 1691.245256] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading win2_end
+[ 1691.247680] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_size
+[ 1691.250129] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_src_offset
+[ 1691.252580] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_img_size
+[ 1691.255002] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_base
+[ 1691.257494] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading dma1_latched_base
+[ 1691.259887] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading shd_req
+[ 1691.262395] p3s kernel: p3s-dpkms 19f00000.display: panel gate: reading int_en
+[ 1691.344361] p3s kernel: p3s-dpkms 19f00000.display: panel gate PASS, dma1_in_ctrl_0 0xff200000
+[ 1691.346862] p3s kernel: p3s-dpkms 19f00000.display: panel: removing simpledrm, a failure from here on needs a reboot
+[ 1691.349389] p3s kernel: [drm] Initialized p3s-dpkms 0.1.0 for 19f00000.display on minor 1
+[ 1691.349661] p3s kernel: p3s-dpkms 19f00000.display: decon2: sink not connected, -107
+[ 1691.364232] p3s kernel: Console: switching to colour frame buffer device 90x100
+[ 1691.384174] p3s kernel: p3s-dpkms 19f00000.display: [drm] fb0: p3s-dpkmsdrmfb frame buffer device
+[ 1691.384866] p3s kernel: p3s-dpkms 19f00000.display: [drm] panel and decon2 backend, 1920x1080 scanout, DMA GEM
+Connection to <phone-ip> closed by remote host.

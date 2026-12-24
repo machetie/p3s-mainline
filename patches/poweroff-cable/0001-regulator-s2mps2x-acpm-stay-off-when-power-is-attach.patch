@@ -1,0 +1,45 @@
+From c15dfbf103074dd031e0d6bdae447fbce2931171 Mon Sep 17 00:00:00 2001
+From: p3s developer <developer@example.invalid>
+Date: Thu, 24 Dec 2026 03:04:19 +1100
+Subject: [PATCH] regulator: s2mps2x-acpm: stay off when power is attached
+
+Power-off with a USB cable attached restarted the phone within about ten
+seconds, because the shutdown handler set INST_ACOK_EN. Without a cable
+the same kernel stays off. Clear the bit instead.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/regulator/s2mps2x-acpm-regulator.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/regulator/s2mps2x-acpm-regulator.c b/drivers/regulator/s2mps2x-acpm-regulator.c
+index aabec988d..54d882d4f 100644
+--- a/drivers/regulator/s2mps2x-acpm-regulator.c
++++ b/drivers/regulator/s2mps2x-acpm-regulator.c
+@@ -822,14 +822,19 @@ static void s2mps2x_shutdown(struct platform_device *pdev)
+ 		return;
+ 
+ 	if (ctx->var->has_power_off && ctx->pmic_rev) {
++		/*
++		 * Stock sets INST_ACOK_EN here so that a phone switched off
++		 * with a charger attached restarts into the charging screen.
++		 * There is no such mode here, only a full boot, so keep the
++		 * bit clear and let the phone stay off.
++		 */
+ 		ret = regmap_update_bits(ctx->regmap, S2MPS23_PMIC_REG_0X1B,
+-					 S2MPS23_PMIC_INST_ACOK_EN,
+-					 S2MPS23_PMIC_INST_ACOK_EN);
++					 S2MPS23_PMIC_INST_ACOK_EN, 0);
+ 		rb_ret = regmap_read(ctx->regmap, S2MPS23_PMIC_REG_0X1B, &val);
+-		pr_emerg("s2mps2x: shutdown set INST_ACOK_EN (0x%02x) -> %d (readback=0x%02x ret=%d)\n",
++		pr_emerg("s2mps2x: shutdown clear INST_ACOK_EN (0x%02x) -> %d (readback=0x%02x ret=%d)\n",
+ 			 S2MPS23_PMIC_REG_0X1B, ret, val, rb_ret);
+ 		if (ret)
+-			dev_err(ctx->dev, "failed to set INST_ACOK_EN: %d\n",
++			dev_err(ctx->dev, "failed to clear INST_ACOK_EN: %d\n",
+ 				ret);
+ 	}
+ 
+-- 
+2.56.1
+
