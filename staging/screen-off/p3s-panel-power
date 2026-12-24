@@ -5,10 +5,17 @@ simpledrm only paints the screen black when the compositor turns the output
 off, so the panel stays lit. This follows the connector state and sets
 bl_power. It acts on changes only, leaves desk mode alone (the panel is off
 there on purpose), and turns the panel on again when it stops.
+
+While the panel is off it also watches the touchscreen: a double tap sends
+KEY_WAKEUP, which Denial answers by lighting the panel. If that part fails, the
+panel switching goes on without it.
 """
+import fcntl
 import glob
 import os
+import select
 import signal
+import struct
 import sys
 import time
 
@@ -40,6 +47,126 @@ def connector():
     return None
 
 
+EVENT = struct.Struct("qqHHi")
+EV_SYN, EV_KEY, EV_ABS = 0, 1, 3
+MT_SLOT, MT_X, MT_Y, MT_ID = 0x2F, 0x35, 0x36, 0x39
+KEY_WAKEUP = 143
+
+
+class DoubleTap:
+    """Two short, still, single-finger touches close together."""
+
+    PRESS, GAP = 0.3, 0.4           # s: longest touch, longest pause
+    MOVE, APART = 5.0, 15.0         # mm: within one touch, between the two
+    MM_X, MM_Y = 71 / 4096, 158 / 4096
+
+    def __init__(self, slot=0, x=(), y=()):
+        # the kernel leaves out values that did not change: start from its state
+        self.slot, self.x, self.y = slot, dict(enumerate(x)), dict(enumerate(y))
+        self.down = {}              # slot -> where it started, None until known
+        self.start, self.good, self.last = 0, False, None
+
+    def far(self, a, b, limit):
+        return ((a[0] - b[0]) * self.MM_X) ** 2 + ((a[1] - b[1]) * self.MM_Y) ** 2 > limit ** 2
+
+    def feed(self, now, kind, code, value):
+        """True when the event completes a double tap."""
+        if kind == EV_ABS and code == MT_SLOT:
+            self.slot = value
+        elif kind == EV_ABS and code == MT_X:
+            self.x[self.slot] = value
+        elif kind == EV_ABS and code == MT_Y:
+            self.y[self.slot] = value
+        elif kind == EV_ABS and code == MT_ID and value >= 0:
+            if self.down:
+                self.good, self.last = False, None      # a second finger
+            else:
+                self.start, self.good = now, True
+            self.down[self.slot] = None
+        elif kind == EV_ABS and code == MT_ID:
+            if self.down.pop(self.slot, None) is None or self.down:
+                self.good = False
+                return False
+            return self.lifted(now)
+        elif kind == EV_SYN and code == 0:
+            for slot, first in self.down.items():
+                at = self.x.get(slot, 0), self.y.get(slot, 0)
+                if first is None:
+                    self.down[slot] = at
+                elif self.far(at, first, self.MOVE):
+                    self.good = False
+        return False
+
+    def lifted(self, now):
+        at = self.x.get(self.slot, 0), self.y.get(self.slot, 0)
+        if not self.good or now - self.start > self.PRESS:
+            self.last = None
+            return False
+        if (self.last and self.start - self.last[0] <= self.GAP
+                and not self.far(at, self.last[1], self.APART)):
+            self.last = None
+            return True
+        self.last = now, at
+        return False
+
+
+def ioc_read(nr, size):
+    return 2 << 30 | size << 16 | ord("E") << 8 | nr
+
+
+class TapWake:
+    def __init__(self):
+        self.path = self.touch = None
+        for name in glob.glob("/sys/class/input/event*/device/name"):
+            if read(name) == "s6sy761":
+                self.path = "/dev/input/" + name.split("/")[4]
+        if not self.path:
+            raise OSError("no s6sy761 touchscreen")
+        self.key = os.open("/dev/uinput", os.O_WRONLY | os.O_CLOEXEC)
+        fcntl.ioctl(self.key, 0x40045564, EV_KEY)       # UI_SET_EVBIT
+        fcntl.ioctl(self.key, 0x40045565, KEY_WAKEUP)   # UI_SET_KEYBIT
+        fcntl.ioctl(self.key, 0x405C5503,               # UI_DEV_SETUP, BUS_VIRTUAL
+                    struct.pack("HHHH80sI", 6, 0, 0, 1, b"p3s-tap-wake", 0))
+        fcntl.ioctl(self.key, 0x5501)                   # UI_DEV_CREATE
+
+    def listen(self):
+        self.touch = os.open(self.path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+        slot, _, top = struct.unpack("3i", fcntl.ioctl(
+            self.touch, ioc_read(0x40 + MT_SLOT, 24), bytes(24))[:12])
+        size = 4 * (top + 2)
+        x, y = (struct.unpack("%di" % (top + 2), fcntl.ioctl(
+            self.touch, ioc_read(0x0A, size), struct.pack("I", code) + bytes(size - 4)))[1:]
+            for code in (MT_X, MT_Y))
+        self.taps = DoubleTap(slot, x, y)
+
+    def ignore(self):
+        if self.touch is not None:
+            os.close(self.touch)
+            self.touch = None
+
+    def wait(self, seconds):
+        """Like sleep, but handles touches meanwhile."""
+        if not select.select([self.touch], [], [], seconds)[0]:
+            return
+        data = os.read(self.touch, EVENT.size * 64)
+        for sec, usec, kind, code, value in EVENT.iter_unpack(data):
+            if self.taps.feed(sec + usec / 1e6, kind, code, value):
+                print("p3s-panel-power: double tap", flush=True)
+                for event in ((EV_KEY, KEY_WAKEUP, 1), (EV_SYN, 0, 0),
+                              (EV_KEY, KEY_WAKEUP, 0), (EV_SYN, 0, 0)):
+                    os.write(self.key, EVENT.pack(0, 0, *event))
+
+
+def attempt(action, *args):
+    """Run a tap-wake step; False, with a message, when it fails."""
+    try:
+        action(*args)
+        return True
+    except (OSError, struct.error) as error:
+        print("p3s-panel-power: no double tap: %s" % error, flush=True)
+        return False
+
+
 def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     dpms = connector()
@@ -47,9 +174,17 @@ def main():
         print("p3s-panel-power: no simpledrm panel, nothing to do", flush=True)
         return
     last, off = read(dpms), False
+    tap = listening = None
+    try:
+        tap = TapWake()
+    except OSError as error:
+        print("p3s-panel-power: no double tap: %s" % error, flush=True)
     try:
         while True:
-            time.sleep(0.2)
+            if listening:
+                listening = attempt(tap.wait, 0.2)
+            else:
+                time.sleep(0.2)
             now = read(dpms)
             if now is None or now == last:
                 continue
@@ -57,12 +192,17 @@ def main():
             if now == "Off" and read(MODE) == "phone":
                 panel("4")
                 off = True
+                listening = tap and attempt(tap.listen)
             elif now == "On" and off:
                 panel("0")
                 off = False
+                if tap:
+                    tap.ignore()
+                listening = False
     finally:
         if off:
             panel("0")
 
 
-main()
+if __name__ == "__main__":
+    main()
