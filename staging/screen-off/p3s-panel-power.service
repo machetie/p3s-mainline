@@ -1,0 +1,9 @@
+[Unit]
+Description=p3s: switch the phone panel off when Denial turns the display off
+BindsTo=denial-p3s.service
+After=denial-p3s.service
+
+[Service]
+ExecStart=/usr/local/bin/p3s-panel-power
+Restart=on-failure
+RestartSec=2

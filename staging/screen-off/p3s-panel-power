@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Switch the phone panel off and on with the display state (DPMS).
+
+simpledrm only paints the screen black when the compositor turns the output
+off, so the panel stays lit. This follows the connector state and sets
+bl_power. It acts on changes only, leaves desk mode alone (the panel is off
+there on purpose), and turns the panel on again when it stops.
+"""
+import glob
+import os
+import signal
+import sys
+import time
+
+BL = "/sys/class/backlight/s6e3had-backlight/bl_power"
+MODE = "/run/p3s-denial-mode"
+
+
+def read(path):
+    try:
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
+        return None
+
+
+def panel(value):
+    try:
+        with open(BL, "w") as f:
+            f.write(value)
+    except OSError as error:
+        print("p3s-panel-power: bl_power=%s failed: %s" % (value, error), flush=True)
+
+
+def connector():
+    for path in glob.glob("/sys/class/drm/card*-DSI-1"):
+        driver = os.path.basename(os.path.realpath(path + "/../device/driver"))
+        if driver != "p3s-dpkms":       # that driver switches the panel itself
+            return path + "/dpms"
+    return None
+
+
+def main():
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    dpms = connector()
+    if dpms is None:
+        print("p3s-panel-power: no simpledrm panel, nothing to do", flush=True)
+        return
+    last, off = read(dpms), False
+    try:
+        while True:
+            time.sleep(0.2)
+            now = read(dpms)
+            if now is None or now == last:
+                continue
+            last = now
+            if now == "Off" and read(MODE) == "phone":
+                panel("4")
+                off = True
+            elif now == "On" and off:
+                panel("0")
+                off = False
+    finally:
+        if off:
+            panel("0")
+
+
+main()
