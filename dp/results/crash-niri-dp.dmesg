@@ -429,9 +429,9 @@ Panic#1 Part1
 <5>[    4.062462] sd 0:0:0:0: [sda] Attached SCSI disk
 <12>[    4.101284] p3s-rescue: switch_root: found /dev/sda34 with label 'p3s-root' at 0s
 <12>[    4.303492] p3s-rescue: switch_root: e2fsck -p rc=0: p3s-root: clean, 112842/14737408 files, 2402428/58933248 blocks
-<6>[    4.361008] EXT4-fs (sda34): mounted filesystem 643552d9-bc0e-41b6-bcdc-2ea39183aa9b ro with ordered data mode. Quota mode: disabled.
+<6>[    4.361008] EXT4-fs (sda34): mounted filesystem <rootfs-uuid> ro with ordered data mode. Quota mode: disabled.
 <12>[    4.382044] p3s-rescue: switch_root: valid init found on /dev/sda34; preparing switch_root
-<6>[    4.407145] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b r/w.
+<6>[    4.407145] EXT4-fs (sda34): re-mounted <rootfs-uuid> r/w.
 <12>[    4.410033] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gadget-init into rootfs
 <12>[    4.425677] p3s-rescue: switch_root: syncing 10-gadget.link into rootfs
 <12>[    4.436196] p3s-rescue: switch_root: syncing /usr/sbin/p3s-pcie-init into rootfs
@@ -533,9 +533,9 @@ Panic#1 Part1
 <30>[    6.263458] systemd[1]: Starting Load udev Rules from Credentials...
 <30>[    6.268922] systemd[1]: Starting Coldplug All udev Devices...
 <30>[    6.275364] systemd[1]: Started Journal Service.
-<6>[    6.486643] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b.
+<6>[    6.486643] EXT4-fs (sda34): re-mounted <rootfs-uuid>.
 <46>[    6.546658] systemd-journald[316]: Received client request to flush runtime journal.
-<44>[    6.550330] systemd-journald[316]: File /var/log/journal/3684c890f308409fb4129c22726ec716/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+<44>[    6.550330] systemd-journald[316]: File /var/log/journal/<machine-id>/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
 <4>[    7.129248] exynos-dsim-backlight 19ec0000.backlight: DECON0 HW_TRIG_EN cleared (TRIG=0x00003070); restoring BIT(0)
 <6>[   96.362581] exynos-pcie 113b0000.pcie: Exynos2100 PCIe0 stage 1: vpcie (wlan_power / WL_REG_ON) enabled
 <12>[   96.372609] p3s-rescue: pcie: stage 1/7 complete

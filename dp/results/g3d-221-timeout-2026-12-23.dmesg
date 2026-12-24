@@ -437,9 +437,9 @@
 [    3.974281] sd 0:0:0:2: [sdc] Attached SCSI disk
 [    4.015322] p3s-rescue: switch_root: found /dev/sda34 with label 'p3s-root' at 0s
 [    4.077678] p3s-rescue: switch_root: e2fsck -p rc=0: p3s-root: clean, 223074/14737408 files, 3285080/58933248 blocks
-[    4.108193] EXT4-fs (sda34): mounted filesystem 643552d9-bc0e-41b6-bcdc-2ea39183aa9b ro with ordered data mode. Quota mode: disabled.
+[    4.108193] EXT4-fs (sda34): mounted filesystem <rootfs-uuid> ro with ordered data mode. Quota mode: disabled.
 [    4.127113] p3s-rescue: switch_root: valid init found on /dev/sda34; preparing switch_root
-[    4.151152] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b r/w.
+[    4.151152] EXT4-fs (sda34): re-mounted <rootfs-uuid> r/w.
 [    4.162524] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gadget-init into rootfs
 [    4.178565] p3s-rescue: switch_root: syncing 10-gadget.link into rootfs
 [    4.189337] p3s-rescue: switch_root: syncing /usr/sbin/p3s-pcie-init into rootfs
@@ -541,7 +541,7 @@
 [    6.059857] systemd[1]: Starting Load udev Rules from Credentials...
 [    6.065401] systemd[1]: Starting Coldplug All udev Devices...
 [    6.072013] systemd[1]: Started Journal Service.
-[    6.290099] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b.
+[    6.290099] EXT4-fs (sda34): re-mounted <rootfs-uuid>.
 [    6.348102] systemd-journald[315]: Received client request to flush runtime journal.
 [    7.096159] exynos-dsim-backlight 19ec0000.backlight: DECON0 HW_TRIG_EN cleared (TRIG=0x00003070); restoring BIT(0)
 [    8.723028] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator

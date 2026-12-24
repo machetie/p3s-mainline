@@ -437,9 +437,9 @@
 [    3.913884] sd 0:0:0:4: [sde] Attached SCSI disk
 [    4.995814] p3s-rescue: switch_root: found /dev/sda34 with label 'p3s-root' at 1s
 [    5.056574] p3s-rescue: switch_root: e2fsck -p rc=0: p3s-root: clean, 223072/14737408 files, 3285080/58933248 blocks
-[    5.100878] EXT4-fs (sda34): mounted filesystem 643552d9-bc0e-41b6-bcdc-2ea39183aa9b ro with ordered data mode. Quota mode: disabled.
+[    5.100878] EXT4-fs (sda34): mounted filesystem <rootfs-uuid> ro with ordered data mode. Quota mode: disabled.
 [    5.110074] p3s-rescue: switch_root: valid init found on /dev/sda34; preparing switch_root
-[    5.142532] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b r/w.
+[    5.142532] EXT4-fs (sda34): re-mounted <rootfs-uuid> r/w.
 [    5.150506] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gadget-init into rootfs
 [    5.162587] p3s-rescue: switch_root: syncing 10-gadget.link into rootfs
 [    5.171092] p3s-rescue: switch_root: syncing /usr/sbin/p3s-pcie-init into rootfs
@@ -541,7 +541,7 @@
 [    6.962100] cpufreq: cpufreq_policy_online: CPU7: Running at unlisted initial frequency: 1040000 kHz, changing to: 1100000 kHz
 [    6.967589] systemd[1]: Starting Coldplug All udev Devices...
 [    6.982860] systemd[1]: Started Journal Service.
-[    7.122238] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b.
+[    7.122238] EXT4-fs (sda34): re-mounted <rootfs-uuid>.
 [    7.182283] systemd-journald[350]: Received client request to flush runtime journal.
 [    7.869575] Unable to handle kernel paging request at virtual address ffff800081345d04
 [    7.871499] Mem abort info:

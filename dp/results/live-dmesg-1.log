@@ -333,9 +333,9 @@
 [   11.017460] sd 0:0:0:0: [sda] Attached SCSI disk
 [   12.054849] p3s-rescue: switch_root: found /dev/sda34 with label 'p3s-root' at 1s
 [   12.362372] p3s-rescue: switch_root: e2fsck -p rc=0: p3s-root: clean, 113034/14737408 files, 2408926/58933248 blocks
-[   12.408880] EXT4-fs (sda34): mounted filesystem 643552d9-bc0e-41b6-bcdc-2ea39183aa9b ro with ordered data mode. Quota mode: disabled.
+[   12.408880] EXT4-fs (sda34): mounted filesystem <rootfs-uuid> ro with ordered data mode. Quota mode: disabled.
 [   12.417221] p3s-rescue: switch_root: valid init found on /dev/sda34; preparing switch_root
-[   12.443558] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b r/w.
+[   12.443558] EXT4-fs (sda34): re-mounted <rootfs-uuid> r/w.
 [   12.451438] p3s-rescue: switch_root: syncing /usr/sbin/p3s-gadget-init into rootfs
 [   12.466813] p3s-rescue: switch_root: syncing 10-gadget.link into rootfs
 [   12.477115] p3s-rescue: switch_root: syncing /usr/sbin/p3s-pcie-init into rootfs
@@ -438,9 +438,9 @@
 [   14.173973] systemd[1]: Starting Load udev Rules from Credentials...
 [   14.179441] systemd[1]: Starting Coldplug All udev Devices...
 [   14.187411] systemd[1]: Started Journal Service.
-[   14.406712] EXT4-fs (sda34): re-mounted 643552d9-bc0e-41b6-bcdc-2ea39183aa9b.
+[   14.406712] EXT4-fs (sda34): re-mounted <rootfs-uuid>.
 [   14.452486] systemd-journald[331]: Received client request to flush runtime journal.
-[   14.455490] systemd-journald[331]: File /var/log/journal/3684c890f308409fb4129c22726ec716/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+[   14.455490] systemd-journald[331]: File /var/log/journal/<machine-id>/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
 [   15.045054] exynos-dsim-backlight 19ec0000.backlight: DECON0 HW_TRIG_EN cleared (TRIG=0x00003070); restoring BIT(0)
 [   15.726177] p3s-rescue: gadget branch=configfs udc=none state=absent
 [   15.744677] p3s-rescue: gadget stage=1:acm-linked ttyGS0 console registered
